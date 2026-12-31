@@ -21,22 +21,18 @@ onAuthStateChanged(auth, async (user) => {
   } else {
     profileInfo.innerHTML = `
       <p style="color: #94a3b8; font-size: 14px; margin-bottom: 12px;">Aap abhi login nahi hain.</p>
-      <a href="../home/index.html" style="display: inline-block; background: #38bdf8; color: #0f172a; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px;">Home par jayein</a>
+      <a href="../login/index.html" style="display: inline-block; background: #38bdf8; color: #0f172a; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px;">Login Karein</a>
     `;
   }
 });
 
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
-    if (!confirm("Kya aap waqai logout karna chahte hain?")) return;
     try {
       await signOut(auth);
-      sessionStorage.clear();
-      localStorage.clear();
-      alert("Aap kamyabi se logout ho gaye hain!");
-      window.location.href = "../home/index.html";
-    } catch (error) {
-      alert("Logout mein error aaya: " + error.message);
-    }
+    } catch (e) {}
+    sessionStorage.clear();
+    localStorage.clear();
+    window.location.href = "../login/index.html";
   });
 }
