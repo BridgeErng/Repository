@@ -1,6 +1,6 @@
 import { auth, db } from "../firebase-config.js";
-import { onAuthStateChanged, signOut } from "https://gstatic.com";
-import { doc, getDoc } from "https://gstatic.com";
+import { onAuthStateChanged, signOut } from "https://gstatic.com{VER}/firebase-auth.js";
+import { doc, getDoc } from "https://gstatic.com{VER}/firebase-auth.js";
 
 const profileInfo = document.getElementById("profile-info");
 const logoutBtn = document.getElementById("logout-btn");
