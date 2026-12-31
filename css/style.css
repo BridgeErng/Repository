@@ -1,0 +1,42 @@
+
+/* Bottom Navigation Bar - Exact Match */
+.nav-wrapper {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 480px;
+  z-index: 9999;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: #000000;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.bottom-nav .nav-item {
+  flex: 1;
+  text-align: center;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border-right: 1.5px solid #737373;
+  padding: 2px 4px;
+  background: transparent;
+}
+
+.bottom-nav .nav-item:last-child {
+  border-right: none;
+}
+
+.bottom-nav .nav-item.active {
+  color: #38bdf8;
+}
