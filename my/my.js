@@ -1,67 +1,46 @@
-import { auth } from "../firebase-config.js";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js/firebase-auth.js10.12.0/firebase-firestore.js";
+import { auth, db } from "../firebase-config.js";
+import { onAuthStateChanged, signOut } from "https://gstatic.com";
+import { doc, getDoc } from "https://gstatic.com";
 
-const settingsPanel = document.getElementById("settings-panel");
-document.getElementById("open-settings-btn").onclick = () => settingsPanel.style.display = "block";
-document.getElementById("close-settings-btn").onclick = () => settingsPanel.style.display = "none";
+const profileInfo = document.getElementById("profile-info");
+const logoutBtn = document.getElementById("logout-btn");
 
-function loadLocal() {
-  const s = JSON.parse(localStorage.getItem("bridgeearn_settings") || "{}");
-  if (s.name) {
-    document.getElementById("display-user-name").textContent = s.name;
-    document.getElementById("set-name").value = s.name;
-  }
-  if (s.phone) {
-    document.getElementById("display-user-phone").textContent = s.phone;
-    document.getElementById("set-phone").value = s.phone;
-  }
-}
-
-document.getElementById("settings-form").onsubmit = (e) => {
-  e.preventDefault();
-  localStorage.setItem("bridgeearn_settings", JSON.stringify({
-    name: document.getElementById("set-name").value.trim() || "Guest User",
-    phone: document.getElementById("set-phone").value.trim()
-  }));
-  loadLocal();
-  settingsPanel.style.display = "none";
-};
-
-onAuthStateChanged(auth, (user) => {
-  const authBox = document.getElementById("auth-box");
-  const logoutBtn = document.getElementById("logout-btn");
-  const adminArea = document.getElementById("admin-area");
+// User ki profile details load karein
+onAuthStateChanged(auth, async (user) => {
   if (user) {
-    authBox.style.display = "none";
-    logoutBtn.style.display = "block";
-    document.getElementById("display-user-email").textContent = user.email;
-    if (user.email === "bridgeearnglobal@gmail.com") {
-      adminArea.innerHTML = `<a href="../admin/index.html" class="btn">Admin Panel Kholein</a>`;
+    try {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      const data = userDoc.exists() ? userDoc.data() : {};
+      profileInfo.innerHTML = `
+        <h2 style="font-size: 18px; margin-bottom: 6px; color: #ffffff;">${data.name || "Member"}</h2>
+        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 4px;">Email: ${user.email}</p>
+        <p style="color: #38bdf8; font-size: 14px; font-weight: 700;">Status: Active</p>
+      `;
+    } catch (err) {
+      profileInfo.innerHTML = `<p style="color: #e2e8f0; font-size: 14px;">Email: ${user.email}</p>`;
     }
   } else {
-    authBox.style.display = "block";
-    logoutBtn.style.display = "none";
-    document.getElementById("display-user-email").textContent = "Login nahi hai";
-    adminArea.innerHTML = "";
+    profileInfo.innerHTML = `
+      <p style="color: #94a3b8; font-size: 14px; margin-bottom: 12px;">Aap abhi login nahi hain.</p>
+      <a href="../home/index.html" style="display: inline-block; background: #38bdf8; color: #0f172a; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px;">Home par jayein</a>
+    `;
   }
 });
 
-document.getElementById("auth-form").onsubmit = async (e) => {
-  e.preventDefault();
-  try {
-    await signInWithEmailAndPassword(auth, document.getElementById("email").value.trim(), document.getElementById("password").value);
-  } catch (err) {
-    document.getElementById("auth-msg").textContent = err.message;
-  }
-};
+// Settings ke andar Logout function
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", async () => {
+    const confirmLogout = confirm("Kya aap waqai logout karna chahte hain?");
+    if (!confirmLogout) return;
 
-document.getElementById("signup-btn").onclick = async () => {
-  try {
-    await createUserWithEmailAndPassword(auth, document.getElementById("email").value.trim(), document.getElementById("password").value);
-  } catch (err) {
-    document.getElementById("auth-msg").textContent = err.message;
-  }
-};
-
-document.getElementById("logout-btn").onclick = () => signOut(auth);
-loadLocal();
+    try {
+      await signOut(auth);
+      sessionStorage.clear();
+      localStorage.clear();
+      alert("Aap kamyabi se logout ho gaye hain!");
+      window.location.href = "../home/index.html";
+    } catch (error) {
+      alert("Logout mein error aaya: " + error.message);
+    }
+  });
+}
