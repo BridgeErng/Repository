@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - BridgeEarn Global</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <h1>Admin Control</h1>
+    <a href="../home/index.html" style="color:#38bdf8; text-decoration:none; font-size:0.9rem;">← Site</a>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h2>+ Nayi Campaign Add Karein</h2>
+      <form id="campaign-form">
+        <input type="text" id="c-title" placeholder="Campaign Title (e.g. Rashan Drive)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <input type="text" id="c-desc" placeholder="Mukhtasar Tafseel" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <input type="number" id="c-target" placeholder="Target Amount (PKR)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <button type="submit" class="btn">Campaign Publish Karein</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>- Kharch (Expense) Add Karein</h2>
+      <form id="expense-form">
+        <input type="text" id="e-title" placeholder="Kis kaam par kharch hua?" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <input type="number" id="e-amount" placeholder="Kharch Raqam (PKR)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <input type="text" id="e-note" placeholder="Receipt / Bill Note" style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <button type="submit" class="btn" style="background:#f43f5e;">Expense Record Karein</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Pending Donations (Verify Karein)</h2>
+      <div id="pending-list" style="margin-top:10px;">
+        <p>Pending receipts load ho rahi hain...</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

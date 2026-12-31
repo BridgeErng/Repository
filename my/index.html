@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My - BridgeEarn Global</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <h1>My</h1>
+    <button id="open-settings-btn" style="background:none; border:1px solid #475569; color:#ffffff; padding:6px 12px; border-radius:8px; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; gap:6px;">
+      <span>⚙️</span> Setting
+    </button>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2 id="display-user-name">Guest User</h2>
+      <p id="display-user-email" style="color:#38bdf8; font-size:0.85rem;">Login nahi hai</p>
+      <p id="display-user-phone" style="font-size:0.85rem; color:#94a3b8; margin-top:2px;"></p>
+      <div id="admin-area" style="margin-top:10px;"></div>
+    </div>
+
+    <div id="settings-panel" class="card" style="display:none; border-color:#10b981;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">⚙️ Settings</h2>
+        <button id="close-settings-btn" style="background:none; border:none; color:#f43f5e; font-size:1.2rem; cursor:pointer;">✖</button>
+      </div>
+      <form id="settings-form">
+        <input type="text" id="set-name" placeholder="Aapka Naam" style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <input type="text" id="set-phone" placeholder="Mobile Number (JazzCash/EasyPaisa)" style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <button type="submit" class="btn">Save Settings</button>
+      </form>
+    </div>
+
+    <div id="auth-box" class="card">
+      <h2>Account Login / Register</h2>
+      <form id="auth-form">
+        <input type="email" id="email" placeholder="Email Address" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <input type="password" id="password" placeholder="Password (min 6 chars)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <button type="submit" class="btn">Login</button>
+        <button type="button" id="signup-btn" class="btn" style="background:#0284c7;">Create New Account</button>
+      </form>
+      <p id="auth-msg" style="margin-top:8px; font-size:0.85rem; color:#f59e0b;"></p>
+    </div>
+
+    <button id="logout-btn" class="btn" style="display:none; background:#f43f5e;">Logout</button>
+  </div>
+
+  <div class="nav-wrapper">
+    <nav class="bottom-nav">
+      <a href="../home/index.html" class="nav-item">Home</a>
+      <a href="../assets/index.html" class="nav-item">Assets</a>
+      <a href="../verify/index.html" class="nav-item">Verify</a>
+      <a href="../members/index.html" class="nav-item">Members</a>
+      <a href="../my/index.html" class="nav-item active">My</a>
+    </nav>
+  </div>
+  <script type="module" src="my.js"></script>
+</body>
+</html>
