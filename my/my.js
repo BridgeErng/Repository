@@ -1,11 +1,10 @@
 import { auth, db } from "../firebase-config.js";
-import { onAuthStateChanged, signOut } from "https://gstatic.com/firebase-auth.js";
-import { doc, getDoc } from "https://gstatic.com/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://gstatic.com";
+import { doc, getDoc } from "https://gstatic.com";
 
 const profileInfo = document.getElementById("profile-info");
 const logoutBtn = document.getElementById("logout-btn");
 
-// User ki profile details load karein
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     try {
@@ -27,12 +26,9 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-// Settings ke andar Logout function
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
-    const confirmLogout = confirm("Kya aap waqai logout karna chahte hain?");
-    if (!confirmLogout) return;
-
+    if (!confirm("Kya aap waqai logout karna chahte hain?")) return;
     try {
       await signOut(auth);
       sessionStorage.clear();
