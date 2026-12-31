@@ -3,49 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My - BridgeEarn Global</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <title>My Profile - BridgeEarn</title>
+  <link rel="stylesheet" href="../css/style.css?v=7">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 20px 16px 90px 16px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .top-bar h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    /* Chota Settings Icon Button */
+    .settings-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .settings-btn:active {
+      transform: scale(0.95);
+    }
+    .settings-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+    /* Settings Function Panel (Default Hidden) */
+    #settings-panel {
+      display: none;
+      background: #0b1120;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    #settings-panel h2 {
+      font-size: 16px;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 14px;
+      color: #e2e8f0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+    /* Bottom Nav Bar */
+    .nav-wrapper {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      max-width: 500px;
+      z-index: 9999;
+    }
+    .bottom-nav {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      background-color: #000000;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      padding: 12px 2px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+    }
+    .bottom-nav .nav-item {
+      flex: 1;
+      text-align: center;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      border-right: 1.5px solid #737373;
+      padding: 2px 2px;
+    }
+    .bottom-nav .nav-item:last-child {
+      border-right: none;
+    }
+    .bottom-nav .nav-item.active {
+      color: #38bdf8;
+    }
+  </style>
 </head>
 <body>
+
   <div class="top-bar">
-    <h1>My</h1>
-    <button id="open-settings-btn" style="background:none; border:1px solid #475569; color:#ffffff; padding:6px 12px; border-radius:8px; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; gap:6px;">
-      <span>⚙️</span> Setting
+    <h1>My Account</h1>
+    <button class="settings-btn" id="toggle-settings">
+      <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+      Settings
     </button>
   </div>
 
-  <div class="container">
-    <div class="card">
-      <h2 id="display-user-name">Guest User</h2>
-      <p id="display-user-email" style="color:#38bdf8; font-size:0.85rem;">Login nahi hai</p>
-      <p id="display-user-phone" style="font-size:0.85rem; color:#94a3b8; margin-top:2px;"></p>
-      <div id="admin-area" style="margin-top:10px;"></div>
+  <!-- Settings Function Panel -->
+  <div id="settings-panel">
+    <h2>⚙️ Account Settings</h2>
+    <div class="setting-item" id="edit-profile-btn">
+      <span>Edit Profile / Name</span>
+      <span>›</span>
     </div>
-
-    <div id="settings-panel" class="card" style="display:none; border-color:#10b981;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 style="margin:0;">⚙️ Settings</h2>
-        <button id="close-settings-btn" style="background:none; border:none; color:#f43f5e; font-size:1.2rem; cursor:pointer;">✖</button>
-      </div>
-      <form id="settings-form">
-        <input type="text" id="set-name" placeholder="Aapka Naam" style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <input type="text" id="set-phone" placeholder="Mobile Number (JazzCash/EasyPaisa)" style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <button type="submit" class="btn">Save Settings</button>
-      </form>
+    <div class="setting-item" id="change-pass-btn">
+      <span>Change Password</span>
+      <span>›</span>
     </div>
-
-    <div id="auth-box" class="card">
-      <h2>Account Login / Register</h2>
-      <form id="auth-form">
-        <input type="email" id="email" placeholder="Email Address" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <input type="password" id="password" placeholder="Password (min 6 chars)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <button type="submit" class="btn">Login</button>
-        <button type="button" id="signup-btn" class="btn" style="background:#0284c7;">Create New Account</button>
-      </form>
-      <p id="auth-msg" style="margin-top:8px; font-size:0.85rem; color:#f59e0b;"></p>
+    <div class="setting-item" id="wallet-setup-btn">
+      <span>Payment / Wallet Setup</span>
+      <span>›</span>
     </div>
+    <div class="setting-item" id="logout-btn" style="color: #ef4444; font-weight: 700;">
+      <span>Logout</span>
+      <span>›</span>
+    </div>
+  </div>
 
-    <button id="logout-btn" class="btn" style="display:none; background:#f43f5e;">Logout</button>
+  <div class="card" id="profile-info">
+    <p style="color: #94a3b8; font-size: 14px;">User profile load ho rahi hai...</p>
   </div>
 
   <div class="nav-wrapper">
@@ -58,6 +172,19 @@
       <a href="../my/index.html" class="nav-item active">My</a>
     </nav>
   </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-settings');
+    const settingsPanel = document.getElementById('settings-panel');
+
+    toggleBtn.addEventListener('click', () => {
+      if (settingsPanel.style.display === 'block') {
+        settingsPanel.style.display = 'none';
+      } else {
+        settingsPanel.style.display = 'block';
+      }
+    });
+  </script>
   <script type="module" src="my.js"></script>
 </body>
 </html>
