@@ -152,6 +152,79 @@
       background-position: center !important;
     }
   </style>
+
+  <style id="vip-two-boxes-css">
+    .vip-funds-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 10px 6px 10px;
+    }
+    .vip-fund-box {
+      background: linear-gradient(145deg, #0b1220, #111c33);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+    .vip-fund-box.left-box {
+      border-top: 2px solid #10b981;
+    }
+    .vip-fund-box.right-box {
+      border-top: 2px solid #38bdf8;
+    }
+    .vip-fund-title {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .vip-fund-badge {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+    .left-box .vip-fund-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+    .right-box .vip-fund-badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+    }
+    .vip-fund-amount {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vip-coin-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #04101f;
+    }
+    .left-box .vip-coin-icon { background: #10b981; }
+    .right-box .vip-coin-icon { background: #38bdf8; }
+    .vip-fund-sub {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+  </style>
 </head>
 <body>
 
@@ -207,6 +280,35 @@
         </div>
       </div>
     </div>
+    
+    <div class="vip-funds-grid" id="vip-funds-grid">
+      <!-- Left Box: Deposit Funds -->
+      <div class="vip-fund-box left-box">
+        <div class="vip-fund-title">
+          <span>Deposit Funds</span>
+          <span class="vip-fund-badge">TOTAL</span>
+        </div>
+        <div class="vip-fund-amount">
+          <span class="vip-coin-icon">₮</span>
+          <span id="deposit-funds-val">0.00</span>
+        </div>
+        <div class="vip-fund-sub">All Members Deposits</div>
+      </div>
+
+      <!-- Right Box: Gas Fee Funds (8%) -->
+      <div class="vip-fund-box right-box">
+        <div class="vip-fund-title">
+          <span>Gas Fee Funds</span>
+          <span class="vip-fund-badge">8% FEE</span>
+        </div>
+        <div class="vip-fund-amount">
+          <span class="vip-coin-icon">₮</span>
+          <span id="gas-fee-funds-val">0.00</span>
+        </div>
+        <div class="vip-fund-sub">8% Cut Per Withdrawal</div>
+      </div>
+    </div>
+
     <div class="wallet-card">
     <div class="wallet-grid">
       <div class="w-item">
@@ -422,6 +524,44 @@ document.addEventListener("DOMContentLoaded", function() {
       reader.readAsDataURL(file);
     });
   }
+});
+</script>
+
+<script id="vip-funds-calc-js">
+document.addEventListener("DOMContentLoaded", function() {
+  const depEl = document.getElementById("deposit-funds-val");
+  const gasEl = document.getElementById("gas-fee-funds-val");
+
+  function refreshVipFunds() {
+    const totalDep = parseFloat(localStorage.getItem("total_deposit_funds") || "0");
+    const totalGas = parseFloat(localStorage.getItem("total_gas_fee_funds") || "0");
+    if (depEl) depEl.textContent = totalDep.toFixed(2);
+    if (gasEl) gasEl.textContent = totalGas.toFixed(2);
+  }
+
+  // Global helper: Jab member deposit kare to totalDeposit mein add ho
+  window.addMemberDeposit = function(amount) {
+    const val = parseFloat(amount) || 0;
+    const prev = parseFloat(localStorage.getItem("total_deposit_funds") || "0");
+    localStorage.setItem("total_deposit_funds", (prev + val).toFixed(2));
+    refreshVipFunds();
+  };
+
+  // Global helper: Har withdrawal par 8% gas fee kat kar Gas Fee Funds box mein jama ho
+  window.recordWithdrawalFee = function(withdrawAmount) {
+    const wAmt = parseFloat(withdrawAmount) || 0;
+    const fee8Percent = wAmt * 0.08;
+    const prevGas = parseFloat(localStorage.getItem("total_gas_fee_funds") || "0");
+    localStorage.setItem("total_gas_fee_funds", (prevGas + fee8Percent).toFixed(2));
+    refreshVipFunds();
+    return {
+      grossAmount: wAmt,
+      gasFee8Percent: fee8Percent,
+      netReceived: wAmt - fee8Percent
+    };
+  };
+
+  refreshVipFunds();
 });
 </script>
 </body>
