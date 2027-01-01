@@ -324,18 +324,34 @@
       </div>
     </div>
     
-    <div class="vip-funds-grid" id="vip-funds-grid">
+    <!-- BEP20 Deposit Address Box -->
+<div class="vip-fund-box" style="margin-bottom: 12px; border-top: 2px solid #10b981; padding: 14px;">
+  <div class="vip-fund-title" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <span>BEP20 Deposit Address (USDT)</span>
+    <span class="vip-fund-badge" style="background:rgba(16,185,129,0.2); color:#10b981;">BSC NETWORK</span>
+  </div>
+  <div class="admin-only-ctrl" style="display:flex; gap:8px; margin-bottom:8px;">
+    <input type="text" id="admin-bep20-input" placeholder="Admin BEP20 Address likhein..." style="flex:1; background:#0b0f19; border:1px solid #334155; color:#fff; padding:8px; border-radius:8px; font-size:12px;">
+    <button id="save-bep20-btn" style="background:#10b981; color:#000; border:none; padding:8px 14px; border-radius:8px; font-weight:bold; cursor:pointer;">Save</button>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center; background:#0b0f19; padding:10px; border-radius:8px; border:1px dashed #334155;">
+    <span id="user-bep20-addr" style="font-size:12px; color:#e2e8f0; word-break:break-all;">Loading BEP20 address...</span>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('user-bep20-addr').innerText); alert('BEP20 Address Copied!');" style="background:#1e293b; color:#38bdf8; border:none; padding:5px 10px; border-radius:6px; font-size:11px; cursor:pointer; margin-left:8px;">Copy</button>
+  </div>
+</div>
+
+<div class="vip-funds-grid" id="vip-funds-grid">
       <!-- Left Box: Deposit Funds -->
       <div class="vip-fund-box left-box">
         <div class="vip-fund-title">
           <span>Deposit Funds</span>
-          <span class="vip-fund-badge">TOTAL</span>
+          <span class="vip-fund-badge" style="background:rgba(16,185,129,0.2); color:#10b981;">BEP20</span>
         </div>
         <div class="vip-fund-amount">
           <span class="vip-coin-icon">₮</span>
           <span id="deposit-funds-val">0.00</span>
         </div>
-        <div class="vip-fund-sub">All Members Deposits</div>
+        <div class="vip-fund-sub">BEP20 Members Deposits</div>
       </div>
 
       <!-- Right Box: Gas Fee Funds (8%) -->
@@ -348,7 +364,7 @@
           <span class="vip-coin-icon">₮</span>
           <span id="gas-fee-funds-val">0.00</span>
         </div>
-        <div class="vip-fund-sub">8% Cut Per Withdrawal</div>
+        <div class="vip-fund-sub">BEP20 8% Cut Per Withdrawal</div>
       </div>
     </div>
 
