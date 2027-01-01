@@ -155,19 +155,18 @@
     }
   </style>
 
-  <style id="zoom-out-clean">
-    html { font-size: 12.5px !important; }
-    body {
-      max-width: 430px !important;
-      margin: 0 auto !important;
-      padding-bottom: 75px !important;
-      overflow-x: hidden !important;
-    }
-    .top-header { padding: 8px 12px !important; }
-    .profile-card, .wallet-card, .card {
-      padding: 10px 12px !important;
-      margin: 8px 10px !important;
-      border-radius: 12px !important;
+  <style id="vip-final-style">
+    html { font-size: 13px !important; }
+    body { max-width: 440px !important; margin: 0 auto !important; padding-bottom: 80px !important; overflow-x: hidden !important; }
+    .top-header { position: relative !important; padding: 8px 12px !important; }
+    .profile-card, .wallet-card, .card { padding: 10px 12px !important; margin: 8px 10px !important; border-radius: 12px !important; }
+    #settings-panel {
+      display: none;
+      margin: 10px 10px 85px 10px !important;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 10px;
     }
   </style>
 </head>
@@ -192,6 +191,7 @@
     <div id="my-contact-dd" style="display:none; position:absolute; right:14px; top:56px; background:#000000; border:1px solid #38bdf8; border-radius:6px; padding:4px 8px; z-index:10000; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.9);">
       <div style="display:flex; justify-content:space-around; align-items:center; width:100%; padding-bottom:10px; border-bottom:1px solid #1e293b;">
         
+      
       <a href="#" id="logout-btn" class="setting-item" style="color:#ef4444;"><span>Logout</span><span>›</span></a>
     </div>
     <nav class="bottom-nav">
@@ -214,34 +214,14 @@
 <script>
 document.addEventListener("DOMContentLoaded", function() {
 
-  // 17 July Calendar aur Level/Point box ko pakka khatam karna
-  function removeUnwantedBoxes() {
-    document.querySelectorAll("div, span, p, section, small, badge").forEach(el => {
-      const txt = (el.textContent || "").trim();
-      if (el.children.length === 0 && (/17\s*july/i.test(txt) || /📅/.test(txt))) {
-        const parentBadge = el.closest("span, div, p") || el;
-        parentBadge.remove();
+  document.querySelectorAll("span, small, p, div").forEach(el => {
+    if (el.children.length === 0) {
+      const t = (el.textContent || "").trim();
+      if (/^📅?\s*17\s*July/i.test(t) || /^Level\s*\d+/i.test(t) || /^Points?\s*[:\-]?\s*\d+/i.test(t)) {
+        el.style.display = "none";
       }
-    });
-    document.querySelectorAll("div, section").forEach(box => {
-      const t = (box.textContent || "").toLowerCase();
-      if ((t.includes("level") && t.includes("point")) || (t.includes("points") && box.querySelectorAll("div, span").length < 12 && box.offsetHeight < 180)) {
-        if (!box.classList.contains("wallet-card") && !box.id.includes("settings") && !box.classList.contains("profile-card")) {
-          box.remove();
-        }
-      }
-    });
-    // Settings mein agar kahin se bhi Edit Profile ya Payment Wallet bacha ho to delete karein
-    document.querySelectorAll("#settings-panel a, #settings-panel div").forEach(item => {
-      const it = (item.textContent || "").toLowerCase();
-      if (it.includes("payment") || it.includes("wallet setup") || it.includes("edit profile")) {
-        item.remove();
-      }
-    });
-  }
-  removeUnwantedBoxes();
-  setTimeout(removeUnwantedBoxes, 400);
-  setTimeout(removeUnwantedBoxes, 1200);
+    }
+  });
 
   const menuBtn = document.getElementById("my-menu-btn");
   const contactDd = document.getElementById("my-contact-dd");
