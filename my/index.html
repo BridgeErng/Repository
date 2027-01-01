@@ -834,5 +834,149 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 </script>
 
+
+<style id="vip-admin-profile-style">
+  .profile-hero {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(16, 185, 129, 0.12) 50%, rgba(56, 189, 248, 0.15) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    border-radius: 14px !important;
+    margin: 8px 10px 10px 10px !important;
+    padding: 10px 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(56, 189, 248, 0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  /* Avatar glow frame */
+  .profile-hero img, .profile-avatar, .avatar-box {
+    border: 2px solid #38bdf8 !important;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5) !important;
+    border-radius: 12px !important;
+  }
+
+  /* ADMINN naam aur UID styling */
+  .vip-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(90deg, #f59e0b, #eab308);
+    color: #000;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+    vertical-align: middle;
+  }
+
+  .uid-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(11, 15, 25, 0.8);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  /* Right Side Live System Widget */
+  .admin-right-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    z-index: 2;
+  }
+
+  .live-status-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #10b981;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulseGlow 1.5s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.7; }
+  }
+
+  .network-tags-pill {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #e2e8f0;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    letter-spacing: 0.4px;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const hero = document.querySelector(".profile-hero");
+    if (hero && !document.querySelector(".admin-right-status")) {
+      // Name ke saath SUPER ADMIN badge add karna
+      const nameEl = Array.from(hero.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.trim().includes("ADMIN"));
+      if (nameEl) {
+        nameEl.style.background = "linear-gradient(90deg, #ffffff, #38bdf8)";
+        nameEl.style.webkitBackgroundClip = "text";
+        nameEl.style.webkitTextFillColor = "transparent";
+        nameEl.style.fontWeight = "800";
+        nameEl.style.letterSpacing = "0.5px";
+        const badge = document.createElement("span");
+        badge.className = "vip-admin-badge";
+        badge.innerHTML = "👑 VIP ADMIN";
+        badge.style.marginLeft = "6px";
+        nameEl.parentElement.appendChild(badge);
+      }
+
+      // UID ko stylish pill + copy button banana
+      const uidEl = Array.from(hero.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.trim().includes("UID:"));
+      if (uidEl) {
+        const uidText = uidEl.textContent.trim();
+        const uidCode = uidText.replace("UID:", "").trim();
+        uidEl.innerHTML = `<span class="uid-pill"><span>${uidText}</span><button onclick="navigator.clipboard.writeText('${uidCode}'); alert('UID Copied: ${uidCode}');" style="background:none; border:none; color:#38bdf8; font-size:10px; cursor:pointer; padding:0;">📋</button></span>`;
+      }
+
+      // Samne wali khali jagah par Live System Status & Network Card lagana
+      const rightBox = document.createElement("div");
+      rightBox.className = "admin-right-status";
+      rightBox.innerHTML = `
+        <div class="live-status-pill">
+          <span class="pulse-dot"></span>
+          <span>SYSTEM LIVE</span>
+        </div>
+        <div class="network-tags-pill">⚡ BEP20 • TRC20</div>
+        <a href="../admin/" style="text-decoration:none; background:rgba(56,189,248,0.18); border:1px solid rgba(56,189,248,0.4); color:#38bdf8; font-size:9px; font-weight:700; padding:3px 8px; border-radius:6px;">⚙️ Control Panel</a>
+      `;
+      hero.appendChild(rightBox);
+    }
+  });
+</script>
+
 </body>
 </html>
