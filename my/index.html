@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile - BridgeEarn</title>
+  <link rel="stylesheet" href="../css/responsive.css?v=1">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background-color: #0b0e14; color: #ffffff; padding-bottom: 130px; min-height: 100vh; }
@@ -24,26 +25,20 @@
     .header-icons { display: flex; align-items: center; gap: 14px; }
     .icon-btn { background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer; position: relative; }
     .notif-dot { position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; }
-
-    /* Top Dropdowns (Language & 3-Line Contact Menu) */
     .top-dropdown {
-      display: none; position: absolute; right: 14px; top: 62px;
+      display: none; position: absolute; right: 14px; top: 58px;
       background-color: #111622; border: 1.5px solid #38bdf8;
-      border-radius: 12px; padding: 8px; width: 215px;
-      max-height: 290px; overflow-y: auto; z-index: 10000;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.95);
+      border-radius: 8px; padding: 4px; width: 135px;
+      max-height: 260px; overflow-y: auto; z-index: 10000;
     }
     .dd-item {
-      display: flex; align-items: center; gap: 10px; width: 100%;
+      display: flex; align-items: center; gap: 6px; width: 100%;
       text-align: left; background: transparent; border: none;
       border-bottom: 1px solid #1e293b; color: #f1f5f9;
-      padding: 11px 12px; font-size: 14px; font-weight: 700;
+      padding: 6px 8px; font-size: 12px; font-weight: 700;
       text-decoration: none; cursor: pointer;
     }
     .dd-item:last-child { border-bottom: none; }
-    .dd-item:active { background: #1e293b; color: #38bdf8; }
-
-    /* Profile Hero */
     .profile-hero {
       background: linear-gradient(135deg, #1b3a3a 0%, #2a2426 55%, #161b26 100%);
       padding: 24px 18px 80px 18px; position: relative;
@@ -62,7 +57,6 @@
     .user-meta p { font-size: 14px; color: #cbd5e1; margin-top: 6px; font-weight: 600; }
     .eye-toggle { background: none; border: none; color: #cbd5e1; font-size: 17px; cursor: pointer; }
     .calendar-icon { font-size: 22px; color: #cbd5e1; }
-
     .level-points-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
     .lp-card {
       background: rgba(15, 23, 42, 0.75); border: 1px solid #38bdf8;
@@ -72,7 +66,6 @@
     .lp-info { text-align: center; flex: 1; }
     .lp-info span { display: block; font-size: 13px; color: #e2e8f0; font-weight: 600; }
     .lp-info strong { display: block; font-size: 16px; color: #ffffff; margin-top: 2px; }
-
     .wallet-card {
       background-color: #000000; border-radius: 16px; padding: 20px 18px;
       margin: -58px 16px 16px 16px; position: relative; z-index: 10;
@@ -89,20 +82,14 @@
       width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #10b981);
       color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900;
     }
-
     .nav-wrapper {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: 96%; max-width: 500px; z-index: 9999;
     }
-    .settings-float-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-    .settings-btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      background-color: #000000; color: #38bdf8; border: 1.5px solid #d1d5db;
-      padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
     #settings-panel {
       display: none; background: #0b1120; border: 1.5px solid #38bdf8;
       border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
     }
     #settings-panel h2 { font-size: 14px; color: #38bdf8; margin-bottom: 8px; }
     .setting-item {
@@ -122,11 +109,9 @@
     .bottom-nav .nav-item:last-child { border-right: none; }
     .bottom-nav .nav-item.active { color: #38bdf8; }
   </style>
-  <link rel="stylesheet" href="../css/responsive.css?v=1">
 </head>
 <body>
 
-  <!-- Top Header -->
   <div class="top-header">
     <div class="brand-box">
       <div class="brand-logo">BE</div>
@@ -141,10 +126,8 @@
       <button type="button" class="icon-btn" id="my-menu-btn">☰</button>
     </div>
 
-    <!-- Language Dropdown -->
     <div id="my-lang-dd" class="top-dropdown"></div>
 
-    <!-- 3-Line Contact Menu (Gmail, WhatsApp, Telegram) -->
     <div id="my-contact-dd" style="display:none; position:absolute; right:14px; top:56px; background:#000000; border:1px solid #38bdf8; border-radius:6px; padding:4px 8px; z-index:10000; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.9);">
       <a href="mailto:support@bridgeearn.com" style="color:#ffffff; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px; border-right:1px solid #475569;">📧 Gmail</a>
       <a href="https://wa.me" target="_blank" style="color:#22c55e; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px; border-right:1px solid #475569;">💬 WhatsApp</a>
@@ -152,7 +135,6 @@
     </div>
   </div>
 
-  <!-- Profile Hero -->
   <div class="profile-hero">
     <div class="profile-row">
       <div class="profile-left">
@@ -162,10 +144,10 @@
         </div>
         <div class="user-meta">
           <h3>
-            <span id="u-name">*************</span>
+            <span id="u-name">ADMINN</span>
             <button type="button" class="eye-toggle" id="toggle-privacy">👁️</button>
           </h3>
-          <p>UID: <span id="u-uid">*********</span></p>
+          <p>UID: <span id="u-uid">BE84K92M</span></p>
         </div>
       </div>
       <div class="calendar-icon">📅</div>
@@ -190,7 +172,6 @@
     </div>
   </div>
 
-  <!-- Black Wallet Card -->
   <div class="wallet-card">
     <div class="wallet-grid">
       <div class="w-item">
@@ -216,82 +197,52 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation & Settings -->
-
   <div class="nav-wrapper">
-    <div id="settings-panel">
+    
+    <div class="card" style="background:#111827; border:1px solid #1e293b; border-radius:12px; padding:14px; margin:12px 0;">
+      <h3 style="font-size:15px; color:#38bdf8; margin-bottom:8px;">Invite & Referral Link</h3>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="text" id="ref-link" value="https://bridgeearn.com" readonly style="flex:1; background:#0b0e14; color:#ffffff; border:1px solid #334155; border-radius:8px; padding:8px; font-size:12px;">
+        <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ref-link').value); alert('Referral Link Copied!');" style="background:#38bdf8; color:#0f172a; border:none; border-radius:8px; padding:8px 14px; font-weight:bold; cursor:pointer;">Copy</button>
+      </div>
+    </div>
+<div id="settings-panel">
       <h2>⚙️ Settings</h2>
       <a href="#edit" class="setting-item"><span>Edit Profile / Name</span><span>›</span></a>
+
+
       <a href="#pass" class="setting-item"><span>Change Password</span><span>›</span></a>
-      <a href="#wallet" class="setting-item"><span>Payment / Wallet Setup</span><span>›</span></a>
-      <a href="../login/index.html" onclick="localStorage.removeItem('userName'); localStorage.removeItem('userUid'); localStorage.removeItem('isAdmin'); sessionStorage.clear();" class="setting-item" style="color: #ef4444; font-weight: 700;">
-        <span>Logout</span><span>›</span>
-      </a>
+      <a href="#" id="logout-btn" class="setting-item" style="color:#ef4444;"><span>Logout</span><span>›</span></a>
     </div>
-
-    
-
     <nav class="bottom-nav">
       <a href="../home/index.html" class="nav-item">Home</a>
-      <a href="../assets/index.html" class="nav-item">Assets</a>
-      <a href="../stake/index.html" class="nav-item">Stake</a>
-      <a href="../verify/index.html" class="nav-item">Verify</a>
-      <a href="../members/index.html" class="nav-item">Members</a>
-      <a href="javascript:void(0)" onclick="var p=document.getElementById('settings-panel');p.style.display=(p.style.display==='block'?'none':'block');" class="nav-item active">My</a>
+      <a href="../team/index.html" class="nav-item">Team</a>
+      <a href="../vip/index.html" class="nav-item">VIP</a>
+      <a href="../my/index.html" class="nav-item active">My</a>
     </nav>
   </div>
+  <script type="module" src="./my.js"></script>
 
-  <script>
-    const langs = {
-      en: ["English", "GLOBAL PLATFORM", "Level", "Points", "Wallet Balance", "Return Reward", "Locked Balance"],
-      ur: ["اردو (Urdu)", "عالمی پلیٹ فارم", "لیول", "پوائنٹس", "والٹ بیلنس", "واپسی انعام", "لاک بیلنس"],
-      hi: ["हिन्दी (Hindi)", "ग्लोबल प्लेटफॉर्म", "लेवल", "पॉइंट्स", "वॉलेट बैलेंस", "रिटर्न रिवॉर्ड", "लॉक्ड बैलेंस"],
-      ar: ["العربية (Arabic)", "منصة عالمية", "المستوى", "النقاط", "رصيد المحفظة", "مكافأة العائد", "الرصيد المقفل"],
-      tr: ["Türkçe (Turkish)", "KÜRESEL PLATFORM", "Seviye", "Puan", "Cüzdan Bakiyesi", "İade Ödülü", "Kilitli Bakiye"],
-      fa: ["فارسی (Persian)", "پلتفرم جهانی", "سطح", "امتیاز", "موجودی کیف پول", "پاداش بازگشت", "موجودی قفل شده"],
-      zh: ["中文 (Chinese)", "全球平台", "等级", "积分", "钱包余额", "返还奖励", "锁定余额"],
-      es: ["Español (Spanish)", "PLATAFORMA GLOBAL", "Nivel", "Puntos", "Saldo de Billetera", "Recompensa", "Saldo Bloqueado"],
-      fr: ["Français (French)", "PLATEFORME MONDIALE", "Niveau", "Points", "Solde Portefeuille", "Récompense", "Solde Bloqué"],
-      ru: ["Русский (Russian)", "ГЛОБАЛЬНАЯ ПЛАТФОРМА", "Уровень", "Баллы", "Баланс кошелька", "Награда", "Заблокировано"]
-    };
-
-    const langDd = document.getElementById('my-lang-dd');
-    const contactDd = document.getElementById('my-contact-dd');
-
-    Object.keys(langs).forEach(code => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'dd-item';
-      b.textContent = langs[code][0];
-      b.onclick = () => {
-        const t = langs[code];
-        document.getElementById('t-sub').textContent = t[1];
-        document.getElementById('t-lvl').textContent = t[2];
-        document.getElementById('t-pts').textContent = t[3];
-        document.querySelectorAll('.t-wb').forEach(el => el.textContent = t[4]);
-        document.getElementById('t-rr').textContent = t[5];
-        document.querySelectorAll('.t-lb').forEach(el => el.textContent = t[6]);
-        langDd.style.display = 'none';
-      };
-      langDd.appendChild(b);
-    });
-
-    document.getElementById('my-globe-btn').onclick = () => {
-      contactDd.style.display = 'none';
-      langDd.style.display = langDd.style.display === 'block' ? 'none' : 'block';
-    };
-
-    document.getElementById('my-menu-btn').onclick = () => {
-      langDd.style.display = 'none';
-      contactDd.style.display = contactDd.style.display === 'flex' ? 'none' : 'flex';
-    };
-
-    let hidden = true;
-    document.getElementById('toggle-privacy').onclick = () => {
-      hidden = !hidden;
-      document.getElementById('u-name').textContent = hidden ? '*************' : 'ADMINN';
-      document.getElementById('u-uid').textContent = hidden ? '*********' : '849201735';
-    };
-  </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuBtn = document.getElementById("my-menu-btn");
+  const topHeader = document.querySelector(".top-header");
+  if (menuBtn && topHeader) {
+    topHeader.style.position = "relative";
+    const socialBar = topHeader.querySelector("div[style*='border'], .social-bar") || topHeader.lastElementChild;
+    if (socialBar && socialBar !== menuBtn.parentElement) {
+      socialBar.style.display = "none";
+      socialBar.style.position = "absolute";
+      socialBar.style.top = "100%";
+      socialBar.style.left = "12px";
+      socialBar.style.right = "12px";
+      socialBar.style.zIndex = "9999";
+      menuBtn.addEventListener("click", function() {
+        socialBar.style.display = (socialBar.style.display === "none") ? "flex" : "none";
+      });
+    }
+  }
+});
+</script>
 </body>
 </html>
