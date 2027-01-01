@@ -3,42 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel - BridgeEarn Global</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <title>Admin Panel - BridgeEarn</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 20px 16px 110px 16px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .top-bar h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .card input {
+      width: 100%;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .card input:focus {
+      border-color: #38bdf8;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-danger {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    /* Bottom Nav Bar */
+    .nav-wrapper {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      max-width: 500px;
+      z-index: 9999;
+    }
+    .bottom-nav {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      background-color: #000000;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      padding: 12px 2px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+    }
+    .bottom-nav .nav-item {
+      flex: 1;
+      text-align: center;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      border-right: 1.5px solid #737373;
+      padding: 2px 2px;
+    }
+    .bottom-nav .nav-item:last-child {
+      border-right: none;
+    }
+  </style>
 </head>
 <body>
+
   <div class="top-bar">
-    <h1>Admin Control</h1>
-    <a href="../home/index.html" style="color:#38bdf8; text-decoration:none; font-size:0.9rem;">← Site</a>
+    <h1>🔐 Admin Panel</h1>
+    <a href="../login/index.html" onclick="localStorage.removeItem('isAdmin');" class="logout-btn">Logout</a>
   </div>
-  <div class="container">
-    <div class="card">
-      <h2>+ Nayi Campaign Add Karein</h2>
-      <form id="campaign-form">
-        <input type="text" id="c-title" placeholder="Campaign Title (e.g. Rashan Drive)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <input type="text" id="c-desc" placeholder="Mukhtasar Tafseel" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <input type="number" id="c-target" placeholder="Target Amount (PKR)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <button type="submit" class="btn">Campaign Publish Karein</button>
-      </form>
-    </div>
 
-    <div class="card">
-      <h2>- Kharch (Expense) Add Karein</h2>
-      <form id="expense-form">
-        <input type="text" id="e-title" placeholder="Kis kaam par kharch hua?" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <input type="number" id="e-amount" placeholder="Kharch Raqam (PKR)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <input type="text" id="e-note" placeholder="Receipt / Bill Note" style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
-        <button type="submit" class="btn" style="background:#f43f5e;">Expense Record Karein</button>
-      </form>
-    </div>
+  <div class="card">
+    <h2>+ Nayi Campaign Add Karein</h2>
+    <input type="text" id="camp-title" placeholder="Campaign Title (e.g. Rashan Drive)">
+    <input type="text" id="camp-desc" placeholder="Mukhtasar Tafseel">
+    <input type="number" id="camp-target" placeholder="Target Amount (PKR)">
+    <button type="button" id="publish-camp-btn" class="btn-primary">Campaign Publish Karein</button>
+  </div>
 
-    <div class="card">
-      <h2>Pending Donations (Verify Karein)</h2>
-      <div id="pending-list" style="margin-top:10px;">
-        <p>Pending receipts load ho rahi hain...</p>
-      </div>
+  <div class="card">
+    <h2>- Kharch (Expense) Add Karein</h2>
+    <input type="text" id="exp-title" placeholder="Kis kaam par kharch hua?">
+    <input type="number" id="exp-amount" placeholder="Kharch Raqam (PKR)">
+    <input type="text" id="exp-note" placeholder="Receipt / Bill Note">
+    <button type="button" id="add-exp-btn" class="btn-danger">Expense Record Karein</button>
+  </div>
+
+  <div class="card">
+    <h2>Pending Donations (Verify Karein)</h2>
+    <div id="pending-list">
+      <p style="color: #94a3b8; font-size: 14px;">Pending receipts load ho rahi hain...</p>
     </div>
   </div>
+
+  <div class="nav-wrapper">
+    <nav class="bottom-nav">
+      <a href="../home/index.html" class="nav-item">Home</a>
+      <a href="../assets/index.html" class="nav-item">Assets</a>
+      <a href="../stake/index.html" class="nav-item">Stake</a>
+      <a href="../verify/index.html" class="nav-item">Verify</a>
+      <a href="../members/index.html" class="nav-item">Members</a>
+      <a href="../my/index.html" class="nav-item">My</a>
+    </nav>
+  </div>
+
   <script type="module" src="admin.js"></script>
 </body>
 </html>
