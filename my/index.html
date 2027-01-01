@@ -86,7 +86,7 @@
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: 96%; max-width: 500px; z-index: 9999;
     }
-    #settings-panel { display: block !important; margin-bottom: 85px; 
+    #settings-panel { display: none; margin-top: 14px; margin-bottom: 95px; 
       display: none; background: #0b1120; border: 1.5px solid #38bdf8;
       border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
@@ -199,7 +199,7 @@
 
   <div class="nav-wrapper">
     
-    <div class="card" style="background:#111827; border:1px solid #1e293b; border-radius:12px; padding:14px; margin:12px 0;">
+    <div class="card" style="background:#111827; border:1px solid #1e293b; border-radius:12px; padding:14px; margin:14px 0; position:relative; z-index:1;">
       <h3 style="font-size:15px; color:#38bdf8; margin-bottom:8px;">Invite & Referral Link</h3>
       <div style="display:flex; gap:8px; align-items:center;">
         <input type="text" id="ref-link" value="https://bridgeearn.com" readonly style="flex:1; background:#0b0e14; color:#ffffff; border:1px solid #334155; border-radius:8px; padding:8px; font-size:12px;">
@@ -237,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const settingsPanel = document.getElementById("settings-panel");
 
   if (settingsPanel) {
-    settingsPanel.style.display = "block";
+    settingsPanel.style.display = "none";
     settingsPanel.style.marginBottom = "90px";
   }
 
@@ -284,6 +284,20 @@ document.addEventListener("DOMContentLoaded", function() {
         langDd.style.display = "none";
         alert("Language selected: " + this.innerText);
       });
+    });
+  }
+
+  
+  // Neeche wale "My" button par touch karne se Settings zahir hoga (refresh par wapas chhup jayega)
+  const myNavBtn = document.querySelector(".bottom-nav .nav-item.active, .bottom-nav a[href*='my/index.html']");
+  if (myNavBtn && settingsPanel) {
+    myNavBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      const isHidden = (settingsPanel.style.display === "none" || settingsPanel.style.display === "");
+      settingsPanel.style.display = isHidden ? "block" : "none";
+      if (isHidden) {
+        settingsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     });
   }
 
