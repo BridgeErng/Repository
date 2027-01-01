@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=0.88, maximum-scale=1.0, user-scalable=no">
   <title>My Profile - BridgeEarn</title>
   <link rel="stylesheet" href="../css/responsive.css?v=1">
   <style>
@@ -109,6 +109,22 @@
     .bottom-nav .nav-item:last-child { border-right: none; }
     .bottom-nav .nav-item.active { color: #38bdf8; }
   </style>
+
+  <style id="safe-zoom-out">
+    html { font-size: 12.5px !important; }
+    body {
+      max-width: 430px !important;
+      margin: 0 auto !important;
+      padding-bottom: 80px !important;
+      overflow-x: hidden !important;
+    }
+    .top-header { padding: 8px 12px !important; }
+    .profile-card, .wallet-card, .card {
+      padding: 10px 12px !important;
+      margin: 8px 10px !important;
+      border-radius: 12px !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -209,9 +225,9 @@
 
     <div id="settings-panel">
       <h2>⚙️ Settings</h2>
-      <a href="#edit" class="setting-item"><span>Edit Profile / Name</span><span>›</span></a>
+      
       <a href="#pass" class="setting-item"><span>Change Password</span><span>›</span></a>
-      <a href="#pay" class="setting-item"><span>Payment / Wallet Setup</span><span>›</span></a>
+      
       <a href="#" id="logout-btn" class="setting-item" style="color:#ef4444;"><span>Logout</span><span>›</span></a>
     </div>
     <nav class="bottom-nav">
@@ -320,6 +336,32 @@ document.addEventListener("DOMContentLoaded", function() {
     if (langDd) langDd.style.display = "none";
   });
 });
+</script>
+
+<script id="safe-five-js">
+(function() {
+  function hideOnlySmallBadges() {
+    // Sirf aise elements jin ke andar 2 se kam child tags hon (taake koi bada container kabhi hide na ho)
+    document.querySelectorAll("span, small, p, badge, div").forEach(function(el) {
+      if (el.children.length <= 2 && el.offsetHeight > 0 && el.offsetHeight < 95) {
+        var txt = (el.textContent || "").trim();
+        if (/17\s*July/i.test(txt) || /📅/.test(txt)) {
+          el.style.display = "none";
+        }
+        if ((/Level/i.test(txt) && /Point/i.test(txt)) || /^Level\s*\d+/i.test(txt) || /^Points?\s*[:\-]?\s*\d+/i.test(txt)) {
+          el.style.display = "none";
+        }
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideOnlySmallBadges);
+  } else {
+    hideOnlySmallBadges();
+  }
+  setTimeout(hideOnlySmallBadges, 500);
+  setTimeout(hideOnlySmallBadges, 1500);
+})();
 </script>
 </body>
 </html>
