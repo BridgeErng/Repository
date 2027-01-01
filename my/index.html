@@ -182,7 +182,7 @@
     const toggleBtn = document.getElementById('toggle-settings');
     const settingsPanel = document.getElementById('settings-panel');
 
-    toggleBtn.addEventListener('click', () => {
+    toggleBtn.addEventListener("click", () => { settingsPanel.style.display = settingsPanel.style.display === "block" ? "none" : "block"; }); document.getElementById("logout-btn").addEventListener("click", () => { sessionStorage.clear(); localStorage.clear(); window.location.href = "../login/index.html"; });
       settingsPanel.style.display = settingsPanel.style.display === 'block' ? 'none' : 'block';
     });
   </script>

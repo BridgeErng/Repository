@@ -28,9 +28,7 @@ onAuthStateChanged(auth, async (user) => {
 
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
-    try {
-      await signOut(auth);
-    } catch (e) {}
+    try { await signOut(auth); } catch (e) {}
     sessionStorage.clear();
     localStorage.clear();
     window.location.href = "../login/index.html";
