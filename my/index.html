@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=0.88, maximum-scale=1.0, user-scalable=no">
   <title>My Profile - BridgeEarn</title>
   <link rel="stylesheet" href="../css/responsive.css?v=1">
   <style>
@@ -154,6 +154,22 @@
       padding: 12px;
     }
   </style>
+
+  <style id="zoom-out-clean">
+    html { font-size: 12.5px !important; }
+    body {
+      max-width: 430px !important;
+      margin: 0 auto !important;
+      padding-bottom: 75px !important;
+      overflow-x: hidden !important;
+    }
+    .top-header { padding: 8px 12px !important; }
+    .profile-card, .wallet-card, .card {
+      padding: 10px 12px !important;
+      margin: 8px 10px !important;
+      border-radius: 12px !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -175,93 +191,7 @@
 
     <div id="my-contact-dd" style="display:none; position:absolute; right:14px; top:56px; background:#000000; border:1px solid #38bdf8; border-radius:6px; padding:4px 8px; z-index:10000; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.9);">
       <div style="display:flex; justify-content:space-around; align-items:center; width:100%; padding-bottom:10px; border-bottom:1px solid #1e293b;">
-        <a href="mailto:support@bridgeearn.com" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:13px; display:flex; align-items:center; gap:5px;">📧 Gmail</a>
-        <span style="color:#334155;">|</span>
-        <a href="https://wa.me" target="_blank" style="color:#22c55e; text-decoration:none; font-weight:600; font-size:13px; display:flex; align-items:center; gap:5px;">💬 WhatsApp</a>
-        <span style="color:#334155;">|</span>
-        <a href="https://t.me" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:600; font-size:13px; display:flex; align-items:center; gap:5px;">✈️ Telegram</a>
-      </div>
-      <div style="width:100%; background:#060b14; border:1px solid #1e293b; border-radius:10px; padding:8px 10px;">
-        <div style="font-size:11px; color:#38bdf8; font-weight:600; margin-bottom:5px;">🔗 Invite & Referral Link</div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <input type="text" id="vip-ref-link" value="https://github.io" readonly style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:7px; padding:6px 8px; font-size:11px; outline:none;">
-          <button type="button" id="vip-copy-ref" style="background:linear-gradient(90deg,#38bdf8,#0284c7); color:#04101f; border:none; border-radius:7px; padding:6px 12px; font-weight:700; font-size:11px; cursor:pointer;">Copy</button>
-        </div>
-      </div>
-</div>
-  </div>
-
-  <div class="profile-hero">
-    <div class="profile-row">
-      <div class="profile-left">
-        <div class="avatar-wrap">
-          <div class="crown">👑</div>
-          <div class="avatar-circle">BE</div>
-        </div>
-        <div class="user-meta">
-          <h3>
-            <span id="u-name">ADMINN</span>
-            <button type="button" class="eye-toggle" id="toggle-privacy">👁️</button>
-          </h3>
-          <p>UID: <span id="u-uid">BE84K92M</span></p>
-        </div>
-      </div>
-      <div class="calendar-icon">📅</div>
-    </div>
-
-    <div class="level-points-row">
-      <div class="lp-card">
-        <span style="font-size: 20px;">🏅</span>
-        <div class="lp-info">
-          <span id="t-lvl">Level</span>
-          <strong id="u-level">1</strong>
-        </div>
-        <span style="color: #94a3b8;">›</span>
-      </div>
-      <div class="lp-card">
-        <div class="lp-info">
-          <strong id="u-points">2,040</strong>
-          <span id="t-pts">Points</span>
-        </div>
-        <span style="color: #94a3b8;">›</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="wallet-card">
-    <div class="wallet-grid">
-      <div class="w-item">
-        <label class="t-wb">Wallet Balance</label>
-        <div class="w-val"><span class="coin-t">₮</span> <span id="bal-1">0.00</span></div>
-      </div>
-      <div class="w-item">
-        <label class="t-wb">Wallet Balance</label>
-        <div class="w-val"><span class="coin-be">BE</span> <span id="bal-2">0</span></div>
-      </div>
-      <div class="w-item">
-        <label id="t-rr">Return Reward</label>
-        <div class="w-val"><span class="coin-t">₮</span> <span id="ret-rew">0</span></div>
-      </div>
-      <div class="w-item">
-        <label class="t-lb">Locked Balance</label>
-        <div class="w-val"><span class="coin-t">₮</span> <span id="lock-1">0.00</span></div>
-      </div>
-      <div class="w-item" style="grid-column: span 2;">
-        <label class="t-lb">Locked Balance</label>
-        <div class="w-val"><span class="coin-be">BE</span> <span id="lock-2">0.00</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav-wrapper">
-    
-    
-
-    <div id="settings-panel">
-      <h2>⚙️ Settings</h2>
-      <a href="#edit" class="setting-item"><span>Edit Profile / Name</span><span>›</span></a>
-      <a href="#pass" class="setting-item"><span>Change Password</span><span>›</span></a>
-      <a href="#pay" class="setting-item"><span>Payment / Wallet Setup</span><span>›</span></a>
+        
       <a href="#" id="logout-btn" class="setting-item" style="color:#ef4444;"><span>Logout</span><span>›</span></a>
     </div>
     <nav class="bottom-nav">
@@ -283,6 +213,36 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+
+  // 17 July Calendar aur Level/Point box ko pakka khatam karna
+  function removeUnwantedBoxes() {
+    document.querySelectorAll("div, span, p, section, small, badge").forEach(el => {
+      const txt = (el.textContent || "").trim();
+      if (el.children.length === 0 && (/17\s*july/i.test(txt) || /📅/.test(txt))) {
+        const parentBadge = el.closest("span, div, p") || el;
+        parentBadge.remove();
+      }
+    });
+    document.querySelectorAll("div, section").forEach(box => {
+      const t = (box.textContent || "").toLowerCase();
+      if ((t.includes("level") && t.includes("point")) || (t.includes("points") && box.querySelectorAll("div, span").length < 12 && box.offsetHeight < 180)) {
+        if (!box.classList.contains("wallet-card") && !box.id.includes("settings") && !box.classList.contains("profile-card")) {
+          box.remove();
+        }
+      }
+    });
+    // Settings mein agar kahin se bhi Edit Profile ya Payment Wallet bacha ho to delete karein
+    document.querySelectorAll("#settings-panel a, #settings-panel div").forEach(item => {
+      const it = (item.textContent || "").toLowerCase();
+      if (it.includes("payment") || it.includes("wallet setup") || it.includes("edit profile")) {
+        item.remove();
+      }
+    });
+  }
+  removeUnwantedBoxes();
+  setTimeout(removeUnwantedBoxes, 400);
+  setTimeout(removeUnwantedBoxes, 1200);
+
   const menuBtn = document.getElementById("my-menu-btn");
   const contactDd = document.getElementById("my-contact-dd");
   const globeBtn = document.getElementById("my-globe-btn");
