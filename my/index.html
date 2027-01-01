@@ -947,7 +947,7 @@ document.addEventListener("DOMContentLoaded", function() {
     border: 1px solid rgba(56, 189, 248, 0.45) !important;
     border-radius: 16px !important;
     margin: 6px 10px 8px 10px !important;
-    padding: 10px 14px 8px 10px !important;
+    padding: 10px 12px 8px 10px !important; box-sizing: border-box !important;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.1) !important;
     display: flex !important;
     flex-direction: column !important;
@@ -1088,7 +1088,7 @@ document.addEventListener("DOMContentLoaded", function() {
       topRow.className = "profile-top-row";
 
       const leftGroup = document.createElement("div");
-      leftGroup.className = "profile-left-group";
+      leftGroup.className = "profile-left-group"; leftGroup.style.flex = "1"; leftGroup.style.minWidth = "0"; leftGroup.style.gap = "8px";
       existingChildren.forEach(child => leftGroup.appendChild(child));
 
       // Name styling
@@ -1108,20 +1108,20 @@ document.addEventListener("DOMContentLoaded", function() {
         uidEl.innerHTML = `<span class="uid-pill"><span>${uidText}</span><button onclick="navigator.clipboard.writeText('${uidCode}'); alert('UID Copied: ${uidCode}');" style="background:none; border:none; color:#38bdf8; font-size:10px; cursor:pointer; padding:0;">📋</button></span>`;
       }
 
-                  // Right side par Balanced SYSTEM LIVE aur VIP ADMIN Patti (border se door)
+                        // Right side par Balanced SYSTEM LIVE aur VIP ADMIN Patti (border se 12px andar)
       const rightStack = document.createElement("div");
       rightStack.style.display = "flex";
       rightStack.style.flexDirection = "column";
       rightStack.style.alignItems = "flex-end";
       rightStack.style.gap = "6px";
       rightStack.style.flexShrink = "0";
-      rightStack.style.marginRight = "4px";
+      rightStack.style.marginRight = "12px";
       rightStack.innerHTML = `
-        <div class="live-status-big" style="padding: 5px 10px; font-size: 11px; justify-content: center; border-radius: 9px; width: 128px; box-sizing: border-box;">
+        <div class="live-status-big" style="padding: 5px 10px; font-size: 10.5px; justify-content: center; border-radius: 9px; width: 122px; box-sizing: border-box;">
           <span class="pulse-dot-big" style="width:8px; height:8px; animation: redGreenSignal 1.6s infinite;"></span>
           <span>SYSTEM LIVE</span>
         </div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:5px; width:152px; margin-top:2px; background:linear-gradient(90deg, #f59e0b, #fbbf24); color:#000; font-size:11px; font-weight:900; padding:5px 12px; border-radius:9px; letter-spacing:0.8px; box-shadow:0 0 14px rgba(245,158,11,0.5); white-space:nowrap; box-sizing:border-box;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:5px; width:144px; margin-top:2px; background:linear-gradient(90deg, #f59e0b, #fbbf24); color:#000; font-size:10.5px; font-weight:900; padding:5px 10px; border-radius:9px; letter-spacing:0.7px; box-shadow:0 0 14px rgba(245,158,11,0.5); white-space:nowrap; box-sizing:border-box;">
           <span>👑 VIP ADMIN</span>
         </div>
       `;
