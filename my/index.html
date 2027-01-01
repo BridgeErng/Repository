@@ -301,6 +301,19 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
+  
+  // Logout button par click se foran logout hokar login page par jana
+  const logoutBtn = document.getElementById("logout-btn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      try { sessionStorage.clear(); } catch (err) {}
+      try { localStorage.clear(); } catch (err) {}
+      window.location.href = "../login/index.html";
+    });
+  }
+
   // Bahar touch karne par dono menus band ho jayein
   document.addEventListener("click", function() {
     if (contactBar) contactBar.style.display = "none";
