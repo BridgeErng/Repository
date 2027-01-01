@@ -1108,19 +1108,19 @@ document.addEventListener("DOMContentLoaded", function() {
         uidEl.innerHTML = `<span class="uid-pill"><span>${uidText}</span><button onclick="navigator.clipboard.writeText('${uidCode}'); alert('UID Copied: ${uidCode}');" style="background:none; border:none; color:#38bdf8; font-size:10px; cursor:pointer; padding:0;">📋</button></span>`;
       }
 
-      // Right side par Upar SYSTEM LIVE aur Neeche Golden VIP ADMIN Patti
+            // Right side par Bada SYSTEM LIVE aur Red Nishan tak Lambi Golden VIP ADMIN Patti
       const rightStack = document.createElement("div");
       rightStack.style.display = "flex";
       rightStack.style.flexDirection = "column";
-      rightStack.style.alignItems = "stretch";
-      rightStack.style.gap = "5px";
+      rightStack.style.alignItems = "flex-end";
+      rightStack.style.gap = "7px";
       rightStack.style.flexShrink = "0";
       rightStack.innerHTML = `
-        <div class="live-status-big" style="padding: 4px 10px; font-size: 10.5px; justify-content: center;">
-          <span class="pulse-dot-big" style="width:7px; height:7px;"></span>
+        <div class="live-status-big" style="padding: 6px 14px; font-size: 12px; justify-content: center; border-radius: 10px; min-width: 138px;">
+          <span class="pulse-dot-big" style="width:9px; height:9px; animation: redGreenSignal 1.6s infinite;"></span>
           <span>SYSTEM LIVE</span>
         </div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:4px; background:linear-gradient(90deg, #f59e0b, #fbbf24); color:#000; font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:9px; letter-spacing:0.6px; box-shadow:0 0 12px rgba(245,158,11,0.45); white-space:nowrap;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:6px; width:168px; margin-top:2px; background:linear-gradient(90deg, #f59e0b, #fbbf24); color:#000; font-size:11.5px; font-weight:900; padding:5px 16px; border-radius:9px; letter-spacing:1px; box-shadow:0 0 15px rgba(245,158,11,0.55); white-space:nowrap; box-sizing:border-box;">
           <span>👑 VIP ADMIN</span>
         </div>
       `;
