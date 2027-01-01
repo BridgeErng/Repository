@@ -685,7 +685,7 @@
       const uid = item.uid || item.userId || item.customUid || item.id || "N/A";
 
       rowsHTML += `
-        <div class="member-row">
+        <div class="member-row" onclick="copyMemberUID('${uid}', this)" style="cursor:pointer; user-select:none;" title="Touch to copy UID">
           <div class="member-left">
             <div class="serial-badge">#${serial}</div>
             <div class="member-info">
