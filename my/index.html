@@ -5,157 +5,229 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile - BridgeEarn</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    body {
-      background-color: #0f172a;
-      color: #f8fafc;
-      padding: 20px 16px 130px 16px;
-    }
-    .top-bar {
-      margin-bottom: 20px;
-    }
-    .top-bar h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .card {
-      background: #1e293b;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-      border: 1px solid #334155;
-    }
-    .nav-wrapper {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 96%;
-      max-width: 500px;
-      z-index: 9999;
-    }
-    .settings-float-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 8px;
-    }
-    .settings-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: #0b0e14; color: #ffffff; padding-bottom: 130px; min-height: 100vh; }
+    
+    /* Top Header */
+    .top-header {
       background-color: #000000;
-      color: #38bdf8;
-      border: 1.5px solid #d1d5db;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
-    }
-    .settings-btn svg {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
-    }
-    #settings-panel {
-      display: none;
-      background: #0b1120;
-      border: 1.5px solid #38bdf8;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
-    }
-    #settings-panel h2 {
-      font-size: 14px;
-      color: #38bdf8;
-      margin-bottom: 8px;
-    }
-    .setting-item {
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
       border-bottom: 1px solid #1e293b;
-      font-size: 14px;
-      color: #e2e8f0;
-      text-decoration: none;
-      cursor: pointer;
     }
-    .setting-item:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; color: #ffffff;
     }
-    .bottom-nav {
-      display: flex;
-      justify-content: space-evenly;
-      align-items: center;
+    .brand-text h2 { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand-text p { font-size: 9px; color: #38bdf8; letter-spacing: 1.2px; font-weight: 700; }
+    .header-icons { display: flex; align-items: center; gap: 14px; font-size: 20px; }
+    .icon-btn { background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer; position: relative; }
+    .notif-dot { position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; }
+
+    /* Profile Hero Gradient Area */
+    .profile-hero {
+      background: linear-gradient(135deg, #1b3a3a 0%, #2a2426 55%, #161b26 100%);
+      padding: 24px 18px 80px 18px;
+      position: relative;
+    }
+    .profile-row { display: flex; align-items: center; justify-content: space-between; }
+    .profile-left { display: flex; align-items: center; gap: 16px; }
+    .avatar-wrap { position: relative; width: 68px; height: 68px; }
+    .crown { position: absolute; top: -18px; left: -6px; font-size: 28px; transform: rotate(-18deg); }
+    .avatar-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, #334155, #0f172a);
+      border: 2px solid #fbbf24;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 800; color: #ffffff;
+    }
+    .user-meta h3 { font-size: 18px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+    .user-meta p { font-size: 14px; color: #cbd5e1; margin-top: 6px; font-weight: 600; }
+    .eye-toggle { background: none; border: none; color: #cbd5e1; font-size: 17px; cursor: pointer; }
+    .calendar-icon { font-size: 22px; color: #cbd5e1; }
+
+    /* Level & Points Cards */
+    .level-points-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-top: 20px;
+    }
+    .lp-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .lp-info { text-align: center; flex: 1; }
+    .lp-info span { display: block; font-size: 13px; color: #e2e8f0; font-weight: 600; }
+    .lp-info strong { display: block; font-size: 16px; color: #ffffff; margin-top: 2px; }
+
+    /* Black Wallet Card */
+    .wallet-card {
       background-color: #000000;
-      border: 1.5px solid #d1d5db;
-      border-radius: 8px;
-      padding: 12px 2px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin: -58px 16px 16px 16px;
+      position: relative;
+      z-index: 10;
+      border: 1px solid #1e293b;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 12px;
+    }
+    .w-item label { display: block; font-size: 13px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+    .w-val { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; color: #ffffff; }
+    .coin-t {
+      width: 20px; height: 20px; border-radius: 50%; background: #2dd4bf; color: #000000;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900;
+    }
+    .coin-be {
+      width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900;
+    }
+
+    /* Bottom Nav & Floating Settings */
+    .nav-wrapper {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: 96%; max-width: 500px; z-index: 9999;
+    }
+    .settings-float-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .settings-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: #000000; color: #38bdf8;
+      border: 1.5px solid #d1d5db; padding: 7px 14px;
+      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    #settings-panel {
+      display: none; background: #0b1120; border: 1.5px solid #38bdf8;
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+    }
+    #settings-panel h2 { font-size: 14px; color: #38bdf8; margin-bottom: 8px; }
+    .setting-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #1e293b;
+      font-size: 14px; color: #e2e8f0; text-decoration: none;
+    }
+    .setting-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .bottom-nav {
+      display: flex; justify-content: space-evenly; align-items: center;
+      background-color: #000000; border: 1.5px solid #d1d5db;
+      border-radius: 8px; padding: 12px 2px;
     }
     .bottom-nav .nav-item {
-      flex: 1;
-      text-align: center;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      border-right: 1.5px solid #737373;
-      padding: 2px 2px;
+      flex: 1; text-align: center; color: #ffffff; text-decoration: none;
+      font-weight: 700; font-size: 13px; border-right: 1.5px solid #737373; padding: 2px 2px;
     }
-    .bottom-nav .nav-item:last-child {
-      border-right: none;
-    }
-    .bottom-nav .nav-item.active {
-      color: #38bdf8;
-    }
+    .bottom-nav .nav-item:last-child { border-right: none; }
+    .bottom-nav .nav-item.active { color: #38bdf8; }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
-    <h1>My Account</h1>
+  <!-- Top Header -->
+  <div class="top-header">
+    <div class="brand-box">
+      <div class="brand-logo">BE</div>
+      <div class="brand-text">
+        <h2>BRIDGEEARN</h2>
+        <p>GLOBAL PLATFORM</p>
+      </div>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+      <button class="icon-btn" onclick="window.location.href='../login/index.html'">🌐</button>
+      <button class="icon-btn" onclick="var p=document.getElementById('settings-panel');p.style.display=(p.style.display==='block'?'none':'block');">☰</button>
+    </div>
   </div>
 
-  <div class="card" id="profile-info">
-    <p style="color: #94a3b8; font-size: 14px;">Member Account</p>
+  <!-- Profile Hero -->
+  <div class="profile-hero">
+    <div class="profile-row">
+      <div class="profile-left">
+        <div class="avatar-wrap">
+          <div class="crown">👑</div>
+          <div class="avatar-circle">BE</div>
+        </div>
+        <div class="user-meta">
+          <h3>
+            <span id="u-name">*************</span>
+            <button type="button" class="eye-toggle" id="toggle-privacy">👁️</button>
+          </h3>
+          <p>UID: <span id="u-uid">*********</span></p>
+        </div>
+      </div>
+      <div class="calendar-icon">📅</div>
+    </div>
+
+    <div class="level-points-row">
+      <div class="lp-card">
+        <span style="font-size: 20px;">🏅</span>
+        <div class="lp-info">
+          <span>Level</span>
+          <strong id="u-level">1</strong>
+        </div>
+        <span style="color: #94a3b8;">›</span>
+      </div>
+      <div class="lp-card">
+        <div class="lp-info">
+          <strong id="u-points">2,040</strong>
+          <span>Points</span>
+        </div>
+        <span style="color: #94a3b8;">›</span>
+      </div>
+    </div>
   </div>
 
+  <!-- Black Wallet Card -->
+  <div class="wallet-card">
+    <div class="wallet-grid">
+      <div class="w-item">
+        <label>Wallet Balance</label>
+        <div class="w-val"><span class="coin-t">₮</span> <span id="bal-1">0.00</span></div>
+      </div>
+      <div class="w-item">
+        <label>Wallet Balance</label>
+        <div class="w-val"><span class="coin-be">BE</span> <span id="bal-2">0</span></div>
+      </div>
+      <div class="w-item">
+        <label>Return Reward</label>
+        <div class="w-val"><span class="coin-t">₮</span> <span id="ret-rew">0</span></div>
+      </div>
+      <div class="w-item">
+        <label>Locked Balance</label>
+        <div class="w-val"><span class="coin-t">₮</span> <span id="lock-1">0.00</span></div>
+      </div>
+      <div class="w-item" style="grid-column: span 2;">
+        <label>Locked Balance</label>
+        <div class="w-val"><span class="coin-be">BE</span> <span id="lock-2">0.00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation & Settings -->
   <div class="nav-wrapper">
     <div id="settings-panel">
       <h2>⚙️ Settings</h2>
-      <a href="#edit" class="setting-item">
-        <span>Edit Profile / Name</span>
-        <span>›</span>
-      </a>
-      <a href="#pass" class="setting-item">
-        <span>Change Password</span>
-        <span>›</span>
-      </a>
-      <a href="#wallet" class="setting-item">
-        <span>Payment / Wallet Setup</span>
-        <span>›</span>
-      </a>
+      <a href="#edit" class="setting-item"><span>Edit Profile / Name</span><span>›</span></a>
+      <a href="#pass" class="setting-item"><span>Change Password</span><span>›</span></a>
+      <a href="#wallet" class="setting-item"><span>Payment / Wallet Setup</span><span>›</span></a>
       <a href="../login/index.html" onclick="localStorage.clear(); sessionStorage.clear();" class="setting-item" style="color: #ef4444; font-weight: 700;">
-        <span>Logout</span>
-        <span>›</span>
+        <span>Logout</span><span>›</span>
       </a>
     </div>
 
     <div class="settings-float-row">
-      <button type="button" class="settings-btn" onclick="var p=document.getElementById('settings-panel'); p.style.display=(p.style.display==='block'?'none':'block');">
-        <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
-        Settings
+      <button type="button" class="settings-btn" onclick="var p=document.getElementById('settings-panel');p.style.display=(p.style.display==='block'?'none':'block');">
+        ⚙️ Settings
       </button>
     </div>
 
@@ -163,11 +235,20 @@
       <a href="../home/index.html" class="nav-item">Home</a>
       <a href="../assets/index.html" class="nav-item">Assets</a>
       <a href="../stake/index.html" class="nav-item">Stake</a>
+
       <a href="../verify/index.html" class="nav-item">Verify</a>
       <a href="../members/index.html" class="nav-item">Members</a>
       <a href="../my/index.html" class="nav-item active">My</a>
     </nav>
   </div>
 
+  <script>
+    let hidden = true;
+    document.getElementById('toggle-privacy').onclick = () => {
+      hidden = !hidden;
+      document.getElementById('u-name').textContent = hidden ? '*************' : 'BridgeEarn Member';
+      document.getElementById('u-uid').textContent = hidden ? '*********' : '849201735';
+    };
+  </script>
 </body>
 </html>
