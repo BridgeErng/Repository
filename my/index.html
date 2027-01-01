@@ -125,6 +125,33 @@
       border-radius: 12px !important;
     }
   </style>
+
+  <style id="vip-top-dd-css">
+    #my-contact-dd {
+      display: none;
+      flex-direction: column !important;
+      gap: 10px !important;
+      position: absolute !important;
+      top: 100% !important;
+      left: 10px !important;
+      right: 10px !important;
+      width: auto !important;
+      transform: none !important;
+      background: linear-gradient(145deg, #0b1220, #111c33) !important;
+      border: 1.5px solid #38bdf8 !important;
+      border-radius: 14px !important;
+      padding: 12px !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9) !important;
+      z-index: 99999 !important;
+    }
+    .avatar, .profile-pic, #user-avatar, [id*="avatar"], [class*="avatar"] {
+      cursor: pointer !important;
+      overflow: hidden !important;
+      border: 2px solid #38bdf8 !important;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -145,10 +172,21 @@
     <div id="my-lang-dd" class="top-dropdown"></div>
 
     <div id="my-contact-dd" style="display:none; position:absolute; right:14px; top:56px; background:#000000; border:1px solid #38bdf8; border-radius:6px; padding:4px 8px; z-index:10000; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.9);">
-      <a href="mailto:support@bridgeearn.com" style="color:#ffffff; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px; border-right:1px solid #475569;">📧 Gmail</a>
-      <a href="https://wa.me" target="_blank" style="color:#22c55e; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px; border-right:1px solid #475569;">💬 WhatsApp</a>
-      <a href="https://t.me" target="_blank" style="color:#38bdf8; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px;">✈️ Telegram</a>
-    </div>
+      <div style="display:flex; justify-content:space-around; align-items:center; width:100%; padding-bottom:8px; border-bottom:1px solid #1e293b;">
+        <a href="mailto:support@bridgeearn.com" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:12px;">📧 Gmail</a>
+        <span style="color:#334155;">|</span>
+        <a href="https://wa.me" target="_blank" style="color:#22c55e; text-decoration:none; font-weight:600; font-size:12px;">💬 WhatsApp</a>
+        <span style="color:#334155;">|</span>
+        <a href="https://t.me" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:600; font-size:12px;">✈️ Telegram</a>
+      </div>
+      <div style="width:100%; background:#060b14; border:1px solid #1e293b; border-radius:9px; padding:8px;">
+        <div style="font-size:11px; color:#38bdf8; font-weight:600; margin-bottom:4px;">🔗 Invite & Referral Link</div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="text" id="vip-ref-link" value="https://github.io" readonly style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:6px; padding:5px 7px; font-size:11px;">
+          <button type="button" id="vip-copy-ref" style="background:#38bdf8; color:#04101f; border:none; border-radius:6px; padding:5px 10px; font-weight:700; font-size:11px; cursor:pointer;">Copy</button>
+        </div>
+      </div>
+</div>
   </div>
 
   <div class="profile-hero">
@@ -215,13 +253,7 @@
 
   <div class="nav-wrapper">
     
-    <div class="card" style="background:#111827; border:1px solid #1e293b; border-radius:12px; padding:14px; margin:14px 0; position:relative; z-index:1;">
-      <h3 style="font-size:15px; color:#38bdf8; margin-bottom:8px;">Invite & Referral Link</h3>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <input type="text" id="ref-link" value="https://bridgeearn.com" readonly style="flex:1; background:#0b0e14; color:#ffffff; border:1px solid #334155; border-radius:8px; padding:8px; font-size:12px;">
-        <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ref-link').value); alert('Referral Link Copied!');" style="background:#38bdf8; color:#0f172a; border:none; border-radius:8px; padding:8px 14px; font-weight:bold; cursor:pointer;">Copy</button>
-      </div>
-    </div>
+    
 
     <div id="settings-panel">
       <h2>⚙️ Settings</h2>
@@ -362,6 +394,54 @@ document.addEventListener("DOMContentLoaded", function() {
   setTimeout(hideOnlySmallBadges, 500);
   setTimeout(hideOnlySmallBadges, 1500);
 })();
+</script>
+<input type="file" id="avatar-upload-input" accept="image/*" style="display:none;">
+
+<script id="vip-avatar-ref-js">
+document.addEventListener("DOMContentLoaded", function() {
+  const copyBtn = document.getElementById("vip-copy-ref");
+  const refInput = document.getElementById("vip-ref-link");
+  const avatarInput = document.getElementById("avatar-upload-input");
+
+  const uidEl = document.getElementById("user-uid") || document.querySelector("[id*='uid']");
+  if (uidEl && refInput) {
+    const u = uidEl.textContent.replace(/[^a-zA-Z0-9]/g, "");
+    if (u) refInput.value = "https://github.io" + u;
+  }
+
+  if (copyBtn && refInput) {
+    copyBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      navigator.clipboard.writeText(refInput.value);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => copyBtn.textContent = "Copy", 1500);
+    });
+  }
+
+  const avatarCircle = document.querySelector(".avatar, .profile-pic, #user-avatar, [id*='avatar'], [class*='avatar']");
+  if (avatarCircle && avatarInput) {
+    const savedPic = localStorage.getItem("member_profile_pic");
+    if (savedPic) {
+      avatarCircle.style.backgroundImage = `url(${savedPic})`;
+      avatarCircle.textContent = "";
+    }
+    avatarCircle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      avatarInput.click();
+    });
+    avatarInput.addEventListener("change", function() {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        localStorage.setItem("member_profile_pic", ev.target.result);
+        avatarCircle.style.backgroundImage = `url(${ev.target.result})`;
+        avatarCircle.textContent = "";
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+});
 </script>
 </body>
 </html>
