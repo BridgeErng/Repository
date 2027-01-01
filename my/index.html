@@ -352,7 +352,51 @@
       </div>
     </div>
 
-    <div class="wallet-card">
+    
+<!-- TRC20 Deposit Address Box -->
+<div class="vip-fund-box" style="margin-top: 16px; margin-bottom: 12px; border-top: 2px solid #ef4444; padding: 14px;">
+  <div class="vip-fund-title" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <span>TRC20 Deposit Address (USDT)</span>
+    <span class="vip-fund-badge" style="background:rgba(239,68,68,0.2); color:#ef4444;">TRON NETWORK</span>
+  </div>
+  <div class="admin-only-ctrl" style="display:flex; gap:8px; margin-bottom:8px;">
+    <input type="text" id="admin-trc20-input" placeholder="Admin TRC20 Address likhein..." style="flex:1; background:#0b0f19; border:1px solid #334155; color:#fff; padding:8px; border-radius:8px; font-size:12px;">
+    <button id="save-trc20-btn" style="background:#ef4444; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:bold; cursor:pointer;">Save</button>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center; background:#0b0f19; padding:10px; border-radius:8px; border:1px dashed #334155;">
+    <span id="user-trc20-addr" style="font-size:12px; color:#e2e8f0; word-break:break-all;">Loading TRC20 address...</span>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('user-trc20-addr').innerText); alert('TRC20 Address Copied!');" style="background:#1e293b; color:#38bdf8; border:none; padding:5px 10px; border-radius:6px; font-size:11px; cursor:pointer; margin-left:8px;">Copy</button>
+  </div>
+</div>
+
+<!-- TRC20 Deposit Funds & Gas Fee Funds (Sirf Admin ke liye) -->
+<div class="vip-funds-grid admin-only-stats" style="margin-bottom: 15px;">
+  <div class="vip-fund-box left-box" style="border-top: 2px solid #ef4444;">
+    <div class="vip-fund-title">
+      <span>Deposit Funds</span>
+      <span class="vip-fund-badge" style="background:rgba(239,68,68,0.2); color:#ef4444;">TRC20</span>
+    </div>
+    <div class="vip-fund-amount">
+      <span class="vip-coin-icon" style="background:#ef4444;">₮</span>
+      <span id="trc20-deposit-funds-val">0.00</span>
+    </div>
+    <div class="vip-fund-sub">TRC20 Members Deposits</div>
+  </div>
+
+  <div class="vip-fund-box right-box">
+    <div class="vip-fund-title">
+      <span>Gas Fee Funds</span>
+      <span class="vip-fund-badge">8% FEE</span>
+    </div>
+    <div class="vip-fund-amount">
+      <span class="vip-coin-icon">₮</span>
+      <span id="trc20-gas-fee-val">0.00</span>
+    </div>
+    <div class="vip-fund-sub">TRC20 8% Cut Per Withdrawal</div>
+  </div>
+</div>
+
+<div class="wallet-card">
     <div class="wallet-grid">
       <div class="w-item">
         <label class="t-wb">Wallet Balance</label>
@@ -654,5 +698,59 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 })();
 </script>
+
+<script type="module">
+  import { db } from "../firebase-config.js";
+  import { doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const isAdmin = (localStorage.getItem("isAdmin") === "true");
+
+  // Agar normal user hai to Admin inputs aur Deposit/Gas Fee boxes chupa dein
+  if (!isAdmin) {
+    document.querySelectorAll(".admin-only-ctrl, .admin-only-stats, .vip-funds-grid").forEach(el => {
+      el.style.display = "none";
+    });
+  }
+
+  // Firebase se live BEP20 aur TRC20 addresses load karein
+  const walletRef = doc(db, "settings", "wallet_addresses");
+  onSnapshot(walletRef, (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      document.getElementById("user-bep20-addr").innerText = data.bep20 || "BEP20 Address set nahi hai";
+      document.getElementById("user-trc20-addr").innerText = data.trc20 || "TRC20 Address set nahi hai";
+      if (isAdmin) {
+        if (data.bep20) document.getElementById("admin-bep20-input").value = data.bep20;
+        if (data.trc20) document.getElementById("admin-trc20-input").value = data.trc20;
+      }
+    } else {
+      document.getElementById("user-bep20-addr").innerText = "BEP20 Address set nahi hai";
+      document.getElementById("user-trc20-addr").innerText = "TRC20 Address set nahi hai";
+    }
+  });
+
+  // Admin Save BEP20
+  const saveBepBtn = document.getElementById("save-bep20-btn");
+  if (saveBepBtn) {
+    saveBepBtn.addEventListener("click", async () => {
+      const addr = document.getElementById("admin-bep20-input").value.trim();
+      if (!addr) return alert("Pehle BEP20 address likhein!");
+      await setDoc(walletRef, { bep20: addr }, { merge: true });
+      alert("BEP20 Address live update ho gaya!");
+    });
+  }
+
+  // Admin Save TRC20
+  const saveTrcBtn = document.getElementById("save-trc20-btn");
+  if (saveTrcBtn) {
+    saveTrcBtn.addEventListener("click", async () => {
+      const addr = document.getElementById("admin-trc20-input").value.trim();
+      if (!addr) return alert("Pehle TRC20 address likhein!");
+      await setDoc(walletRef, { trc20: addr }, { merge: true });
+      alert("TRC20 Address live update ho gaya!");
+    });
+  }
+</script>
+
 </body>
 </html>
