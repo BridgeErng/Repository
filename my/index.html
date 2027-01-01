@@ -189,44 +189,26 @@
 </div>
   </div>
 
-  <div class="profile-hero">
-    <div class="profile-row">
-      <div class="profile-left">
-        <div class="avatar-wrap">
-          <div class="crown">👑</div>
-          <div class="avatar-circle">BE</div>
+  
+    <div class="profile-hero">
+      <div class="profile-row">
+        <div class="profile-left">
+          <div class="avatar-wrap">
+            <div class="crown">👑</div>
+            <div class="avatar-circle" title="Tap to upload photo">BE</div>
+          </div>
+          <div class="user-meta">
+            <h3>
+              <span id="u-name">ADMINN</span>
+              <button type="button" class="eye-toggle" id="toggle-privacy">👁️</button>
+            </h3>
+            <p>UID: <span id="u-uid">BE84K92M</span></p>
+          </div>
         </div>
-        <div class="user-meta">
-          <h3>
-            <span id="u-name">ADMINN</span>
-            <button type="button" class="eye-toggle" id="toggle-privacy">👁️</button>
-          </h3>
-          <p>UID: <span id="u-uid">BE84K92M</span></p>
-        </div>
-      </div>
-      <div class="calendar-icon">📅</div>
-    </div>
-
-    <div class="level-points-row">
-      <div class="lp-card">
-        <span style="font-size: 20px;">🏅</span>
-        <div class="lp-info">
-          <span id="t-lvl">Level</span>
-          <strong id="u-level">1</strong>
-        </div>
-        <span style="color: #94a3b8;">›</span>
-      </div>
-      <div class="lp-card">
-        <div class="lp-info">
-          <strong id="u-points">2,040</strong>
-          <span id="t-pts">Points</span>
-        </div>
-        <span style="color: #94a3b8;">›</span>
       </div>
     </div>
-  </div>
 
-  <div class="wallet-card">
+    <div class="wallet-card">
     <div class="wallet-grid">
       <div class="w-item">
         <label class="t-wb">Wallet Balance</label>
@@ -403,7 +385,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const refInput = document.getElementById("vip-ref-link");
   const avatarInput = document.getElementById("avatar-upload-input");
 
-  const uidEl = document.getElementById("user-uid") || document.querySelector("[id*='uid']");
+  const uidEl = document.getElementById("u-uid") || document.querySelector("[id*='uid']");
   if (uidEl && refInput) {
     const u = uidEl.textContent.replace(/[^a-zA-Z0-9]/g, "");
     if (u) refInput.value = "https://github.io" + u;
@@ -418,7 +400,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  const avatarCircle = document.querySelector(".avatar, .profile-pic, #user-avatar, [id*='avatar'], [class*='avatar']");
+  const avatarCircle = document.querySelector(".avatar-circle");
   if (avatarCircle && avatarInput) {
     const savedPic = localStorage.getItem("member_profile_pic");
     if (savedPic) {
