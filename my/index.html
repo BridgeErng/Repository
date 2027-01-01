@@ -145,10 +145,10 @@
     <div id="my-lang-dd" class="top-dropdown"></div>
 
     <!-- 3-Line Contact Menu (Gmail, WhatsApp, Telegram) -->
-    <div id="my-contact-dd" class="top-dropdown">
-      <a href="mailto:support@bridgeearn.com" class="dd-item"><span>📧</span><span>Gmail</span></a>
-      <a href="https://wa.me" target="_blank" class="dd-item"><span>💬</span><span>WhatsApp</span></a>
-      <a href="https://t.me" target="_blank" class="dd-item"><span>✈️</span><span>Telegram</span></a>
+    <div id="my-contact-dd" style="display:none; position:absolute; right:14px; top:56px; background:#000000; border:1px solid #38bdf8; border-radius:6px; padding:4px 8px; z-index:10000; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.9);">
+      <a href="mailto:support@bridgeearn.com" style="color:#ffffff; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px; border-right:1px solid #475569;">📧 Gmail</a>
+      <a href="https://wa.me" target="_blank" style="color:#22c55e; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px; border-right:1px solid #475569;">💬 WhatsApp</a>
+      <a href="https://t.me" target="_blank" style="color:#38bdf8; text-decoration:none; font-size:11px; font-weight:700; padding:2px 6px;">✈️ Telegram</a>
     </div>
   </div>
 
@@ -283,7 +283,7 @@
 
     document.getElementById('my-menu-btn').onclick = () => {
       langDd.style.display = 'none';
-      contactDd.style.display = contactDd.style.display === 'block' ? 'none' : 'block';
+      contactDd.style.display = contactDd.style.display === 'flex' ? 'none' : 'flex';
     };
 
     let hidden = true;
