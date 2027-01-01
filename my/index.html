@@ -225,6 +225,43 @@
       margin-top: 4px;
     }
   </style>
+
+  <style id="vip-large-boxes-css">
+    .wallet-card, .wallet-box, [class*="wallet"] {
+      display: none !important;
+    }
+    .vip-funds-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 12px !important;
+      margin: 14px 12px !important;
+    }
+    .vip-fund-box {
+      padding: 18px 14px !important;
+      min-height: 115px !important;
+      border-radius: 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+    .vip-fund-title {
+      font-size: 13px !important;
+      margin-bottom: 10px !important;
+    }
+    .vip-fund-amount {
+      font-size: 22px !important;
+      gap: 8px !important;
+    }
+    .vip-coin-icon {
+      width: 24px !important;
+      height: 24px !important;
+      font-size: 13px !important;
+    }
+    .vip-fund-sub {
+      font-size: 11px !important;
+      margin-top: 8px !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -545,6 +582,16 @@ document.addEventListener("DOMContentLoaded", function() {
     const prev = parseFloat(localStorage.getItem("total_deposit_funds") || "0");
     localStorage.setItem("total_deposit_funds", (prev + val).toFixed(2));
     refreshVipFunds();
+
+  document.querySelectorAll("div, section").forEach(function(box) {
+    if (!box.classList.contains("vip-funds-grid") && !box.classList.contains("vip-fund-box")) {
+      var txt = (box.textContent || "");
+      if (txt.includes("Return Reward") && txt.includes("Locked Balance")) {
+        box.style.display = "none";
+      }
+    }
+  });
+
   };
 
   // Global helper: Har withdrawal par 8% gas fee kat kar Gas Fee Funds box mein jama ho
@@ -554,6 +601,16 @@ document.addEventListener("DOMContentLoaded", function() {
     const prevGas = parseFloat(localStorage.getItem("total_gas_fee_funds") || "0");
     localStorage.setItem("total_gas_fee_funds", (prevGas + fee8Percent).toFixed(2));
     refreshVipFunds();
+
+  document.querySelectorAll("div, section").forEach(function(box) {
+    if (!box.classList.contains("vip-funds-grid") && !box.classList.contains("vip-fund-box")) {
+      var txt = (box.textContent || "");
+      if (txt.includes("Return Reward") && txt.includes("Locked Balance")) {
+        box.style.display = "none";
+      }
+    }
+  });
+
     return {
       grossAmount: wAmt,
       gasFee8Percent: fee8Percent,
@@ -562,6 +619,16 @@ document.addEventListener("DOMContentLoaded", function() {
   };
 
   refreshVipFunds();
+
+  document.querySelectorAll("div, section").forEach(function(box) {
+    if (!box.classList.contains("vip-funds-grid") && !box.classList.contains("vip-fund-box")) {
+      var txt = (box.textContent || "");
+      if (txt.includes("Return Reward") && txt.includes("Locked Balance")) {
+        box.style.display = "none";
+      }
+    }
+  });
+
 });
 </script>
 </body>
