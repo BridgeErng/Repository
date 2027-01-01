@@ -229,11 +229,7 @@
       </a>
     </div>
 
-    <div class="settings-float-row">
-      <button type="button" class="settings-btn" onclick="var p=document.getElementById('settings-panel');p.style.display=(p.style.display==='block'?'none':'block');">
-        ⚙️ Settings
-      </button>
-    </div>
+    
 
     <nav class="bottom-nav">
       <a href="../home/index.html" class="nav-item">Home</a>
@@ -241,7 +237,7 @@
       <a href="../stake/index.html" class="nav-item">Stake</a>
       <a href="../verify/index.html" class="nav-item">Verify</a>
       <a href="../members/index.html" class="nav-item">Members</a>
-      <a href="../my/index.html" class="nav-item active">My</a>
+      <a href="javascript:void(0)" onclick="var p=document.getElementById('settings-panel');p.style.display=(p.style.display==='block'?'none':'block');" class="nav-item active">My</a>
     </nav>
   </div>
 
