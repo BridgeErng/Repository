@@ -1267,70 +1267,84 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 
+
+
+
 <script id="live-usdt-ticker">
-  let currentUsdtPkrRate = 278.50;
+  document.addEventListener("DOMContentLoaded", function() {
+    let livePkrRate = 278.50;
 
-  function calculateAllPkrAmounts() {
-    const grids = document.querySelectorAll(".vip-funds-grid");
-    if (grids.length >= 2) {
-      // First grid = BEP20 (Left: Deposit, Right: Gas Fee)
-      const bepAmounts = grids[0].querySelectorAll(".vip-fund-amount");
-      if (bepAmounts.length >= 2) {
-        const bepDep = parseFloat(bepAmounts[0].innerText.replace(/[^0-9.]/g, "")) || 0;
-        const bepGas = parseFloat(bepAmounts[1].innerText.replace(/[^0-9.]/g, "")) || 0;
-        const elDep = document.getElementById("bep20-dep-pkr");
-        const elGas = document.getElementById("bep20-gas-pkr");
-        if (elDep) elDep.innerText = `≈ ₨ ${(bepDep * currentUsdtPkrRate).toLocaleString("en-PK", {minimumFractionDigits: 2, maximumFractionDigits: 2})} PKR`;
-        if (elGas) elGas.innerText = `≈ ₨ ${(bepGas * currentUsdtPkrRate).toLocaleString("en-PK", {minimumFractionDigits: 2, maximumFractionDigits: 2})} PKR`;
+    // 1. BEP20 aur TRC20 Address headers mein Live Rate pill inject karna
+    document.querySelectorAll(".vip-fund-title span").forEach(sp => {
+      const t = sp.textContent.trim();
+      if (t === "BEP20 Deposit Address (USDT)") {
+        sp.innerHTML = `BEP20 Address <span class="usdt-pkr-badge" style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.5); color:#34d399; font-size:9.5px; padding:2px 6px; border-radius:6px; margin-left:4px; font-weight:800;">1 USDT = ₨...</span>`;
+      } else if (t === "TRC20 Deposit Address (USDT)") {
+        sp.innerHTML = `TRC20 Address <span class="usdt-pkr-badge" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.5); color:#f87171; font-size:9.5px; padding:2px 6px; border-radius:6px; margin-left:4px; font-weight:800;">1 USDT = ₨...</span>`;
       }
-
-      // Second grid = TRC20 (Left: Deposit, Right: Gas Fee)
-      const trcAmounts = grids[1].querySelectorAll(".vip-fund-amount");
-      if (trcAmounts.length >= 2) {
-        const trcDep = parseFloat(trcAmounts[0].innerText.replace(/[^0-9.]/g, "")) || 0;
-        const trcGas = parseFloat(trcAmounts[1].innerText.replace(/[^0-9.]/g, "")) || 0;
-        const elTrcDep = document.getElementById("trc20-dep-pkr");
-        const elTrcGas = document.getElementById("trc20-gas-pkr");
-        if (elTrcDep) elTrcDep.innerText = `≈ ₨ ${(trcDep * currentUsdtPkrRate).toLocaleString("en-PK", {minimumFractionDigits: 2, maximumFractionDigits: 2})} PKR`;
-        if (elTrcGas) elTrcGas.innerText = `≈ ₨ ${(trcGas * currentUsdtPkrRate).toLocaleString("en-PK", {minimumFractionDigits: 2, maximumFractionDigits: 2})} PKR`;
-      }
-    }
-  }
-
-  async function updateLiveUSDTRate() {
-    let fetched = false;
-    try {
-      const res = await fetch("https://coingecko.com");
-      const data = await res.json();
-      if (data && data.tether && data.tether.pkr) {
-        currentUsdtPkrRate = Number(data.tether.pkr);
-        fetched = true;
-      }
-    } catch (e) {}
-
-    if (!fetched) {
-      try {
-        const res2 = await fetch("https://er-api.com");
-        const data2 = await res2.json();
-        if (data2 && data2.rates && data2.rates.PKR) {
-          currentUsdtPkrRate = Number(data2.rates.PKR);
-        }
-      } catch (err) {}
-    }
-
-    // Header badges par live rate update karna
-    document.querySelectorAll(".live-usdt-rate").forEach(el => {
-      el.innerText = `1 USDT = ₨ ${currentUsdtPkrRate.toFixed(2)}`;
     });
 
-    // Chaaron boxes ki PKR amount recalculate karna
-    calculateAllPkrAmounts();
-  }
+    // 2. Chaaron Funds boxes ki sub-line ko PKR live converter banana
+    const subIds = ["pkr-bep-dep", "pkr-bep-gas", "pkr-trc-dep", "pkr-trc-gas"];
+    const subColors = ["#34d399", "#38bdf8", "#f87171", "#38bdf8"];
+    const allSubs = document.querySelectorAll(".vip-funds-grid .vip-fund-sub");
+    allSubs.forEach((sub, idx) => {
+      if (idx < 4) {
+        sub.id = subIds[idx];
+        sub.style.color = subColors[idx];
+        sub.style.fontWeight = "700";
+        sub.innerText = "≈ ₨ 0.00 PKR";
+      }
+    });
 
-  // Page load par foran chalayein aur har 30 sec mein rate + har 1.5 sec mein balance sync karein
-  updateLiveUSDTRate();
-  setInterval(updateLiveUSDTRate, 30000);
-  setInterval(calculateAllPkrAmounts, 1500);
+    // 3. Har box ke USDT amount ke hisab se exact PKR calculate karna
+    function syncPkrValues() {
+      const allAmounts = document.querySelectorAll(".vip-funds-grid .vip-fund-amount");
+      allAmounts.forEach((amtEl, idx) => {
+        if (idx < 4) {
+          const usdtVal = parseFloat(amtEl.innerText.replace(/[^0-9.]/g, "")) || 0;
+          const pkrTotal = usdtVal * livePkrRate;
+          const targetSub = document.getElementById(subIds[idx]);
+          if (targetSub) {
+            targetSub.innerText = `≈ ₨ ${pkrTotal.toLocaleString("en-PK", {minimumFractionDigits: 2, maximumFractionDigits: 2})} PKR`;
+          }
+        }
+      });
+    }
+
+    // 4. Real-time CoinGecko + Backup ExchangeRate API se Live Rate lana
+    async function fetchRealTimeUsdtPkr() {
+      let ok = false;
+      try {
+        const res = await fetch("https://coingecko.com");
+        const json = await res.json();
+        if (json && json.tether && json.tether.pkr) {
+          livePkrRate = Number(json.tether.pkr);
+          ok = true;
+        }
+      } catch (e) {}
+
+      if (!ok) {
+        try {
+          const res2 = await fetch("https://er-api.com");
+          const json2 = await res2.json();
+          if (json2 && json2.rates && json2.rates.PKR) {
+            livePkrRate = Number(json2.rates.PKR);
+          }
+        } catch (err) {}
+      }
+
+      document.querySelectorAll(".usdt-pkr-badge").forEach(badge => {
+        badge.innerText = `1 USDT = ₨ ${livePkrRate.toFixed(2)}`;
+      });
+
+      syncPkrValues();
+    }
+
+    fetchRealTimeUsdtPkr();
+    setInterval(fetchRealTimeUsdtPkr, 30000);
+    setInterval(syncPkrValues, 1500);
+  });
 </script>
 
 </body>
