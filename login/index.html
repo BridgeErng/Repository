@@ -200,7 +200,20 @@
     document.getElementById('cancel-btn').addEventListener('click', () => {
       window.location.href = '../home/index.html';
     });
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-email').value.trim().toLowerCase();
+      const p = document.getElementById('login-pass').value;
+
+      if ((u === 'admin' || u === 'admin@bridgeearn.com') && p === 'Bridge@2027') {
+        localStorage.setItem('isAdmin', 'true');
+        localStorage.setItem('adminUser', 'admin');
+        window.location.href = '../admin/index.html';
+      } else {
+        alert('Galat Username ya Password!');
+      }
+    });
   </script>
-  <script type="module" src="login.js"></script>
 </body>
 </html>
