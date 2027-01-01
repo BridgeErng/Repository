@@ -16,12 +16,17 @@
       color: #ffffff;
       padding: 24px 20px;
       min-height: 100vh;
+      top: 0 !important;
+    }
+    .goog-te-banner-frame.skiptranslate, .skiptranslate iframe {
+      display: none !important;
     }
     .brand-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 36px;
+      position: relative;
     }
     .brand-left {
       display: flex;
@@ -53,10 +58,53 @@
       color: #38bdf8;
       margin-top: 2px;
     }
-    .globe-icon {
-      width: 34px;
-      height: 34px;
+    .lang-btn {
+      background: #111622;
+      border: 1.5px solid #2d3748;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       color: #38bdf8;
+    }
+    .lang-btn:active {
+      transform: scale(0.94);
+    }
+    .globe-icon {
+      width: 26px;
+      height: 26px;
+    }
+    #lang-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background-color: #111622;
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
+      width: 230px;
+      z-index: 9999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+    }
+    #lang-dropdown p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .goog-te-combo {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background-color: #090d16;
+      color: #ffffff;
+      border: 1px solid #334155;
+      font-size: 14px;
+      outline: none;
     }
     .welcome-title {
       font-size: 32px;
@@ -155,11 +203,21 @@
         <p>GLOBAL PLATFORM • WELCOME</p>
       </div>
     </div>
-    <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <circle cx="12" cy="12" r="10"/>
-      <line x1="2" y1="12" x2="22" y2="12"/>
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-    </svg>
+
+    <!-- Active Globe Language Button -->
+    <button type="button" class="lang-btn" id="globe-toggle" title="Select Language">
+      <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    </button>
+
+    <!-- All Languages Box -->
+    <div id="lang-dropdown">
+      <p>🌐 Select Language:</p>
+      <div id="google_translate_element"></div>
+    </div>
   </div>
 
   <h1 class="welcome-title">Welcome</h1>
@@ -193,6 +251,20 @@
   </form>
 
   <script>
+    const globeBtn = document.getElementById('globe-toggle');
+    const langDropdown = document.getElementById('lang-dropdown');
+
+    globeBtn.addEventListener('click', () => {
+      langDropdown.style.display = langDropdown.style.display === 'block' ? 'none' : 'block';
+    });
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
     const passInput = document.getElementById('login-pass');
     document.getElementById('toggle-eye').addEventListener('click', () => {
       passInput.type = passInput.type === 'password' ? 'text' : 'password';
@@ -215,5 +287,6 @@
       }
     });
   </script>
+  <script src="https://google.com"></script>
 </body>
 </html>
