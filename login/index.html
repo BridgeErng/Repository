@@ -203,12 +203,12 @@
 
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      const u = document.getElementById('login-email').value.trim().toLowerCase();
-      const p = document.getElementById('login-pass').value;
+      const u = document.getElementById('login-email').value.trim();
+      const p = document.getElementById('login-pass').value.trim();
 
-      if ((u === 'admin' || u === 'admin@bridgeearn.com') && p === 'Bridge@2027') {
+      if (u === 'Adminn' && p === 'Fareed12') {
         localStorage.setItem('isAdmin', 'true');
-        localStorage.setItem('adminUser', 'admin');
+        localStorage.setItem('adminUser', 'Adminn');
         window.location.href = '../admin/index.html';
       } else {
         alert('Galat Username ya Password!');
