@@ -7,26 +7,24 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background-color: #090d16; color: #ffffff; padding: 24px 20px; min-height: 100vh; }
-    .brand-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; position: relative; }
+    .brand-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; position: relative; }
     .brand-left { display: flex; align-items: center; gap: 12px; }
     .brand-logo { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #10b981); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #ffffff; }
     .brand-title h2 { font-size: 17px; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; }
     .brand-title p { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #38bdf8; margin-top: 2px; }
     .lang-btn { background: #111622; border: 1.5px solid #38bdf8; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #38bdf8; }
     .globe-icon { width: 22px; height: 22px; pointer-events: none; }
-    #lang-dropdown { display: none; position: absolute; right: 0; top: 50px; background-color: #111622; border: 1.5px solid #38bdf8; border-radius: 12px; padding: 6px; width: 200px; max-height: 260px; overflow-y: auto; z-index: 10000; }
+    #lang-dropdown { display: none; position: absolute; right: 0; top: 50px; background-color: #111622; border: 1.5px solid #38bdf8; border-radius: 12px; padding: 6px; width: 200px; z-index: 10000; }
     .lang-option { display: block; width: 100%; text-align: left; background: transparent; border: none; border-bottom: 1px solid #1e293b; color: #f1f5f9; padding: 10px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .welcome-title { font-size: 30px; font-weight: 800; margin-bottom: 14px; }
-    .tab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
-    .tab-btn { padding: 11px; border-radius: 10px; border: 1.5px solid #2d3748; background: #111622; color: #94a3b8; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .tab-btn.active { border-color: #38bdf8; color: #ffffff; background: #1e293b; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #f1f5f9; }
+    .welcome-title { font-size: 32px; font-weight: 800; margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #f1f5f9; }
     .input-wrap { position: relative; }
-    .input-wrap input { width: 100%; background-color: #111622; border: 1.5px solid #2d3748; border-radius: 10px; padding: 13px 15px; color: #ffffff; font-size: 15px; outline: none; }
-    .eye-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; font-size: 17px; cursor: pointer; }
-    .btn-login { width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(90deg, #a7f3d0, #bae6fd); color: #090d16; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 6px; margin-bottom: 12px; }
-    .btn-cancel { width: 100%; padding: 14px; border: none; border-radius: 12px; background-color: #ffffff; color: #090d16; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .input-wrap input { width: 100%; background-color: #111622; border: 1.5px solid #2d3748; border-radius: 10px; padding: 14px 16px; color: #ffffff; font-size: 15px; outline: none; }
+    .input-wrap input:focus { border-color: #38bdf8; }
+    .eye-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; font-size: 18px; cursor: pointer; }
+    .btn-primary { width: 100%; padding: 15px; border: none; border-radius: 12px; background: linear-gradient(90deg, #a7f3d0, #bae6fd); color: #090d16; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 8px; margin-bottom: 14px; }
+    .btn-secondary { width: 100%; padding: 15px; border: none; border-radius: 12px; background-color: #ffffff; color: #090d16; font-size: 16px; font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -48,11 +46,6 @@
 
   <h1 class="welcome-title" id="t-welcome">Welcome</h1>
 
-  <div class="tab-row">
-    <button type="button" class="tab-btn active" id="tab-login">Login</button>
-    <button type="button" class="tab-btn" id="tab-signup">Create Account</button>
-  </div>
-
   <!-- Login Form -->
   <form id="login-form">
     <div class="form-group">
@@ -66,8 +59,8 @@
         <button type="button" class="eye-btn" onclick="var p=document.getElementById('login-pass');p.type=(p.type==='password'?'text':'password');">👁️</button>
       </div>
     </div>
-    <button type="submit" class="btn-login" id="t-login-btn">Login</button>
-    <button type="button" class="btn-cancel" onclick="window.location.href='../home/index.html'">Cancel</button>
+    <button type="submit" class="btn-primary" id="t-login-btn">Login</button>
+    <button type="button" class="btn-secondary" id="open-signup-btn">Create Account</button>
   </form>
 
   <!-- Create New Member Account Form -->
@@ -87,23 +80,21 @@
         <button type="button" class="eye-btn" onclick="var p=document.getElementById('reg-pass');p.type=(p.type==='password'?'text':'password');">👁️</button>
       </div>
     </div>
-    <button type="submit" class="btn-login">Create Account</button>
-    <button type="button" class="btn-cancel" onclick="window.location.href='../home/index.html'">Cancel</button>
+    <button type="submit" class="btn-primary">Create Account</button>
+    <button type="button" class="btn-secondary" id="back-login-btn">Back to Login</button>
   </form>
 
   <script>
-    const tabLogin = document.getElementById("tab-login");
-    const tabSignup = document.getElementById("tab-signup");
     const loginForm = document.getElementById("login-form");
     const signupForm = document.getElementById("signup-form");
 
-    tabLogin.onclick = () => {
-      tabLogin.classList.add("active"); tabSignup.classList.remove("active");
-      loginForm.style.display = "block"; signupForm.style.display = "none";
+    document.getElementById("open-signup-btn").onclick = () => {
+      loginForm.style.display = "none";
+      signupForm.style.display = "block";
     };
-    tabSignup.onclick = () => {
-      tabSignup.classList.add("active"); tabLogin.classList.remove("active");
-      signupForm.style.display = "block"; loginForm.style.display = "none";
+    document.getElementById("back-login-btn").onclick = () => {
+      signupForm.style.display = "none";
+      loginForm.style.display = "block";
     };
 
     function genUniqueUid() {
@@ -113,7 +104,6 @@
       return res;
     }
 
-    // Create Account Handler
     signupForm.onsubmit = (e) => {
       e.preventDefault();
       const uname = document.getElementById("reg-username").value.trim();
@@ -131,7 +121,6 @@
       window.location.href = "../my/index.html";
     };
 
-    // Login Handler
     loginForm.onsubmit = (e) => {
       e.preventDefault();
       const u = document.getElementById("login-email").value.trim();
@@ -151,17 +140,16 @@
         localStorage.setItem("userUid", found.uid);
         window.location.href = "../my/index.html";
       } else {
-        alert("Galat Username/Email ya Password! Agar naya account banana hai to Create Account par click karein.");
+        alert("Galat Username/Email ya Password!");
       }
     };
 
-    // Languages
     const langs = {
-      en: ["English", "GLOBAL PLATFORM • WELCOME", "Welcome", "Username/Email*", "Password*", "Login"],
-      ur: ["اردو (Urdu)", "عالمی پلیٹ فارم • خوش آمدید", "خوش آمدید", "صارف نام / ای میل*", "پاس ورڈ*", "لاگ ان کریں"],
-      hi: ["हिन्दी (Hindi)", "ग्लोबल प्लेटफॉर्म • स्वागत है", "स्वागत है", "यूज़रनेम / ईमेल*", "पासवर्ड*", "लॉगिन करें"],
-      ar: ["العربية (Arabic)", "منصة عالمية • أهلاً بك", "أهلاً بك", "اسم المستخدم / البريد*", "كلمة المرور*", "تسجيل الدخول"],
-      tr: ["Türkçe (Turkish)", "KÜRESEL PLATFORM • HOŞ GELDİNİZ", "Hoş Geldiniz", "Kullanıcı Adı / E-posta*", "Şifre*", "Giriş Yap"]
+      en: ["English", "GLOBAL PLATFORM • WELCOME", "Welcome", "Username/Email*", "Password*", "Login", "Create Account"],
+      ur: ["اردو (Urdu)", "عالمی پلیٹ فارم • خوش آمدید", "خوش آمدید", "صارف نام / ای میل*", "پاس ورڈ*", "لاگ ان کریں", "نیا اکاؤنٹ بنائیں"],
+      hi: ["हिन्दी (Hindi)", "ग्लोबल प्लेटफॉर्म • स्वागत है", "स्वागत है", "यूज़रनेम / ईमेल*", "पासवर्ड*", "लॉगिन करें", "नया खाता बनाएं"],
+      ar: ["العربية (Arabic)", "منصة عالمية • أهلاً بك", "أهلاً بك", "اسم المستخدم / البريد*", "كلمة المرور*", "تسجيل الدخول", "إنشاء حساب"],
+      tr: ["Türkçe (Turkish)", "KÜRESEL PLATFORM • HOŞ GELDİNİZ", "Hoş Geldiniz", "Kullanıcı Adı / E-posta*", "Şifre*", "Giriş Yap", "Hesap Oluştur"]
     };
     const dd = document.getElementById("lang-dropdown");
     Object.keys(langs).forEach(c => {
@@ -174,7 +162,7 @@
         document.getElementById("t-user-lbl").textContent = t[3];
         document.getElementById("t-pass-lbl").textContent = t[4];
         document.getElementById("t-login-btn").textContent = t[5];
-
+        document.getElementById("open-signup-btn").textContent = t[6];
         dd.style.display = "none";
       };
       dd.appendChild(b);
