@@ -176,5 +176,40 @@
     });
     document.getElementById("globe-btn").onclick = () => { dd.style.display = dd.style.display === "block" ? "none" : "block"; };
   </script>
+
+<script id="auto-referral-signup">
+document.addEventListener("DOMContentLoaded", function() {
+  const params = new URLSearchParams(window.location.search);
+  const refCode = params.get("ref");
+  if (refCode) {
+    localStorage.setItem("pending_referral_code", refCode);
+    const signupForm = document.getElementById("signup-form");
+    if (signupForm) {
+      signupForm.style.display = "block";
+      // Check karein ke pehle se referral input hai ya nahi
+      let refField = signupForm.querySelector("input[name*='ref' i], input[id*='ref' i], input[placeholder*='ref' i], input[placeholder*='invite' i]");
+      if (!refField) {
+        const refBox = document.createElement("div");
+        refBox.style.marginBottom = "10px";
+        refBox.innerHTML = '<label style="display:block;font-size:12px;color:#38bdf8;margin-bottom:4px;">Referral / Invite Code</label>' +
+                           '<input type="text" id="signup-ref-code" name="referralCode" readonly style="width:100%;padding:10px;border-radius:8px;border:1px solid #38bdf8;background:#0f172a;color:#38bdf8;font-weight:bold;">';
+        const submitBtn = signupForm.querySelector("button[type='submit'], button");
+        if (submitBtn) {
+          signupForm.insertBefore(refBox, submitBtn);
+        } else {
+          signupForm.appendChild(refBox);
+        }
+        refField = document.getElementById("signup-ref-code");
+      }
+      if (refField) {
+        refField.value = refCode;
+      }
+      signupForm.addEventListener("submit", function() {
+        localStorage.setItem("referredBy", refCode);
+      });
+    }
+  }
+});
+</script>
 </body>
 </html>
