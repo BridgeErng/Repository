@@ -86,7 +86,7 @@
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: 96%; max-width: 500px; z-index: 9999;
     }
-    #settings-panel {
+    #settings-panel { display: block !important; margin-bottom: 85px; 
       display: none; background: #0b1120; border: 1.5px solid #38bdf8;
       border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
@@ -226,25 +226,72 @@
   </div>
   <script type="module" src="./my.js"></script>
 
+
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   const menuBtn = document.getElementById("my-menu-btn");
-  const topHeader = document.querySelector(".top-header");
-  if (menuBtn && topHeader) {
-    topHeader.style.position = "relative";
-    const socialBar = topHeader.querySelector("div[style*='border'], .social-bar") || topHeader.lastElementChild;
-    if (socialBar && socialBar !== menuBtn.parentElement) {
-      socialBar.style.display = "none";
-      socialBar.style.position = "absolute";
-      socialBar.style.top = "100%";
-      socialBar.style.left = "12px";
-      socialBar.style.right = "12px";
-      socialBar.style.zIndex = "9999";
-      menuBtn.addEventListener("click", function() {
-        socialBar.style.display = (socialBar.style.display === "none") ? "flex" : "none";
-      });
-    }
+  const contactBar = document.getElementById("my-contact-dd");
+  const globeBtn = document.getElementById("my-globe-btn");
+  const langDd = document.getElementById("my-lang-dd");
+  const settingsPanel = document.getElementById("settings-panel");
+
+  if (settingsPanel) {
+    settingsPanel.style.display = "block";
+    settingsPanel.style.marginBottom = "90px";
   }
+
+  // 1. 3-Line button (☰) par touch karne se Gmail | WhatsApp | Telegram patti neeche khulegi
+  if (menuBtn && contactBar) {
+    menuBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      if (langDd) langDd.style.display = "none";
+      const isOpen = contactBar.style.display === "flex";
+      contactBar.style.display = isOpen ? "none" : "flex";
+      contactBar.style.justifyContent = "space-around";
+      contactBar.style.alignItems = "center";
+      contactBar.style.left = "14px";
+      contactBar.style.right = "14px";
+    });
+  }
+
+  // 2. Zaban wale gol button (🌐) par touch karne se Languages menu khulega
+  if (globeBtn && langDd) {
+    langDd.innerHTML = `
+      <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:10px; padding:6px; min-width:130px; box-shadow:0 4px 12px rgba(0,0,0,0.8);">
+        <div class="lang-opt" data-lang="en" style="padding:8px 12px; color:#fff; cursor:pointer; border-bottom:1px solid #1e293b;">🇺🇸 English</div>
+        <div class="lang-opt" data-lang="ur" style="padding:8px 12px; color:#fff; cursor:pointer; border-bottom:1px solid #1e293b;">🇵🇰 اردو (Urdu)</div>
+        <div class="lang-opt" data-lang="ar" style="padding:8px 12px; color:#fff; cursor:pointer; border-bottom:1px solid #1e293b;">🇸🇦 العربية</div>
+        <div class="lang-opt" data-lang="hi" style="padding:8px 12px; color:#fff; cursor:pointer;">🇮🇳 हिन्दी</div>
+      </div>`;
+    langDd.style.position = "absolute";
+    langDd.style.right = "50px";
+    langDd.style.top = "56px";
+    langDd.style.zIndex = "10001";
+    langDd.style.display = "none";
+
+    globeBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      if (contactBar) contactBar.style.display = "none";
+      langDd.style.display = (langDd.style.display === "block") ? "none" : "block";
+    });
+
+    langDd.querySelectorAll(".lang-opt").forEach(opt => {
+      opt.addEventListener("click", function() {
+        const l = this.getAttribute("data-lang");
+        localStorage.setItem("site_lang", l);
+        document.documentElement.lang = l;
+        langDd.style.display = "none";
+        alert("Language selected: " + this.innerText);
+      });
+    });
+  }
+
+  // Bahar touch karne par dono menus band ho jayein
+  document.addEventListener("click", function() {
+    if (contactBar) contactBar.style.display = "none";
+    if (langDd) langDd.style.display = "none";
+  });
 });
 </script>
 </body>
