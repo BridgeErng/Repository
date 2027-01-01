@@ -16,10 +16,6 @@
       color: #ffffff;
       padding: 24px 20px;
       min-height: 100vh;
-      top: 0 !important;
-    }
-    .goog-te-banner-frame.skiptranslate, .skiptranslate iframe {
-      display: none !important;
     }
     .brand-header {
       display: flex;
@@ -60,7 +56,7 @@
     }
     .lang-btn {
       background: #111622;
-      border: 1.5px solid #2d3748;
+      border: 1.5px solid #38bdf8;
       border-radius: 50%;
       width: 42px;
       height: 42px;
@@ -74,8 +70,8 @@
       transform: scale(0.94);
     }
     .globe-icon {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
     }
     #lang-dropdown {
       display: none;
@@ -85,26 +81,33 @@
       background-color: #111622;
       border: 1.5px solid #38bdf8;
       border-radius: 12px;
-      padding: 12px;
-      width: 230px;
+      padding: 8px;
+      width: 200px;
+      max-height: 280px;
+      overflow-y: auto;
       z-index: 9999;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
     }
-    #lang-dropdown p {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-    .goog-te-combo {
+    .lang-option {
+      display: block;
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background-color: #090d16;
-      color: #ffffff;
-      border: 1px solid #334155;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #1e293b;
+      color: #f1f5f9;
+      padding: 10px 12px;
       font-size: 14px;
-      outline: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-option:last-child {
+      border-bottom: none;
+    }
+    .lang-option:hover, .lang-option.active-lang {
+      color: #38bdf8;
+      background-color: #1e293b;
+      border-radius: 6px;
     }
     .welcome-title {
       font-size: 32px;
@@ -200,11 +203,10 @@
       <div class="brand-logo">BE</div>
       <div class="brand-title">
         <h2>BRIDGEEARN</h2>
-        <p>GLOBAL PLATFORM • WELCOME</p>
+        <p id="t-sub">GLOBAL PLATFORM • WELCOME</p>
       </div>
     </div>
 
-    <!-- Active Globe Language Button -->
     <button type="button" class="lang-btn" id="globe-toggle" title="Select Language">
       <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <circle cx="12" cy="12" r="10"/>
@@ -213,29 +215,36 @@
       </svg>
     </button>
 
-    <!-- All Languages Box -->
     <div id="lang-dropdown">
-      <p>🌐 Select Language:</p>
-      <div id="google_translate_element"></div>
+      <button type="button" class="lang-option active-lang" onclick="setLang('en')">🇺🇸 English</button>
+      <button type="button" class="lang-option" onclick="setLang('ur')">🇵🇰 اردو (Urdu)</button>
+      <button type="button" class="lang-option" onclick="setLang('hi')">🇮🇳 हिन्दी (Hindi)</button>
+      <button type="button" class="lang-option" onclick="setLang('ar')">🇸🇦 العربية (Arabic)</button>
+      <button type="button" class="lang-option" onclick="setLang('tr')">🇹🇷 Türkçe (Turkish)</button>
+      <button type="button" class="lang-option" onclick="setLang('zh')">🇨🇳 中文 (Chinese)</button>
+      <button type="button" class="lang-option" onclick="setLang('es')">🇪🇸 Español (Spanish)</button>
+      <button type="button" class="lang-option" onclick="setLang('fr')">🇫🇷 Français (French)</button>
+      <button type="button" class="lang-option" onclick="setLang('ru')">🇷🇺 Русский (Russian)</button>
+      <button type="button" class="lang-option" onclick="setLang('bn')">🇧🇩 বাংলা (Bengali)</button>
     </div>
   </div>
 
-  <h1 class="welcome-title">Welcome</h1>
+  <h1 class="welcome-title" id="t-welcome">Welcome</h1>
   <div class="sub-login">
     <span>🔐</span>
-    <span>Member / Admin Login</span>
+    <span id="t-role">Member / Admin Login</span>
   </div>
 
   <form id="login-form">
     <div class="form-group">
-      <label>Username/Email*</label>
+      <label id="t-user-lbl">Username/Email*</label>
       <div class="input-wrap">
         <input type="text" id="login-email" placeholder="Username/Email" required>
       </div>
     </div>
 
     <div class="form-group">
-      <label>Password*</label>
+      <label id="t-pass-lbl">Password*</label>
       <div class="input-wrap">
         <input type="password" id="login-pass" placeholder="Password" required>
         <button type="button" class="eye-btn" id="toggle-eye">👁️</button>
@@ -246,38 +255,157 @@
       <a href="#" id="forgot-link">Forgot Password?</a>
     </div>
 
-    <button type="submit" class="btn-login">Login</button>
+    <button type="submit" class="btn-login" id="t-login-btn">Login</button>
     <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
   </form>
 
   <script>
+    const translations = {
+      en: { sub: "GLOBAL PLATFORM • WELCOME", welcome: "Welcome", role: "Member / Admin Login", user: "Username/Email*", userPh: "Username/Email", pass: "Password*", passPh: "Password", forgot: "Forgot Password?", login: "Login", cancel: "Cancel" },
+      ur: { sub: "عالمی پلیٹ فارم • خوش آمدید", welcome: "خوش آمدید", role: "ممبر / ایڈمن لاگ ان", user: "صارف نام / ای میل*", userPh: "صارف نام یا ای میل درج کریں", pass: "پاس ورڈ*", passPh: "پاس ورڈ درج کریں", forgot: "پاس ورڈ بھول گئے؟", login: "لاگ ان کریں", cancel: "منسوخ کریں" },
+      hi: { sub: "ग्लोबल प्लेटफॉर्म • स्वागत है", welcome: "स्वागत है", role: "सदस्य / एडमिन लॉगिन", user: "यूज़रनेम / ईमेल*", userPh: "यूज़रनेम या ईमेल", pass: "पासवर्ड*", passPh: "पासवर्ड दर्ज करें", forgot: "पासवर्ड भूल गए?", login: "लॉगिन करें", cancel: "रद्द करें" },
+      ar: { sub: "منصة عالمية • أهلاً بك", welcome: "أهلاً بك", role: "تسجيل دخول العضو / المسؤول", user: "اسم المستخدم / البريد*", userPh: "اسم المستخدم أو البريد", pass: "كلمة المرور*", passPh: "كلمة المرور", forgot: "هل نسيت كلمة المرور؟", login: "تسجيل الدخول", cancel: "إلغاء" },
+      tr: { sub: "KÜRESEL PLATFORM • HOŞ GELDİNİZ", welcome: "Hoş Geldiniz", role: "Üye / Yönetici Girişi", user: "Kullanıcı Adı / E-posta*", userPh: "Kullanıcı Adı / E-posta", pass: "Şifre*", passPh: "Şifre", forgot: "Şifremi Unuttum?", login: "Giriş Yap", cancel: "İptal" },
+      zh: { sub: "全球平台 • 欢迎", welcome: "欢迎", role: "会员 / 管理员登录", user: "用户名 / 邮箱*", userPh: "输入用户名或邮箱", pass: "密码*", passPh: "输入密码", forgot: "忘记密码？", login: "登录", cancel: "取消" },
+      es: { sub: "PLATAFORMA GLOBAL • BIENVENIDO", welcome: "Bienvenido", role: "Inicio de Sesión", user: "Usuario / Correo*", userPh: "Usuario o Correo", pass: "Contraseña*", passPh: "Contraseña", forgot: "¿Olvidaste tu contraseña?", login: "Iniciar Sesión", cancel: "Cancelar" },
+      fr: { sub: "PLATEFORME MONDIALE • BIENVENUE", welcome: "Bienvenue", role: "Connexion Membre / Admin", user: "Nom d'utilisateur / Email*", userPh: "Nom d'utilisateur ou Email", pass: "Mot de passe*", passPh: "Mot de passe", forgot: "Mot de passe oublié ?", login: "Connexion", cancel: "Annuler" },
+      ru: { sub: "ГЛОБАЛЬНАЯ ПЛАТФОРМА • ДОБРО ПОЖАЛОВАТЬ", welcome: "Добро пожаловать", role: "Вход для участников / админа", user: "Логин / Email*", userPh: "Логин или Email", pass: "Пароль*", passPh: "Пароль", forgot: "Забыли пароль?", login: "Войти", cancel: "Отмена" },
+      bn: { sub: "গ্লোবাল প্ল্যাটফর্ম • স্বাগতম", welcome: "স্বাগতম", role: "সদস্য / অ্যাডমিন লগইন", user: "ইউজারনেম / ইমেইল*", userPh: "ইউজারনেম বা ইমেইল", pass: "পাসওয়ার্ড*", passPh: "পাসওয়ার্ড", forgot: "পাসওয়ার্ড ভুলে গেছেন?", login: "লগইন", cancel: "বাতিল" }
+    };
+
+    const globeBtn = document.getElementById('globe-toggle');
+
+cat << 'EOF' > ~/Projects/bridgeearn-donation/login/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome - BridgeEarn</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: #090d16; color: #ffffff; padding: 24px 20px; min-height: 100vh; }
+    .brand-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; position: relative; }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #10b981); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #ffffff; }
+    .brand-title h2 { font-size: 17px; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; }
+    .brand-title p { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #38bdf8; margin-top: 2px; }
+    .lang-btn { background: #111622; border: 1.5px solid #38bdf8; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #38bdf8; }
+    .lang-btn:active { transform: scale(0.94); }
+    .globe-icon { width: 24px; height: 24px; }
+    #lang-dropdown { display: none; position: absolute; right: 0; top: 50px; background-color: #111622; border: 1.5px solid #38bdf8; border-radius: 12px; padding: 8px; width: 200px; max-height: 280px; overflow-y: auto; z-index: 9999; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9); }
+    .lang-option { display: block; width: 100%; text-align: left; background: transparent; border: none; border-bottom: 1px solid #1e293b; color: #f1f5f9; padding: 10px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .lang-option:last-child { border-bottom: none; }
+    .lang-option:hover, .lang-option.active-lang { color: #38bdf8; background-color: #1e293b; border-radius: 6px; }
+    .welcome-title { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+    .sub-login { display: flex; align-items: center; gap: 8px; color: #cbd5e1; font-size: 15px; font-weight: 600; margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #f1f5f9; }
+    .input-wrap { position: relative; }
+    .input-wrap input { width: 100%; background-color: #111622; border: 1.5px solid #2d3748; border-radius: 10px; padding: 14px 16px; color: #ffffff; font-size: 15px; outline: none; }
+    .input-wrap input:focus { border-color: #38bdf8; }
+    .eye-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; font-size: 18px; cursor: pointer; }
+    .forgot-row { text-align: right; margin-top: -10px; margin-bottom: 26px; }
+    .forgot-row a { color: #38bdf8; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .btn-login { width: 100%; padding: 15px; border: none; border-radius: 12px; background: linear-gradient(90deg, #a7f3d0, #bae6fd); color: #090d16; font-size: 16px; font-weight: 800; cursor: pointer; margin-bottom: 14px; }
+    .btn-cancel { width: 100%; padding: 15px; border: none; border-radius: 12px; background-color: #ffffff; color: #090d16; font-size: 16px; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="brand-header">
+    <div class="brand-left">
+      <div class="brand-logo">BE</div>
+      <div class="brand-title">
+        <h2>BRIDGEEARN</h2>
+        <p id="t-sub">GLOBAL PLATFORM • WELCOME</p>
+      </div>
+    </div>
+    <button type="button" class="lang-btn" id="globe-toggle" title="Select Language">
+      <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    </button>
+    <div id="lang-dropdown">
+      <button type="button" class="lang-option" onclick="setLang('en')">English</button>
+      <button type="button" class="lang-option" onclick="setLang('ur')">Urdu</button>
+      <button type="button" class="lang-option" onclick="setLang('hi')">Hindi</button>
+      <button type="button" class="lang-option" onclick="setLang('ar')">Arabic</button>
+      <button type="button" class="lang-option" onclick="setLang('tr')">Turkish</button>
+      <button type="button" class="lang-option" onclick="setLang('zh')">Chinese</button>
+      <button type="button" class="lang-option" onclick="setLang('es')">Spanish</button>
+      <button type="button" class="lang-option" onclick="setLang('fr')">French</button>
+      <button type="button" class="lang-option" onclick="setLang('ru')">Russian</button>
+      <button type="button" class="lang-option" onclick="setLang('bn')">Bengali</button>
+    </div>
+  </div>
+  <h1 class="welcome-title" id="t-welcome">Welcome</h1>
+  <div class="sub-login">
+    <span>🔐</span>
+    <span id="t-role">Member / Admin Login</span>
+  </div>
+  <form id="login-form">
+    <div class="form-group">
+      <label id="t-user-lbl">Username/Email*</label>
+      <div class="input-wrap">
+        <input type="text" id="login-email" placeholder="Username/Email" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label id="t-pass-lbl">Password*</label>
+      <div class="input-wrap">
+        <input type="password" id="login-pass" placeholder="Password" required>
+        <button type="button" class="eye-btn" id="toggle-eye">👁️</button>
+      </div>
+    </div>
+    <div class="forgot-row">
+      <a href="#" id="forgot-link">Forgot Password?</a>
+    </div>
+    <button type="submit" class="btn-login" id="t-login-btn">Login</button>
+    <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+  </form>
+  <script>
+    const translations = {
+      en: { sub: "GLOBAL PLATFORM • WELCOME", welcome: "Welcome", role: "Member / Admin Login", user: "Username/Email*", userPh: "Username/Email", pass: "Password*", passPh: "Password", forgot: "Forgot Password?", login: "Login", cancel: "Cancel" },
+      ur: { sub: "عالمی پلیٹ فارم • خوش آمدید", welcome: "خوش آمدید", role: "ممبر / ایڈمن لاگ ان", user: "صارف نام / ای میل*", userPh: "صارف نام یا ای میل", pass: "پاس ورڈ*", passPh: "پاس ورڈ", forgot: "پاس ورڈ بھول گئے؟", login: "لاگ ان کریں", cancel: "منسوخ کریں" },
+      hi: { sub: "ग्लोबल प्लेटफॉर्म • स्वागत है", welcome: "स्वागत है", role: "सदस्य / एडमिन लॉगिन", user: "यूज़रनेम / ईमेल*", userPh: "यूज़रनेम या ईमेल", pass: "पासवर्ड*", passPh: "पासवर्ड", forgot: "पासवर्ड भूल गए?", login: "लॉगिन करें", cancel: "रद्द करें" },
+      ar: { sub: "منصة عالمية • أهلاً بك", welcome: "أهلاً بك", role: "تسجيل دخول العضو / المسؤول", user: "اسم المستخدم / البريد*", userPh: "اسم المستخدم أو البريد", pass: "كلمة المرور*", passPh: "كلمة المرور", forgot: "هل نسيت كلمة المرور؟", login: "تسجيل الدخول", cancel: "إلغاء" },
+      tr: { sub: "KÜRESEL PLATFORM • HOŞ GELDİNİZ", welcome: "Hoş Geldiniz", role: "Üye / Yönetici Girişi", user: "Kullanıcı Adı / E-posta*", userPh: "Kullanıcı Adı / E-posta", pass: "Şifre*", passPh: "Şifre", forgot: "Şifremi Unuttum?", login: "Giriş Yap", cancel: "İptal" },
+      zh: { sub: "全球平台 • 欢迎", welcome: "欢迎", role: "会员 / 管理员登录", user: "用户名 / 邮箱*", userPh: "用户名或邮箱", pass: "密码*", passPh: "密码", forgot: "忘记密码？", login: "登录", cancel: "取消" },
+      es: { sub: "PLATAFORMA GLOBAL • BIENVENIDO", welcome: "Bienvenido", role: "Inicio de Sesión", user: "Usuario / Correo*", userPh: "Usuario o Correo", pass: "Contraseña*", passPh: "Contraseña", forgot: "¿Olvidaste tu contraseña?", login: "Iniciar Sesión", cancel: "Cancelar" },
+      fr: { sub: "PLATEFORME MONDIALE • BIENVENUE", welcome: "Bienvenue", role: "Connexion Membre / Admin", user: "Nom d'utilisateur / Email*", userPh: "Nom d'utilisateur ou Email", pass: "Mot de passe*", passPh: "Mot de passe", forgot: "Mot de passe oublié ?", login: "Connexion", cancel: "Annuler" },
+      ru: { sub: "ГЛОБАЛЬНАЯ ПЛАТФОРМА • ДОБРО ПОЖАЛОВАТЬ", welcome: "Добро пожаловать", role: "Вход для участников / админа", user: "Логин / Email*", userPh: "Логин или Email", pass: "Пароль*", passPh: "Пароль", forgot: "Забыли пароль?", login: "Войти", cancel: "Отмена" },
+      bn: { sub: "গ্লোবাল প্ল্যাটফর্ম • স্বাগতম", welcome: "স্বাগতম", role: "সদস্য / অ্যাডমিন লগইন", user: "ইউজারনেম / ইমেইল*", userPh: "ইউজারনেম বা ইমেইল", pass: "পাসওয়ার্ড*", passPh: "পাসওয়ার্ড", forgot: "পাসওয়ার্ড ভুলে গেছেন?", login: "লগইন", cancel: "বাতিল" }
+    };
     const globeBtn = document.getElementById('globe-toggle');
     const langDropdown = document.getElementById('lang-dropdown');
-
-    globeBtn.addEventListener('click', () => {
-      langDropdown.style.display = langDropdown.style.display === 'block' ? 'none' : 'block';
-    });
-
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        autoDisplay: false
-      }, 'google_translate_element');
+    globeBtn.addEventListener('click', () => { langDropdown.style.display = langDropdown.style.display === 'block' ? 'none' : 'block'; });
+    function setLang(code) {
+      const t = translations[code] || translations.en;
+      document.getElementById('t-sub').textContent = t.sub;
+      document.getElementById('t-welcome').textContent = t.welcome;
+      document.getElementById('t-role').textContent = t.role;
+      document.getElementById('t-user-lbl').textContent = t.user;
+      document.getElementById('login-email').placeholder = t.userPh;
+      document.getElementById('t-pass-lbl').textContent = t.pass;
+      document.getElementById('login-pass').placeholder = t.passPh;
+      document.getElementById('forgot-link').textContent = t.forgot;
+      document.getElementById('t-login-btn').textContent = t.login;
+      document.getElementById('cancel-btn').textContent = t.cancel;
+      localStorage.setItem('siteLang', code);
+      langDropdown.style.display = 'none';
     }
+    const savedLang = localStorage.getItem('siteLang');
+    if (savedLang && translations[savedLang]) setLang(savedLang);
 
     const passInput = document.getElementById('login-pass');
-    document.getElementById('toggle-eye').addEventListener('click', () => {
-      passInput.type = passInput.type === 'password' ? 'text' : 'password';
-    });
-    document.getElementById('cancel-btn').addEventListener('click', () => {
-      window.location.href = '../home/index.html';
-    });
-
+    document.getElementById('toggle-eye').addEventListener('click', () => { passInput.type = passInput.type === 'password' ? 'text' : 'password'; });
+    document.getElementById('cancel-btn').addEventListener('click', () => { window.location.href = '../home/index.html'; });
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const u = document.getElementById('login-email').value.trim();
       const p = document.getElementById('login-pass').value.trim();
-
       if (u === 'Adminn' && p === 'Fareed12') {
         localStorage.setItem('isAdmin', 'true');
         localStorage.setItem('adminUser', 'Adminn');
@@ -287,6 +415,5 @@
       }
     });
   </script>
-  <script src="https://google.com"></script>
 </body>
 </html>
