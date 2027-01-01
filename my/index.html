@@ -1347,5 +1347,95 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 </script>
 
+
+<style id="final-royal-polish">
+  /* 1. Sleek Floating Toast Notification (Alert ki jagah) */
+  #vip-toast {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(6, 78, 59, 0.92));
+    border: 1px solid #10b981;
+    color: #ecfdf5;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75), 0 0 15px rgba(16, 185, 129, 0.4);
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+
+  #vip-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* 2. Cards par Touch/Hover Neon Aura */
+  .vip-fund-box:active {
+    transform: scale(0.99);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.25) !important;
+  }
+
+  /* 3. Live Rate Badge par Subtle Breathing Glow */
+  .usdt-pkr-badge {
+    animation: rateBreath 2.5s infinite ease-in-out;
+  }
+
+  @keyframes rateBreath {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.25); }
+  }
+
+  /* 4. Bottom Active Tab ('My') par Neon Laser Underline */
+  nav a.active, .bottom-nav a.active, .tab-bar a.active, nav a[href*="my"] {
+    position: relative !important;
+    color: #38bdf8 !important;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.6) !important;
+  }
+
+  nav a[href*="my"]::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 20%;
+    width: 60%;
+    height: 2.5px;
+    background: linear-gradient(90deg, #10b981, #38bdf8);
+    border-radius: 4px;
+    box-shadow: 0 0 8px #38bdf8;
+  }
+</style>
+
+<div id="vip-toast">✅ Updated!</div>
+
+<script id="vip-toast-script">
+  // Default browser alert() ko sleek floating VIP Toast mein upgrade karna
+  window.showVipToast = function(msg) {
+    const toast = document.getElementById("vip-toast");
+    if (!toast) return;
+    toast.innerText = msg;
+    toast.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2400);
+  };
+
+  const origAlert = window.alert;
+  window.alert = function(msg) {
+    if (document.getElementById("vip-toast")) {
+      window.showVipToast("✅ " + msg);
+    } else {
+      origAlert(msg);
+    }
+  };
+</script>
+
 </body>
 </html>
