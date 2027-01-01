@@ -986,18 +986,13 @@ document.addEventListener("DOMContentLoaded", function() {
       leftGroup.className = "profile-left-group";
       existingChildren.forEach(child => leftGroup.appendChild(child));
 
-      // Name ke saath VIP ADMIN badge
+      // Name styling
       const nameEl = Array.from(leftGroup.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.trim().includes("ADMIN"));
       if (nameEl) {
         nameEl.style.background = "linear-gradient(90deg, #ffffff, #38bdf8)";
         nameEl.style.webkitBackgroundClip = "text";
         nameEl.style.webkitTextFillColor = "transparent";
         nameEl.style.fontWeight = "800";
-        const badge = document.createElement("span");
-        badge.className = "vip-admin-badge";
-        badge.innerHTML = "👑 VIP ADMIN";
-        badge.style.marginLeft = "6px";
-        nameEl.parentElement.appendChild(badge);
       }
 
       // UID pill + Copy button
@@ -1008,13 +1003,25 @@ document.addEventListener("DOMContentLoaded", function() {
         uidEl.innerHTML = `<span class="uid-pill"><span>${uidText}</span><button onclick="navigator.clipboard.writeText('${uidCode}'); alert('UID Copied: ${uidCode}');" style="background:none; border:none; color:#38bdf8; font-size:10px; cursor:pointer; padding:0;">📋</button></span>`;
       }
 
-      // Right side par Bada SYSTEM LIVE indicator
-      const liveBox = document.createElement("div");
-      liveBox.className = "live-status-big";
-      liveBox.innerHTML = `<span class="pulse-dot-big"></span><span>SYSTEM LIVE</span>`;
+      // Right side par Upar SYSTEM LIVE aur Neeche Golden VIP ADMIN Patti
+      const rightStack = document.createElement("div");
+      rightStack.style.display = "flex";
+      rightStack.style.flexDirection = "column";
+      rightStack.style.alignItems = "stretch";
+      rightStack.style.gap = "5px";
+      rightStack.style.flexShrink = "0";
+      rightStack.innerHTML = `
+        <div class="live-status-big" style="padding: 4px 10px; font-size: 10.5px; justify-content: center;">
+          <span class="pulse-dot-big" style="width:7px; height:7px;"></span>
+          <span>SYSTEM LIVE</span>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:4px; background:linear-gradient(90deg, #f59e0b, #fbbf24); color:#000; font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:9px; letter-spacing:0.6px; box-shadow:0 0 12px rgba(245,158,11,0.45); white-space:nowrap;">
+          <span>👑 VIP ADMIN</span>
+        </div>
+      `;
 
       topRow.appendChild(leftGroup);
-      topRow.appendChild(liveBox);
+      topRow.appendChild(rightStack);
 
       // Neeche poori lambi BEP20 & TRC20 patti
       const bottomStrip = document.createElement("div");
