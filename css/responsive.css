@@ -1,0 +1,22 @@
+/* Universal Responsive Rules for Mobile & Laptop */
+@media (min-width: 768px) {
+  body {
+    max-width: 900px;
+    margin: 0 auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    border-left: 1px solid #1e293b;
+    border-right: 1px solid #1e293b;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+  }
+  .nav-wrapper {
+    max-width: 650px !important;
+  }
+  .bottom-nav .nav-item {
+    font-size: 15px !important;
+    padding: 4px 8px !important;
+  }
+  .wallet-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
