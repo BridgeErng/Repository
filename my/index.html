@@ -1032,5 +1032,144 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 </script>
 
+
+<style id="right-dropdown-and-eye-style">
+  /* 3-Line Menu ko Right Side se Upar se Neeche Floating Patti banana */
+  #top-drawer, .top-drawer, .menu-drawer, #menu-drawer, [id*="drawer"] {
+    position: fixed !important;
+    top: 58px !important;
+    right: 10px !important;
+    left: auto !important;
+    width: 225px !important;
+    max-width: 72vw !important;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.97) 0%, rgba(11, 15, 25, 0.98) 100%) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(56, 189, 248, 0.45) !important;
+    border-radius: 14px !important;
+    padding: 10px !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 18px rgba(56, 189, 248, 0.2) !important;
+    z-index: 9999 !important;
+    transform-origin: top right !important;
+    animation: dropDownRight 0.22s ease-out !important;
+  }
+
+  @keyframes dropDownRight {
+    from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Drawer ke andar ke links ko sleek vertical patti items banana */
+  #top-drawer a, .top-drawer a, .menu-drawer a, #menu-drawer a, [id*="drawer"] a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    background: rgba(30, 41, 59, 0.55) !important;
+    border: 1px solid rgba(148, 163, 184, 0.15) !important;
+    margin-bottom: 5px !important;
+    font-size: 12px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  #top-drawer span, .top-drawer span, .menu-drawer span, #menu-drawer span {
+    display: none !important;
+  }
+
+  /* Active Khoobsurat Eye Toggle Button */
+  #toggle-privacy {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(16, 185, 129, 0.2)) !important;
+    border: 1px solid rgba(56, 189, 248, 0.55) !important;
+    color: #38bdf8 !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.35) !important;
+    cursor: pointer !important;
+    margin-left: 6px !important;
+    padding: 0 !important;
+    transition: all 0.2s ease !important;
+    vertical-align: middle !important;
+  }
+
+  #toggle-privacy:active {
+    transform: scale(0.9);
+  }
+
+  /* Royal Verified Shield Icon */
+  .royal-verified-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #10b981);
+    color: #04101f;
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // 1. Eye Button ko SVG glowing icon aur Active Privacy Toggle dena
+    const eyeBtn = document.getElementById("toggle-privacy");
+    const uidSpan = document.getElementById("u-uid");
+    const nameSpan = document.getElementById("u-name");
+
+    const eyeOpenSVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3" fill="#10b981"></circle></svg>`;
+    const eyeClosedSVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+
+    if (eyeBtn) {
+      eyeBtn.innerHTML = eyeOpenSVG;
+      let isHidden = false;
+      const origUID = uidSpan ? uidSpan.innerText : "BE84K92M";
+
+      eyeBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        isHidden = !isHidden;
+        eyeBtn.innerHTML = isHidden ? eyeClosedSVG : eyeOpenSVG;
+
+        if (uidSpan) {
+          uidSpan.innerText = isHidden ? "••••••••" : origUID;
+        }
+        // Sensitive amounts & addresses toggle
+        document.querySelectorAll("#user-bep20-addr, #user-trc20-addr, #trc20-deposit-funds-val, #trc20-gas-fee-val, #deposit-funds-val, #gas-fee-val").forEach(el => {
+          if (isHidden) {
+            if (!el.dataset.orig) el.dataset.orig = el.innerText;
+            el.innerText = "••••••••";
+          } else if (el.dataset.orig) {
+            el.innerText = el.dataset.orig;
+          }
+        });
+      });
+    }
+
+    // 2. ADMINN ke saath Royal Verified Diamond-Shield icon lagana
+    if (nameSpan && !document.querySelector(".royal-verified-icon")) {
+      const shield = document.createElement("span");
+      shield.className = "royal-verified-icon";
+      shield.title = "Verified Master Admin";
+      shield.innerHTML = "✓";
+      nameSpan.insertAdjacentElement("afterend", shield);
+    }
+
+    // 3. Kisi bhi 3-line menu drawer ko right-side floating dropdown mein convert karna
+    document.querySelectorAll("div").forEach(div => {
+      if (div.innerHTML.includes("mailto:support@bridgeearn.com") && div.innerHTML.includes("vip-ref-link") && !div.classList.contains("profile-hero")) {
+        div.id = "top-drawer";
+      }
+    });
+  });
+</script>
+
 </body>
 </html>
