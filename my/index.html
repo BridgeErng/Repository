@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile - BridgeEarn</title>
-  <link rel="stylesheet" href="../css/style.css?v=8">
   <style>
     * {
       box-sizing: border-box;
@@ -32,7 +31,6 @@
       margin-bottom: 16px;
       border: 1px solid #334155;
     }
-    /* Bottom Nav Wrapper */
     .nav-wrapper {
       position: fixed;
       bottom: 14px;
@@ -42,7 +40,6 @@
       max-width: 500px;
       z-index: 9999;
     }
-    /* Chota Settings Button bilkul My ke upar */
     .settings-float-row {
       display: flex;
       justify-content: flex-end;
@@ -55,22 +52,18 @@
       background-color: #000000;
       color: #38bdf8;
       border: 1.5px solid #d1d5db;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
     }
-    .settings-btn:active {
-      transform: scale(0.95);
-    }
     .settings-btn svg {
       width: 15px;
       height: 15px;
       fill: currentColor;
     }
-    /* Settings Popup Box bilkul My ke upar */
     #settings-panel {
       display: none;
       background: #0b1120;
@@ -89,17 +82,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid #1e293b;
       font-size: 14px;
       color: #e2e8f0;
+      text-decoration: none;
       cursor: pointer;
     }
     .setting-item:last-child {
       border-bottom: none;
       padding-bottom: 2px;
     }
-    /* Bottom Nav Bar */
     .bottom-nav {
       display: flex;
       justify-content: space-evenly;
@@ -135,34 +128,32 @@
   </div>
 
   <div class="card" id="profile-info">
-    <p style="color: #94a3b8; font-size: 14px;">User profile load ho rahi hai...</p>
+    <p style="color: #94a3b8; font-size: 14px;">Member Account</p>
   </div>
 
   <div class="nav-wrapper">
-    <!-- Settings Popup Panel (My ke bilkul upar khulega) -->
     <div id="settings-panel">
       <h2>⚙️ Settings</h2>
-      <div class="setting-item" id="edit-profile-btn">
+      <a href="#edit" class="setting-item">
         <span>Edit Profile / Name</span>
         <span>›</span>
-      </div>
-      <div class="setting-item" id="change-pass-btn">
+      </a>
+      <a href="#pass" class="setting-item">
         <span>Change Password</span>
         <span>›</span>
-      </div>
-      <div class="setting-item" id="wallet-setup-btn">
+      </a>
+      <a href="#wallet" class="setting-item">
         <span>Payment / Wallet Setup</span>
         <span>›</span>
-      </div>
-      <div class="setting-item" id="logout-btn" style="color: #ef4444; font-weight: 700;">
+      </a>
+      <a href="../login/index.html" onclick="localStorage.clear(); sessionStorage.clear();" class="setting-item" style="color: #ef4444; font-weight: 700;">
         <span>Logout</span>
         <span>›</span>
-      </div>
+      </a>
     </div>
 
-    <!-- Chota Settings Icon Button (My ke bilkul upar) -->
     <div class="settings-float-row">
-      <button class="settings-btn" id="toggle-settings">
+      <button type="button" class="settings-btn" onclick="var p=document.getElementById('settings-panel'); p.style.display=(p.style.display==='block'?'none':'block');">
         <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
         Settings
       </button>
@@ -178,14 +169,5 @@
     </nav>
   </div>
 
-  <script>
-    const toggleBtn = document.getElementById('toggle-settings');
-    const settingsPanel = document.getElementById('settings-panel');
-
-    toggleBtn.addEventListener("click", () => { settingsPanel.style.display = settingsPanel.style.display === "block" ? "none" : "block"; }); document.getElementById("logout-btn").addEventListener("click", () => { sessionStorage.clear(); localStorage.clear(); window.location.href = "../login/index.html"; });
-      settingsPanel.style.display = settingsPanel.style.display === 'block' ? 'none' : 'block';
-    });
-  </script>
-  <script type="module" src="my.js"></script>
 </body>
 </html>
