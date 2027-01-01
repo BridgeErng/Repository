@@ -224,7 +224,7 @@
       <a href="#edit" class="setting-item"><span>Edit Profile / Name</span><span>›</span></a>
       <a href="#pass" class="setting-item"><span>Change Password</span><span>›</span></a>
       <a href="#wallet" class="setting-item"><span>Payment / Wallet Setup</span><span>›</span></a>
-      <a href="../login/index.html" onclick="localStorage.clear(); sessionStorage.clear();" class="setting-item" style="color: #ef4444; font-weight: 700;">
+      <a href="../login/index.html" onclick="localStorage.removeItem('userName'); localStorage.removeItem('userUid'); localStorage.removeItem('isAdmin'); sessionStorage.clear();" class="setting-item" style="color: #ef4444; font-weight: 700;">
         <span>Logout</span><span>›</span>
       </a>
     </div>
