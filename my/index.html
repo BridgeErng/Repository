@@ -262,6 +262,12 @@
       margin-top: 8px !important;
     }
   </style>
+
+  <script id="admin-only-guard">
+    if (localStorage.getItem("isAdmin") !== "true") {
+      window.location.replace("../home/index.html");
+    }
+  </script>
 </head>
 <body>
 
@@ -630,6 +636,23 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 });
+</script>
+
+<script id="hide-my-for-users">
+(function() {
+  function checkAdminMyNav() {
+    if (localStorage.getItem("isAdmin") !== "true") {
+      document.querySelectorAll('.bottom-nav a[href*="my/"], .nav-item[href*="my/"]').forEach(function(el) {
+        el.style.display = "none";
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", checkAdminMyNav);
+  } else {
+    checkAdminMyNav();
+  }
+})();
 </script>
 </body>
 </html>
