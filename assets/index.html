@@ -389,8 +389,22 @@ function toggleAssetPrivacy() {
 <div id="tx-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:9999;align-items:center;justify-content:center;padding:14px;">
   <div style="background:#0e192d;border:1px solid #38bdf8;border-radius:18px;padding:16px;width:100%;max-width:380px;box-shadow:0 16px 40px rgba(0,0,0,0.9);">
     
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <strong id="tx-modal-title" style="font-size:15px;color:#fff;">Deposit Funds</strong>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;position:relative;">
+        <strong id="tx-modal-title" style="font-size:15px;color:#fff;">Deposit Funds</strong>
+
+        <!-- Small Network Selector Button (Shown on Withdrawal where red line is) -->
+        <div id="wd-net-wrapper" style="display:none;position:relative;">
+          <button id="wd-net-btn" type="button" onclick="toggleWdNetMenu()" style="background:#080f1d;border:1px solid rgba(251,191,36,0.55);color:#fbbf24;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:4px;">
+            <span id="wd-net-label">🟡 BEP20</span> <span>▾</span>
+          </button>
+          <div id="wd-net-menu" style="display:none;position:absolute;top:115%;left:0;background:#080f1d;border:1px solid #38bdf8;border-radius:10px;padding:4px;min-width:125px;z-index:50;box-shadow:0 10px 25px rgba(0,0,0,0.85);">
+            <div onclick="selectWdNetwork('BEP20')" style="padding:7px 9px;font-size:11px;font-weight:800;color:#fbbf24;border-radius:7px;cursor:pointer;">🟡 BEP20 (USDT)</div>
+            <div onclick="selectWdNetwork('TRC20')" style="padding:7px 9px;font-size:11px;font-weight:800;color:#34d399;border-radius:7px;cursor:pointer;">🟢 TRC20 (USDT)</div>
+          </div>
+        </div>
+      </div>
+
       <span onclick="document.getElementById('tx-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;padding:2px 6px;">✕</span>
     </div>
 
@@ -413,15 +427,11 @@ function toggleAssetPrivacy() {
       </div>
     </div>
 
-    <!-- BEP20 & TRC20 Receiving Address Inputs (Shown on Withdrawal) -->
-    <div id="withdraw-addresses-box" style="display:none;margin-bottom:10px;flex-direction:column;gap:8px;">
-      <div style="background:#080f1d;border:1px solid rgba(251,191,36,0.35);border-radius:11px;padding:9px 11px;">
-        <div style="font-size:9.5px;font-weight:800;color:#fbbf24;margin-bottom:4px;">🟡 BEP20 RECEIVING ADDRESS (USDT)</div>
-        <input id="wd-bep20-input" type="text" placeholder="Paste your BEP20 (0x...) wallet address" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:11.5px;font-family:monospace;outline:none;">
-      </div>
-      <div style="background:#080f1d;border:1px solid rgba(52,211,153,0.35);border-radius:11px;padding:9px 11px;">
-        <div style="font-size:9.5px;font-weight:800;color:#34d399;margin-bottom:4px;">🟢 TRC20 RECEIVING ADDRESS (USDT)</div>
-        <input id="wd-trc20-input" type="text" placeholder="Paste your TRC20 (T...) wallet address" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:11.5px;font-family:monospace;outline:none;">
+    <!-- Single Dynamic Receiving Address Box (Changes based on BEP20 / TRC20 selection) -->
+    <div id="withdraw-addresses-box" style="display:none;margin-bottom:10px;flex-direction:column;">
+      <div id="wd-box-card" style="background:#080f1d;border:1px solid rgba(251,191,36,0.4);border-radius:11px;padding:10px 12px;">
+        <div id="wd-box-title" style="font-size:10px;font-weight:800;color:#fbbf24;margin-bottom:5px;">🟡 BEP20 RECEIVING ADDRESS (USDT)</div>
+        <input id="wd-wallet-input" type="text" placeholder="Paste your BEP20 (0x...) wallet address" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:12px;font-family:monospace;outline:none;">
       </div>
     </div>
 
@@ -435,18 +445,49 @@ function toggleAssetPrivacy() {
 </div>
 
 <script>
+let selectedWdNet = "BEP20";
+function toggleWdNetMenu() {
+  const m = document.getElementById("wd-net-menu");
+  if (m) m.style.display = (m.style.display === "block") ? "none" : "block";
+}
+function selectWdNetwork(net) {
+  selectedWdNet = net;
+  const menu = document.getElementById("wd-net-menu");
+  const btn = document.getElementById("wd-net-btn");
+  const lbl = document.getElementById("wd-net-label");
+  const card = document.getElementById("wd-box-card");
+  const title = document.getElementById("wd-box-title");
+  const inp = document.getElementById("wd-wallet-input");
+  if (menu) menu.style.display = "none";
+  if (net === "BEP20") {
+    if (lbl) lbl.textContent = "🟡 BEP20";
+    if (btn) { btn.style.borderColor = "rgba(251,191,36,0.55)"; btn.style.color = "#fbbf24"; }
+    if (card) card.style.borderColor = "rgba(251,191,36,0.4)";
+    if (title) { title.textContent = "🟡 BEP20 RECEIVING ADDRESS (USDT)"; title.style.color = "#fbbf24"; }
+    if (inp) inp.placeholder = "Paste your BEP20 (0x...) wallet address";
+  } else {
+    if (lbl) lbl.textContent = "🟢 TRC20";
+    if (btn) { btn.style.borderColor = "rgba(52,211,153,0.55)"; btn.style.color = "#34d399"; }
+    if (card) card.style.borderColor = "rgba(52,211,153,0.4)";
+    if (title) { title.textContent = "🟢 TRC20 RECEIVING ADDRESS (USDT)"; title.style.color = "#34d399"; }
+    if (inp) inp.placeholder = "Paste your TRC20 (T...) wallet address";
+  }
+}
 function openTxModal(type) {
   document.getElementById("tx-modal-title").textContent = type + " Funds";
   document.getElementById("tx-type-label").textContent = type;
   const depBox = document.getElementById("deposit-addresses-box");
   const wdBox = document.getElementById("withdraw-addresses-box");
+  const wdNetWrap = document.getElementById("wd-net-wrapper");
   const noteInput = document.getElementById("tx-note-input");
   if (depBox) depBox.style.display = (type === "Deposit") ? "flex" : "none";
   if (wdBox) wdBox.style.display = (type === "Withdrawal") ? "flex" : "none";
+  if (wdNetWrap) wdNetWrap.style.display = (type === "Withdrawal") ? "block" : "none";
   if (noteInput) {
     noteInput.style.display = (type === "Deposit") ? "block" : "none";
     noteInput.placeholder = "Paste Transaction Hash (TxID)";
   }
+  selectWdNetwork("BEP20");
   document.getElementById("tx-modal").style.display = "flex";
 }
 function copyWalletAddr(elId, toastId) {
@@ -468,18 +509,18 @@ function submitTxRequest() {
     return;
   }
   if (type === "Withdrawal") {
-    const b20 = document.getElementById("wd-bep20-input").value.trim();
-    const t20 = document.getElementById("wd-trc20-input").value.trim();
-    if (!b20 && !t20) {
-      alert("Please enter either your BEP20 or TRC20 receiving address.");
+    const addr = document.getElementById("wd-wallet-input").value.trim();
+    if (!addr) {
+      alert("Please enter your " + selectedWdNet + " receiving address.");
       return;
     }
+    alert("Withdrawal request of $" + amt + " via " + selectedWdNet + " submitted!");
+  } else {
+    alert("Deposit request of $" + amt + " submitted for verification!");
   }
-  alert(type + " request of $" + amt + " submitted for verification!");
   document.getElementById("tx-amount-input").value = "";
   document.getElementById("tx-note-input").value = "";
-  if (document.getElementById("wd-bep20-input")) document.getElementById("wd-bep20-input").value = "";
-  if (document.getElementById("wd-trc20-input")) document.getElementById("wd-trc20-input").value = "";
+  if (document.getElementById("wd-wallet-input")) document.getElementById("wd-wallet-input").value = "";
   document.getElementById("tx-modal").style.display = "none";
 }
 const origToggle = window.toggleAssetPrivacy;
