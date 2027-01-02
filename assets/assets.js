@@ -1,6 +1,6 @@
 import { auth, db } from "../firebase-config.js";
 import { onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 
 onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword(auth, async (user) => {
@@ -36,6 +36,8 @@ onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassw
         fEl.textContent = formatted;
       }
 
+      if (data.boundBep20) localStorage.setItem('be_bound_bep20', data.boundBep20);
+      if (data.boundTrc20) localStorage.setItem('be_bound_trc20', data.boundTrc20);
       const realName = data.username || data.name || data.fullName;
       if (realName && uEl) {
         uEl.dataset.real = realName;
@@ -82,4 +84,13 @@ window._beUpdatePassword = async (oldPwd, newPwd) => {
   } catch (err) {
     alert("Failed to change password: " + (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential" ? "Old password is incorrect." : err.message));
   }
+};
+
+
+window._beSaveBoundWallets = async (bep20, trc20) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, "users", user.uid), { boundBep20: bep20, boundTrc20: trc20 }, { merge: true });
+  } catch (e) { console.error(e); }
 };

@@ -431,7 +431,7 @@ function toggleAssetPrivacy() {
     <div id="withdraw-addresses-box" style="display:none;margin-bottom:10px;flex-direction:column;">
             <div id="wd-box-card" style="background:#080f1d;border:1px solid rgba(251,191,36,0.4);border-radius:11px;padding:10px 12px;margin-bottom:8px;">
         <div id="wd-box-title" style="font-size:10px;font-weight:800;color:#fbbf24;margin-bottom:5px;">🟡 BEP20 RECEIVING ADDRESS (USDT)</div>
-        <input id="wd-wallet-input" type="text" placeholder="Paste your BEP20 (0x...) wallet address" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:12px;font-family:monospace;outline:none;">
+        <input id="wd-wallet-input" type="text" readonly placeholder="Paste your BEP20 (0x...) wallet address" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:12px;font-family:monospace;outline:none;">
       </div>
 
       <!-- Account Password Input -->
@@ -617,6 +617,58 @@ window.confirmChangePassword = async function() {
     alert("Please login first to change your password.");
   }
 };
+
+
+function toggleBindAddrPanel() {
+  const p = document.getElementById("bind-addr-panel");
+  const g = document.getElementById("g2fa-setup-panel");
+  const pw = document.getElementById("pwd-change-panel");
+  if (g) g.style.display = "none";
+  if (pw) pw.style.display = "none";
+  if (p) {
+    const show = p.style.display !== "flex";
+    p.style.display = show ? "flex" : "none";
+    if (show) {
+      document.getElementById("bind-bep20-inp").value = localStorage.getItem("be_bound_bep20") || "";
+      document.getElementById("bind-trc20-inp").value = localStorage.getItem("be_bound_trc20") || "";
+    }
+  }
+}
+async function saveBoundAddresses() {
+  const b20 = document.getElementById("bind-bep20-inp").value.trim();
+  const t20 = document.getElementById("bind-trc20-inp").value.trim();
+  const pwd = document.getElementById("bind-pwd-inp").value.trim();
+  const code = document.getElementById("bind-2fa-inp").value.trim();
+
+  if (!b20 && !t20) { alert("Please enter at least one address (BEP20 or TRC20)."); return; }
+  if (b20 && !b20.startsWith("0x")) { alert("BEP20 address must start with 0x"); return; }
+  if (t20 && !t20.startsWith("T")) { alert("TRC20 address must start with T"); return; }
+  if (!pwd) { alert("Please enter your Account Password."); return; }
+  if (!/^[0-9]{6}$/.test(code)) { alert("Please enter a valid 6-digit Google Authenticator code."); return; }
+
+  localStorage.setItem("be_bound_bep20", b20);
+  localStorage.setItem("be_bound_trc20", t20);
+  if (window._beSaveBoundWallets) {
+    await window._beSaveBoundWallets(b20, t20);
+  }
+  const badge = document.getElementById("bind-status-badge");
+  if (badge) badge.textContent = "✓ Bound";
+  alert("Withdrawal address bound successfully!");
+  document.getElementById("bind-pwd-inp").value = "";
+  document.getElementById("bind-2fa-inp").value = "";
+  document.getElementById("bind-addr-panel").style.display = "none";
+}
+function syncBoundToWithdraw(net) {
+  const inp = document.getElementById("wd-wallet-input");
+  if (!inp) return;
+  const saved = (net === "BEP20") ? localStorage.getItem("be_bound_bep20") : localStorage.getItem("be_bound_trc20");
+  if (saved) {
+    inp.value = saved;
+  } else {
+    inp.value = "";
+    inp.placeholder = "Not bound! Go to Menu > Settings > Bind Address";
+  }
+}
 
 function openMenuSettings() {
   // Close drawer first if open
