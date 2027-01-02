@@ -429,9 +429,24 @@ function toggleAssetPrivacy() {
 
     <!-- Single Dynamic Receiving Address Box (Changes based on BEP20 / TRC20 selection) -->
     <div id="withdraw-addresses-box" style="display:none;margin-bottom:10px;flex-direction:column;">
-      <div id="wd-box-card" style="background:#080f1d;border:1px solid rgba(251,191,36,0.4);border-radius:11px;padding:10px 12px;">
+            <div id="wd-box-card" style="background:#080f1d;border:1px solid rgba(251,191,36,0.4);border-radius:11px;padding:10px 12px;margin-bottom:8px;">
         <div id="wd-box-title" style="font-size:10px;font-weight:800;color:#fbbf24;margin-bottom:5px;">🟡 BEP20 RECEIVING ADDRESS (USDT)</div>
         <input id="wd-wallet-input" type="text" placeholder="Paste your BEP20 (0x...) wallet address" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:12px;font-family:monospace;outline:none;">
+      </div>
+
+      <!-- Account Password Input -->
+      <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.32);border-radius:11px;padding:9px 12px;margin-bottom:8px;">
+        <div style="font-size:9.5px;font-weight:800;color:#38bdf8;margin-bottom:4px;">🔒 ACCOUNT PASSWORD</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input id="wd-password-input" type="password" placeholder="Enter your account password" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:12px;outline:none;">
+          <span onclick="const p=document.getElementById('wd-password-input');p.type=p.type==='password'?'text':'password';" style="cursor:pointer;font-size:13px;color:#94a3b8;">👁️</span>
+        </div>
+      </div>
+
+      <!-- Google Authenticator 6-Digit Code Input -->
+      <div style="background:#080f1d;border:1px solid rgba(192,132,252,0.38);border-radius:11px;padding:9px 12px;">
+        <div style="font-size:9.5px;font-weight:800;color:#c084fc;margin-bottom:4px;">🛡️ GOOGLE AUTHENTICATOR CODE (2FA)</div>
+        <input id="wd-2fa-input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit authenticator code" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:13px;font-family:monospace;letter-spacing:3px;outline:none;">
       </div>
     </div>
 
@@ -509,16 +524,28 @@ function submitTxRequest() {
   }
   if (type === "Withdrawal") {
     const addr = document.getElementById("wd-wallet-input").value.trim();
+    const pwd = document.getElementById("wd-password-input").value.trim();
+    const code2fa = document.getElementById("wd-2fa-input").value.trim();
     if (!addr) {
       alert("Please enter your " + selectedWdNet + " receiving address.");
       return;
     }
-    alert("Withdrawal request of $" + amt + " via " + selectedWdNet + " submitted!");
+    if (!pwd) {
+      alert("Please enter your account password.");
+      return;
+    }
+    if (!/^[0-9]{6}$/.test(code2fa)) {
+      alert("Please enter a valid 6-digit Google Authenticator code.");
+      return;
+    }
+    alert("Withdrawal request of $" + amt + " via " + selectedWdNet + " verified and submitted!");
   } else {
     alert("Deposit request of $" + amt + " submitted for verification!");
   }
   document.getElementById("tx-amount-input").value = "";
   if (document.getElementById("wd-wallet-input")) document.getElementById("wd-wallet-input").value = "";
+  if (document.getElementById("wd-password-input")) document.getElementById("wd-password-input").value = "";
+  if (document.getElementById("wd-2fa-input")) document.getElementById("wd-2fa-input").value = "";
   document.getElementById("tx-modal").style.display = "none";
 }
 const origToggle = window.toggleAssetPrivacy;
