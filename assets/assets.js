@@ -163,7 +163,7 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 // Live Real-Time Sync with Admin Deposit Wallets (settings/wallet_addresses)
-import("https://gstatic.com").then(({ onSnapshot }) => {
+import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js").then(({ onSnapshot }) => {
   onSnapshot(doc(db, "settings", "wallet_addresses"), (snap) => {
     if (snap.exists()) {
       const w = snap.data();
