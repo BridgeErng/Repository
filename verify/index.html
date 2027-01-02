@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRIDGEEARN - Verify & KYC Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #070d19; color: #f8fafc; min-height: 100vh; padding-bottom: 85px; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; background: rgba(11, 19, 36, 0.95);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18); backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; color: #fff; box-shadow: 0 0 12px rgba(14,165,233,0.4);
+    }
+    .brand-title { font-size: 16px; font-weight: 900; letter-spacing: 0.6px; color: #fff; }
+    .brand-sub { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: #38bdf8; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: #131f38; border: 1px solid rgba(148,163,184,0.2);
+      color: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer;
+    }
+
+    .container { max-width: 520px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Welcome Hero Card */
+    .hero-card {
+      background: linear-gradient(145deg, #0e192d, #091120);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 18px; padding: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hero-title { font-size: 20px; font-weight: 900; line-height: 1.2; color: #ffffff; }
+    .hero-title span { color: #38bdf8; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
+      white-space: nowrap;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .hero-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .gold-badge {
+      padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16;
+    }
+    .cyan-badge {
+      padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    /* Verification Dashboard Grid */
+    .dash-card {
+      background: #0d1627; border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 18px; padding: 15px;
+    }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .dash-heading { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: #f8fafc; }
+    .status-tag {
+      font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .stat-box {
+      background: #080f1d; border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .stat-label { font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 14px; font-weight: 900; color: #38bdf8; margin-top: 3px; }
+    .stat-val.gold { color: #fbbf24; }
+    .stat-val.green { color: #34d399; }
+
+    /* Progress Bar */
+    .progress-wrap { margin-top: 13px; background: #080f1d; border-radius: 12px; padding: 10px 12px; border: 1px solid rgba(148,163,184,0.16); }
+    .progress-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .progress-bar { width: 100%; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .progress-fill { width: 35%; height: 100%; background: linear-gradient(90deg, #0ea5e9, #34d399); border-radius: 999px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      background: rgba(11, 19, 36, 0.97); border-top: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 10px 4px 12px; text-align: center;
+    }
+    .nav-item { text-decoration: none; font-size: 12px; font-weight: 700; color: #94a3b8; padding: 4px 0; position: relative; }
+    .nav-item.active { color: #38bdf8; font-weight: 800; }
+    .nav-item.active::after {
+      content: ""; position: absolute; bottom: -2px; left: 22%; right: 22%; height: 2.5px;
+      background: #38bdf8; border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">BE</div>
+      <div>
+        <div class="brand-title">BRIDGEEARN</div>
+        <div class="brand-sub">GLOBAL PLATFORM</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn">🔔</div>
+      <div class="icon-btn">🌐</div>
+      <div class="icon-btn" onclick="location.href='../my/index.html'">☰</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Welcome Card -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="hero-title">Welcome to<br><span>BRIDGEEARN</span></div>
+        <span class="live-pill"><span class="live-dot"></span> KYC PORTAL</span>
+      </div>
+      <div class="hero-sub">Identity Verification &amp; Account Security Center</div>
+      <div class="badge-row">
+        <span class="gold-badge">👑 VIP VERIFICATION HUB</span>
+        <span class="cyan-badge">🛡️ 256-BIT ENCRYPTED</span>
+      </div>
+    </section>
+
+    <!-- Verification Dashboard -->
+    <section class="dash-card">
+      <div class="dash-header">
+        <div class="dash-heading">📊 VERIFICATION DASHBOARD</div>
+        <span id="kyc-status-badge" class="status-tag">⏳ NOT VERIFIED</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Account Tier</div>
+          <div id="kyc-tier" class="stat-val">TIER-1 BASIC</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Withdraw Limit</div>
+          <div id="kyc-limit" class="stat-val gold">$500 / Day</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Security Score</div>
+          <div id="kyc-score" class="stat-val green">40% Active</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Trust Shield</div>
+          <div class="stat-val">🛡️ SSL + KYC</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>Verification Progress</span>
+          <span id="kyc-progress-pct" style="color:#38bdf8;">35% Complete</span>
+        </div>
+        <div class="progress-bar">
+          <div id="kyc-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="../index.html" class="nav-item">Home</a>
+    <a href="../assets/index.html" class="nav-item">Assets</a>
+    <a href="../stake/index.html" class="nav-item">Stake</a>
+    <a href="index.html" class="nav-item active">Verify</a>
+    <a href="../members/index.html" class="nav-item">Members</a>
+    <a href="../my/index.html" class="nav-item">My</a>
+  </nav>
+
+</body>
+</html>
