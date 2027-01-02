@@ -18,7 +18,7 @@ if (loginForm) {
     if ((emailInput.toLowerCase() === ADMIN_USER || emailInput.toLowerCase() === ADMIN_EMAIL) && password === ADMIN_PASS) {
       localStorage.setItem("isAdmin", "true");
       localStorage.setItem("adminUser", emailInput);
-      window.location.href = "../admin/index.html";
+      window.location.href = "../home/index.html";
       return;
     }
 
