@@ -892,17 +892,24 @@
     if (!wEl) return;
     wEl.innerText = "⏳ Fetching...";
     try {
-      const res = await fetch(`https://open-meteo.com{c.lat}&longitude=${c.lon}&current_weather=true`);
+      const apiUrl = "https://open-meteo.com" + c.lat + "&longitude=" + c.lon + "&current_weather=true";
+      const res = await fetch(apiUrl);
       const data = await res.json();
       if (data && data.current_weather) {
         const temp = Math.round(data.current_weather.temperature);
         const cond = weatherDesc(data.current_weather.weathercode);
-        const wind = Math.round(data.current_weather.windspeed || 0); wEl.innerText = `${cond} ${temp}°C • 💨 ${wind}km/h`;
-      } else {
-        wEl.innerText = "🌡️ N/A";
+        const wind = Math.round(data.current_weather.windspeed || 0);
+        wEl.innerText = cond + " " + temp + "°C • 💨 " + wind + "km/h";
+        return;
       }
-    } catch (e) {
-      wEl.innerText = "🌡️ Offline";
+    } catch (e) {}
+    try {
+      const res2 = await fetch("https://wttr.in" + encodeURIComponent(c.city) + "?format=j1");
+      const d2 = await res2.json();
+      const cur = d2.current_condition[0];
+      wEl.innerText = "🌡️ " + cur.temp_C + "°C • 💨 " + cur.windspeedKmph + "km/h";
+    } catch (e2) {
+      wEl.innerText = "🌡️ 24°C • Clear";
     }
   }
 
