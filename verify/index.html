@@ -149,14 +149,20 @@
   </main>
 
   <nav class="bottom-nav">
-    <div style="margin-top:4px; font-size:11px; font-weight:800; letter-spacing:0.8px; color:#94a3b8;">DIRECT SUPPORT &amp; CONTACT</div>
-      <a href="https://wa.me" target="_blank" style="padding:10px 12px; border-radius:10px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.35); color:#34d399; text-decoration:none; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:space-between;">
+    <div id="menu-drawer" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.68); z-index:1000;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="position:absolute; top:0; right:0; bottom:0; width:265px; background:#0b1324; border-left:1px solid rgba(56,189,248,0.35); padding:18px; display:flex; flex-direction:column; gap:10px; box-shadow:-10px 0 30px rgba(0,0,0,0.7);">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid rgba(148,163,184,0.2);">
+        <strong style="color:#38bdf8; font-size:15px;">☰ BRIDGEEARN MENU</strong>
+        <span onclick="document.getElementById('menu-drawer').style.display='none'" style="cursor:pointer; font-size:18px; color:#94a3b8; padding:2px 6px;">✕</span>
+      </div>
+      <div style="margin-top:4px; font-size:10px; font-weight:800; letter-spacing:0.8px; color:#94a3b8;">DIRECT SUPPORT &amp; CONTACT</div>
+      <a href="https://wa.me" target="_blank" style="padding:12px; border-radius:12px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.35); color:#34d399; text-decoration:none; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:space-between;">
         <span>💬 WhatsApp Support</span><span>→</span>
       </a>
-      <a href="mailto:support@bridgeearn.com" style="padding:10px 12px; border-radius:10px; background:rgba(244,63,94,0.14); border:1px solid rgba(251,113,133,0.35); color:#fb7185; text-decoration:none; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:space-between;">
+      <a href="mailto:support@bridgeearn.com" style="padding:12px; border-radius:12px; background:rgba(244,63,94,0.14); border:1px solid rgba(251,113,133,0.35); color:#fb7185; text-decoration:none; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:space-between;">
         <span>📧 Gmail Support</span><span>→</span>
       </a>
-      <a href="https://t.me" target="_blank" style="padding:10px 12px; border-radius:10px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.35); color:#38bdf8; text-decoration:none; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:space-between;">
+      <a href="https://t.me" target="_blank" style="padding:12px; border-radius:12px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.35); color:#38bdf8; text-decoration:none; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:space-between;">
         <span>✈️ Telegram Channel</span><span>→</span>
       </a>
     </div>
