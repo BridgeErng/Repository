@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=0.88, maximum-scale=1.0, user-scalable=no">
+  <title>My Profile - BridgeEarn</title>
+  <link rel="stylesheet" href="../css/responsive.css?v=1">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: #0b0e14; color: #ffffff; padding-bottom: 130px; min-height: 100vh; }
+    .top-header {
+      background-color: #000000; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #1e293b; position: relative;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; color: #ffffff;
+    }
+    .brand-text h2 { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand-text p { font-size: 9px; color: #38bdf8; letter-spacing: 1.2px; font-weight: 700; }
+    .header-icons { display: flex; align-items: center; gap: 14px; }
+    .icon-btn { background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer; position: relative; }
+    .notif-dot { position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; }
+    .top-dropdown {
+      display: none; position: absolute; right: 14px; top: 58px;
+      background-color: #111622; border: 1.5px solid #38bdf8;
+      border-radius: 8px; padding: 4px; width: 135px;
+      max-height: 260px; overflow-y: auto; z-index: 10000;
+    }
+    .dd-item {
+      display: flex; align-items: center; gap: 6px; width: 100%;
+      text-align: left; background: transparent; border: none;
+      border-bottom: 1px solid #1e293b; color: #f1f5f9;
+      padding: 6px 8px; font-size: 12px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .dd-item:last-child { border-bottom: none; }
+    .profile-hero {
+      background: linear-gradient(135deg, #1b3a3a 0%, #2a2426 55%, #161b26 100%);
+      padding: 24px 18px 80px 18px; position: relative;
+    }
+    .profile-row { display: flex; align-items: center; justify-content: space-between; }
+    .profile-left { display: flex; align-items: center; gap: 16px; }
+    .avatar-wrap { position: relative; width: 68px; height: 68px; }
+    .crown { position: absolute; top: -18px; left: -6px; font-size: 28px; transform: rotate(-18deg); }
+    .avatar-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, #334155, #0f172a);
+      border: 2px solid #fbbf24; display: flex; align-items: center;
+      justify-content: center; font-size: 26px; font-weight: 800; color: #ffffff;
+    }
+    .user-meta h3 { font-size: 18px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+    .user-meta p { font-size: 14px; color: #cbd5e1; margin-top: 6px; font-weight: 600; }
+    .eye-toggle { background: none; border: none; color: #cbd5e1; font-size: 17px; cursor: pointer; }
+    .calendar-icon { font-size: 22px; color: #cbd5e1; }
+    .level-points-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .lp-card {
+      background: rgba(15, 23, 42, 0.75); border: 1px solid #38bdf8;
+      border-radius: 10px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .lp-info { text-align: center; flex: 1; }
+    .lp-info span { display: block; font-size: 13px; color: #e2e8f0; font-weight: 600; }
+    .lp-info strong { display: block; font-size: 16px; color: #ffffff; margin-top: 2px; }
+    .wallet-card {
+      background-color: #000000; border-radius: 16px; padding: 20px 18px;
+      margin: -58px 16px 16px 16px; position: relative; z-index: 10;
+      border: 1px solid #1e293b; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+    .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+    .w-item label { display: block; font-size: 13px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+    .w-val { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; color: #ffffff; }
+    .coin-t {
+      width: 20px; height: 20px; border-radius: 50%; background: #2dd4bf; color: #000000;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900;
+    }
+    .coin-be {
+      width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900;
+    }
+    .nav-wrapper {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: 96%; max-width: 500px; z-index: 9999;
+    }
+    #settings-panel { display: none; margin-top: 14px; margin-bottom: 95px; 
+      display: none; background: #0b1120; border: 1.5px solid #38bdf8;
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+    }
+    #settings-panel h2 { font-size: 14px; color: #38bdf8; margin-bottom: 8px; }
+    .setting-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #1e293b;
+      font-size: 14px; color: #e2e8f0; text-decoration: none;
+    }
+    .setting-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .bottom-nav {
+      display: flex; justify-content: space-evenly; align-items: center;
+      background-color: #000000; border: 1.5px solid #d1d5db; border-radius: 8px; padding: 12px 2px;
+    }
+    .bottom-nav .nav-item {
+      flex: 1; text-align: center; color: #ffffff; text-decoration: none;
+      font-weight: 700; font-size: 13px; border-right: 1.5px solid #737373; padding: 2px 2px;
+    }
+    .bottom-nav .nav-item:last-child { border-right: none; }
+    .bottom-nav .nav-item.active { color: #38bdf8; }
+  </style>
+
+  <style id="safe-zoom-out">
+    html { font-size: 12.5px !important; }
+    body {
+      max-width: 430px !important;
+      margin: 0 auto !important;
+      padding-bottom: 80px !important;
+      overflow-x: hidden !important;
+    }
+    .top-header { padding: 8px 12px !important; }
+    .profile-card, .wallet-card, .card {
+      padding: 10px 12px !important;
+      margin: 8px 10px !important;
+      border-radius: 12px !important;
+    }
+  </style>
+
+  <style id="vip-top-dd-css">
+    #my-contact-dd {
+      display: none;
+      flex-direction: column !important;
+      gap: 10px !important;
+      position: absolute !important;
+      top: 100% !important;
+      left: 10px !important;
+      right: 10px !important;
+      width: auto !important;
+      transform: none !important;
+      background: linear-gradient(145deg, #0b1220, #111c33) !important;
+      border: 1.5px solid #38bdf8 !important;
+      border-radius: 14px !important;
+      padding: 12px !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9) !important;
+      z-index: 99999 !important;
+    }
+    .avatar, .profile-pic, #user-avatar, [id*="avatar"], [class*="avatar"] {
+      cursor: pointer !important;
+      overflow: hidden !important;
+      border: 2px solid #38bdf8 !important;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+  </style>
+
+  <style id="vip-two-boxes-css">
+    .vip-funds-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 10px 6px 10px;
+    }
+    .vip-fund-box {
+      background: linear-gradient(145deg, #0b1220, #111c33);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+    .vip-fund-box.left-box {
+      border-top: 2px solid #10b981;
+    }
+    .vip-fund-box.right-box {
+      border-top: 2px solid #38bdf8;
+    }
+    .vip-fund-title {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .vip-fund-badge {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+    .left-box .vip-fund-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+    .right-box .vip-fund-badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+    }
+    .vip-fund-amount {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vip-coin-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #04101f;
+    }
+    .left-box .vip-coin-icon { background: #10b981; }
+    .right-box .vip-coin-icon { background: #38bdf8; }
+    .vip-fund-sub {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+  </style>
+
+  <style id="vip-large-boxes-css">
+    .wallet-card, .wallet-box, [class*="wallet"] {
+      display: none !important;
+    }
+    .vip-funds-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 12px !important;
+      margin: 14px 12px !important;
+    }
+    .vip-fund-box {
+      padding: 18px 14px !important;
+      min-height: 115px !important;
+      border-radius: 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+    .vip-fund-title {
+      font-size: 13px !important;
+      margin-bottom: 10px !important;
+    }
+    .vip-fund-amount {
+      font-size: 22px !important;
+      gap: 8px !important;
+    }
+    .vip-coin-icon {
+      width: 24px !important;
+      height: 24px !important;
+      font-size: 13px !important;
+    }
+    .vip-fund-sub {
+      font-size: 11px !important;
+      margin-top: 8px !important;
+    }
+  </style>
+
+  <script id="admin-only-guard">
+    if (localStorage.getItem("isAdmin") !== "true") {
+      window.location.replace("../home/index.html");
+    }
+  </script>
+</head>
+<body>
+
+  <div class="top-header">
+    <div class="brand-box">
+      <div class="brand-logo">BE</div>
+      <div class="brand-text">
+        <h2>BRIDGEEARN</h2>
+        <p id="t-sub">GLOBAL PLATFORM</p>
+      </div>
+    </div>
+    <div class="header-icons">
+      <button type="button" class="icon-btn">🔔<span class="notif-dot"></span></button>
+      <button type="button" class="icon-btn" id="my-globe-btn">🌐</button>
+      <button type="button" class="icon-btn" id="my-menu-btn">☰</button>
+    </div>
+
+    <div id="my-lang-dd" class="top-dropdown"></div>
+
+    <div id="my-contact-dd" style="display:none; position:absolute; right:14px; top:56px; background:#000000; border:1px solid #38bdf8; border-radius:6px; padding:4px 8px; z-index:10000; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.9);">
+      <div style="display:flex; justify-content:space-around; align-items:center; width:100%; padding-bottom:8px; border-bottom:1px solid #1e293b;">
+        <a href="mailto:support@bridgeearn.com" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:12px;">📧 Gmail</a>
+        <span style="color:#334155;">|</span>
+        <a href="https://wa.me" target="_blank" style="color:#22c55e; text-decoration:none; font-weight:600; font-size:12px;">💬 WhatsApp</a>
+        <span style="color:#334155;">|</span>
+        <a href="https://t.me" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:600; font-size:12px;">✈️ Telegram</a>
+      </div>
+      <div style="width:100%; background:#060b14; border:1px solid #1e293b; border-radius:9px; padding:8px;">
+        <div style="font-size:11px; color:#38bdf8; font-weight:600; margin-bottom:4px;">🔗 Invite & Referral Link</div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="text" id="vip-ref-link" value="https://bridgeerng.github.io/Repository/login/index.html?ref=BE84K92M" readonly style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:6px; padding:5px 7px; font-size:11px;">
+          <button type="button" id="vip-copy-ref" style="background:#38bdf8; color:#04101f; border:none; border-radius:6px; padding:5px 10px; font-weight:700; font-size:11px; cursor:pointer;">Copy</button>
+        </div>
+      </div>
+</div>
+  </div>
+
+  
+    <div class="profile-hero">
+      <div class="profile-row">
+        <div class="profile-left">
+          <div class="avatar-wrap">
+            <div class="crown">👑</div>
+            <div class="avatar-circle" title="Tap to upload photo">BE</div>
+          </div>
+          <div class="user-meta">
+            <h3>
+              <span id="u-name">ADMINN</span>
+              <button type="button" class="eye-toggle" id="toggle-privacy">👁️</button>
+            </h3>
+            <p>UID: <span id="u-uid">BE84K92M</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vip-funds-grid" id="vip-funds-grid">
+      <!-- Left Box: Deposit Funds -->
+      <div class="vip-fund-box left-box">
+        <div class="vip-fund-title">
+          <span>Deposit Funds</span>
+          <span class="vip-fund-badge">TOTAL</span>
+        </div>
+        <div class="vip-fund-amount">
+          <span class="vip-coin-icon">₮</span>
+          <span id="deposit-funds-val">0.00</span>
+        </div>
+        <div class="vip-fund-sub">All Members Deposits</div>
+      </div>
+
+      <!-- Right Box: Gas Fee Funds (8%) -->
+      <div class="vip-fund-box right-box">
+        <div class="vip-fund-title">
+          <span>Gas Fee Funds</span>
+          <span class="vip-fund-badge">8% FEE</span>
+        </div>
+        <div class="vip-fund-amount">
+          <span class="vip-coin-icon">₮</span>
+          <span id="gas-fee-funds-val">0.00</span>
+        </div>
+        <div class="vip-fund-sub">8% Cut Per Withdrawal</div>
+      </div>
+    </div>
+
+    <div class="wallet-card">
+    <div class="wallet-grid">
+      <div class="w-item">
+        <label class="t-wb">Wallet Balance</label>
+        <div class="w-val"><span class="coin-t">₮</span> <span id="bal-1">0.00</span></div>
+      </div>
+      <div class="w-item">
+        <label class="t-wb">Wallet Balance</label>
+        <div class="w-val"><span class="coin-be">BE</span> <span id="bal-2">0</span></div>
+      </div>
+      <div class="w-item">
+        <label id="t-rr">Return Reward</label>
+        <div class="w-val"><span class="coin-t">₮</span> <span id="ret-rew">0</span></div>
+      </div>
+      <div class="w-item">
+        <label class="t-lb">Locked Balance</label>
+        <div class="w-val"><span class="coin-t">₮</span> <span id="lock-1">0.00</span></div>
+      </div>
+      <div class="w-item" style="grid-column: span 2;">
+        <label class="t-lb">Locked Balance</label>
+        <div class="w-val"><span class="coin-be">BE</span> <span id="lock-2">0.00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-wrapper">
+    
+    
+
+    <div id="settings-panel">
+      <h2>⚙️ Settings</h2>
+      
+      <a href="#pass" class="setting-item"><span>Change Password</span><span>›</span></a>
+      
+      <a href="#" id="logout-btn" class="setting-item" style="color:#ef4444;"><span>Logout</span><span>›</span></a>
+    </div>
+    <nav class="bottom-nav">
+      <a href="../home/index.html" class="nav-item">Home</a>
+      <a href="../assets/index.html" class="nav-item">Assets</a>
+      <a href="../stake/index.html" class="nav-item">Stake</a>
+      <a href="../verify/index.html" class="nav-item">Verify</a>
+      <a href="../members/index.html" class="nav-item">Members</a>
+      <a href="../my/index.html" class="nav-item active">My</a>
+    </nav>
+
+  </div>
+  <script type="module" src="./my.js"></script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuBtn = document.getElementById("my-menu-btn");
+  const contactBar = document.getElementById("my-contact-dd");
+  const globeBtn = document.getElementById("my-globe-btn");
+  const langDd = document.getElementById("my-lang-dd");
+  const settingsPanel = document.getElementById("settings-panel");
+
+  if (settingsPanel) {
+    settingsPanel.style.display = "none";
+    settingsPanel.style.marginBottom = "90px";
+  }
+
+  // 1. 3-Line button (☰) par touch karne se Gmail | WhatsApp | Telegram patti neeche khulegi
+  if (menuBtn && contactBar) {
+    menuBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      if (langDd) langDd.style.display = "none";
+      const isOpen = contactBar.style.display === "flex";
+      contactBar.style.display = isOpen ? "none" : "flex";
+      contactBar.style.justifyContent = "space-around";
+      contactBar.style.alignItems = "center";
+      contactBar.style.left = "14px";
+      contactBar.style.right = "14px";
+    });
+  }
+
+  // 2. Zaban wale gol button (🌐) par touch karne se Languages menu khulega
+  if (globeBtn && langDd) {
+    langDd.innerHTML = `
+      <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:10px; padding:6px; min-width:130px; box-shadow:0 4px 12px rgba(0,0,0,0.8);">
+        <div class="lang-opt" data-lang="en" style="padding:8px 12px; color:#fff; cursor:pointer; border-bottom:1px solid #1e293b;">🇺🇸 English</div>
+        <div class="lang-opt" data-lang="ur" style="padding:8px 12px; color:#fff; cursor:pointer; border-bottom:1px solid #1e293b;">🇵🇰 اردو (Urdu)</div>
+        <div class="lang-opt" data-lang="ar" style="padding:8px 12px; color:#fff; cursor:pointer; border-bottom:1px solid #1e293b;">🇸🇦 العربية</div>
+        <div class="lang-opt" data-lang="hi" style="padding:8px 12px; color:#fff; cursor:pointer;">🇮🇳 हिन्दी</div>
+      </div>`;
+    langDd.style.position = "absolute";
+    langDd.style.right = "50px";
+    langDd.style.top = "56px";
+    langDd.style.zIndex = "10001";
+    langDd.style.display = "none";
+
+    globeBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      if (contactBar) contactBar.style.display = "none";
+      langDd.style.display = (langDd.style.display === "block") ? "none" : "block";
+    });
+
+    langDd.querySelectorAll(".lang-opt").forEach(opt => {
+      opt.addEventListener("click", function() {
+        const l = this.getAttribute("data-lang");
+        localStorage.setItem("site_lang", l);
+        document.documentElement.lang = l;
+        langDd.style.display = "none";
+        alert("Language selected: " + this.innerText);
+      });
+    });
+  }
+
+  
+  // Neeche wale "My" button par touch karne se Settings zahir hoga (refresh par wapas chhup jayega)
+  const myNavBtn = document.querySelector(".bottom-nav .nav-item.active, .bottom-nav a[href*='my/index.html']");
+  if (myNavBtn && settingsPanel) {
+    myNavBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      const isHidden = (settingsPanel.style.display === "none" || settingsPanel.style.display === "");
+      settingsPanel.style.display = isHidden ? "block" : "none";
+      if (isHidden) {
+        settingsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  }
+
+  
+  // Logout button par click se foran logout hokar login page par jana
+  const logoutBtn = document.getElementById("logout-btn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      try { sessionStorage.clear(); } catch (err) {}
+      try { localStorage.clear(); } catch (err) {}
+      window.location.href = "../login/index.html";
+    });
+  }
+
+  // Bahar touch karne par dono menus band ho jayein
+  document.addEventListener("click", function() {
+    if (contactBar) contactBar.style.display = "none";
+    if (langDd) langDd.style.display = "none";
+  });
+});
+</script>
+
+<script id="safe-five-js">
+(function() {
+  function hideOnlySmallBadges() {
+    // Sirf aise elements jin ke andar 2 se kam child tags hon (taake koi bada container kabhi hide na ho)
+    document.querySelectorAll("span, small, p, badge, div").forEach(function(el) {
+      if (el.children.length <= 2 && el.offsetHeight > 0 && el.offsetHeight < 95) {
+        var txt = (el.textContent || "").trim();
+        if (/17\s*July/i.test(txt) || /📅/.test(txt)) {
+          el.style.display = "none";
+        }
+        if ((/Level/i.test(txt) && /Point/i.test(txt)) || /^Level\s*\d+/i.test(txt) || /^Points?\s*[:\-]?\s*\d+/i.test(txt)) {
+          el.style.display = "none";
+        }
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideOnlySmallBadges);
+  } else {
+    hideOnlySmallBadges();
+  }
+  setTimeout(hideOnlySmallBadges, 500);
+  setTimeout(hideOnlySmallBadges, 1500);
+})();
+</script>
+<input type="file" id="avatar-upload-input" accept="image/*" style="display:none;">
+
+<script id="vip-avatar-ref-js">
+document.addEventListener("DOMContentLoaded", function() {
+  const copyBtn = document.getElementById("vip-copy-ref");
+  const refInput = document.getElementById("vip-ref-link");
+  const avatarInput = document.getElementById("avatar-upload-input");
+
+  const uidEl = document.getElementById("u-uid") || document.querySelector("[id*='uid']");
+  if (uidEl && refInput) {
+    const u = uidEl.textContent.replace(/[^a-zA-Z0-9]/g, "");
+    if (u) refInput.value = "https://bridgeerng.github.io/Repository/login/index.html?ref=" + u;
+  }
+
+  if (copyBtn && refInput) {
+    copyBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      navigator.clipboard.writeText(refInput.value);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => copyBtn.textContent = "Copy", 1500);
+    });
+  }
+
+  const avatarCircle = document.querySelector(".avatar-circle");
+  if (avatarCircle && avatarInput) {
+    const savedPic = localStorage.getItem("member_profile_pic");
+    if (savedPic) {
+      avatarCircle.style.backgroundImage = `url(${savedPic})`;
+      avatarCircle.textContent = "";
+    }
+    avatarCircle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      avatarInput.click();
+    });
+    avatarInput.addEventListener("change", function() {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        localStorage.setItem("member_profile_pic", ev.target.result);
+        avatarCircle.style.backgroundImage = `url(${ev.target.result})`;
+        avatarCircle.textContent = "";
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+});
+</script>
+
+<script id="vip-funds-calc-js">
+document.addEventListener("DOMContentLoaded", function() {
+  const depEl = document.getElementById("deposit-funds-val");
+  const gasEl = document.getElementById("gas-fee-funds-val");
+
+  function refreshVipFunds() {
+    const totalDep = parseFloat(localStorage.getItem("total_deposit_funds") || "0");
+    const totalGas = parseFloat(localStorage.getItem("total_gas_fee_funds") || "0");
+    if (depEl) depEl.textContent = totalDep.toFixed(2);
+    if (gasEl) gasEl.textContent = totalGas.toFixed(2);
+  }
+
+  // Global helper: Jab member deposit kare to totalDeposit mein add ho
+  window.addMemberDeposit = function(amount) {
+    const val = parseFloat(amount) || 0;
+    const prev = parseFloat(localStorage.getItem("total_deposit_funds") || "0");
+    localStorage.setItem("total_deposit_funds", (prev + val).toFixed(2));
+    refreshVipFunds();
+
+  document.querySelectorAll("div, section").forEach(function(box) {
+    if (!box.classList.contains("vip-funds-grid") && !box.classList.contains("vip-fund-box")) {
+      var txt = (box.textContent || "");
+      if (txt.includes("Return Reward") && txt.includes("Locked Balance")) {
+        box.style.display = "none";
+      }
+    }
+  });
+
+  };
+
+  // Global helper: Har withdrawal par 8% gas fee kat kar Gas Fee Funds box mein jama ho
+  window.recordWithdrawalFee = function(withdrawAmount) {
+    const wAmt = parseFloat(withdrawAmount) || 0;
+    const fee8Percent = wAmt * 0.08;
+    const prevGas = parseFloat(localStorage.getItem("total_gas_fee_funds") || "0");
+    localStorage.setItem("total_gas_fee_funds", (prevGas + fee8Percent).toFixed(2));
+    refreshVipFunds();
+
+  document.querySelectorAll("div, section").forEach(function(box) {
+    if (!box.classList.contains("vip-funds-grid") && !box.classList.contains("vip-fund-box")) {
+      var txt = (box.textContent || "");
+      if (txt.includes("Return Reward") && txt.includes("Locked Balance")) {
+        box.style.display = "none";
+      }
+    }
+  });
+
+    return {
+      grossAmount: wAmt,
+      gasFee8Percent: fee8Percent,
+      netReceived: wAmt - fee8Percent
+    };
+  };
+
+  refreshVipFunds();
+
+  document.querySelectorAll("div, section").forEach(function(box) {
+    if (!box.classList.contains("vip-funds-grid") && !box.classList.contains("vip-fund-box")) {
+      var txt = (box.textContent || "");
+      if (txt.includes("Return Reward") && txt.includes("Locked Balance")) {
+        box.style.display = "none";
+      }
+    }
+  });
+
+});
+</script>
+
+<script id="hide-my-for-users">
+(function() {
+  function checkAdminMyNav() {
+    if (localStorage.getItem("isAdmin") !== "true") {
+      document.querySelectorAll('.bottom-nav a[href*="my/"], .nav-item[href*="my/"]').forEach(function(el) {
+        el.style.display = "none";
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", checkAdminMyNav);
+  } else {
+    checkAdminMyNav();
+  }
+})();
+</script>
+</body>
+</html>

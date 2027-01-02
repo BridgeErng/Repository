@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members & Volunteers - BridgeEarn Global</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css?v=1">
+</head>
+<body>
+
+  <div class="top-bar">
+    <h1>Members & Volunteers</h1>
+    <span style="font-size: 0.85rem; color: #38bdf8;">Community</span>
+  </div>
+
+  <div class="container">
+    <!-- Join as Volunteer / Member -->
+    <div class="card">
+      <h2>Volunteer ya Member Banein</h2>
+      <p>Khidmat-e-khalq ke is safar mein hamara hissa banein.</p>
+      <form id="member-form" style="margin-top:10px;">
+        <input type="text" id="m-name" placeholder="Aapka Mukammal Naam" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <input type="text" id="m-city" placeholder="Shehar (e.g. Karachi, Lahore)" required style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+        <select id="m-role" style="width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:white;">
+          <option value="Donor Member">Donor Member</option>
+          <option value="Volunteer (Raza-kaar)">Volunteer (Raza-kaar)</option>
+        </select>
+        <button type="submit" class="btn">Join Community</button>
+      </form>
+      <p id="m-msg" style="margin-top:8px; font-size:0.85rem; color:#10b981;"></p>
+    </div>
+
+    <!-- Members List -->
+    <div class="card">
+      <h2>Registered Members List</h2>
+      <div id="members-list" style="margin-top:10px;">
+        <p>Members list load ho rahi hai...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-wrapper">
+    <nav class="bottom-nav">
+      <a href="../home/index.html" class="nav-item">Home</a>
+      <a href="../assets/index.html" class="nav-item">Assets</a>
+      <a href="../stake/index.html" class="nav-item">Stake</a>
+      <a href="../verify/index.html" class="nav-item">Verify</a>
+      <a href="../members/index.html" class="nav-item active">Members</a>
+      <a href="../my/index.html" class="nav-item">My</a>
+    </nav>
+  </div>
+
+  <script type="module" src="members.js"></script>
+
+<script id="hide-my-for-users">
+(function() {
+  function checkAdminMyNav() {
+    if (localStorage.getItem("isAdmin") !== "true") {
+      document.querySelectorAll('.bottom-nav a[href*="my/"], .nav-item[href*="my/"]').forEach(function(el) {
+        el.style.display = "none";
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", checkAdminMyNav);
+  } else {
+    checkAdminMyNav();
+  }
+})();
+</script>
+</body>
+</html>
