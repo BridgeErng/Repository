@@ -56,36 +56,41 @@
     </div>
   </header>
 
-<main class="wrap" style="padding:18px 14px 90px;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+<main class="wrap" style="padding:18px 14px 90px;max-width:520px;margin:0 auto;">
 
-  
-  <section style="background:radial-gradient(circle at top,rgba(56,189,248,0.22),#0b1324 70%);border:1px solid rgba(56,189,248,0.4);border-radius:22px;padding:24px 18px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.6);">
-    <div style="width:64px;height:64px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#04111d;box-shadow:0 0 24px rgba(56,189,248,0.45);">
-      BE
-    </div>
-    <div style="font-size:18px;font-weight:900;color:#ffffff;letter-spacing:1px;">BRIDGEEARN</div>
-    <div style="font-size:11px;font-weight:700;color:#38bdf8;letter-spacing:1.5px;margin-top:2px;">GLOBAL PLATFORM</div>
-  </section>
-
-  <!-- User Profile: Username & UID Card -->
-  <section style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(56,189,248,0.3);border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,0.5);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <span style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">👤 Member Dashboard</span>
-      <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#080f1d;border:1px solid rgba(251,191,36,0.4);color:#fbbf24;border-radius:10px;padding:5px 11px;font-size:13px;cursor:pointer;" title="Show / Hide">👁️</button>
+  <!-- Single Combined Card: Website Logo + Username + UID + Eye Toggle -->
+  <section style="background:radial-gradient(circle at top,rgba(56,189,248,0.20),#0b1324 65%);border:1px solid rgba(56,189,248,0.42);border-radius:22px;padding:22px 18px;box-shadow:0 14px 36px rgba(0,0,0,0.65);">
+    
+    <!-- Top Row: Eye Toggle on Right -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:10px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);padding:3px 9px;border-radius:999px;letter-spacing:0.6px;">● VERIFIED MEMBER</span>
+      <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#080f1d;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:10px;padding:5px 11px;font-size:13px;cursor:pointer;" title="Show / Hide">👁️</button>
     </div>
 
+    <!-- Website Logo & Title -->
+    <div style="text-align:center;padding:8px 0 18px;border-bottom:1px solid rgba(148,163,184,0.15);margin-bottom:16px;">
+      <div style="width:62px;height:62px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;color:#04111d;box-shadow:0 0 24px rgba(56,189,248,0.45);">
+        BE
+      </div>
+      <div style="font-size:18px;font-weight:900;color:#ffffff;letter-spacing:1px;">BRIDGEEARN</div>
+      <div style="font-size:10px;font-weight:700;color:#38bdf8;letter-spacing:1.5px;margin-top:2px;">GLOBAL PLATFORM</div>
+    </div>
+
+    <!-- Username Box -->
     <div style="background:#080f1d;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:12px 14px;margin-bottom:10px;">
-      <div style="font-size:10px;color:#94a3b8;margin-bottom:3px;">USERNAME</div>
+      <div style="font-size:10px;color:#94a3b8;margin-bottom:3px;letter-spacing:0.5px;">USERNAME</div>
       <div id="asset-username" class="privacy-val" data-real="Loading..." style="font-size:16px;font-weight:800;color:#ffffff;">Loading...</div>
     </div>
 
-    <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
-      <div>
-        <div style="font-size:10px;color:#94a3b8;margin-bottom:3px;">MEMBER UID</div>
-        <div id="asset-uid" data-uid="Loading..." style="font-size:13px;font-family:monospace;font-weight:700;color:#38bdf8;">Loading...</div>
+    <!-- Member UID Box -->
+    <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.28);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:10px;color:#94a3b8;margin-bottom:3px;letter-spacing:0.5px;">MEMBER UID</div>
+        <div id="asset-uid" data-uid="Loading..." style="font-size:12px;font-family:monospace;font-weight:700;color:#38bdf8;word-break:break-all;">Loading...</div>
       </div>
-      <button type="button" onclick="copyMemberUid()" style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;">Copy</button>
+      <button type="button" onclick="copyMemberUid()" style="background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;font-size:11px;font-weight:800;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;">Copy</button>
     </div>
+
   </section>
 
 </main>
