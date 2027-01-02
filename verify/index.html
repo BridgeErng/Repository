@@ -56,6 +56,39 @@
     .nav-item { text-decoration: none; font-size: 12px; font-weight: 700; color: #94a3b8; padding: 4px 0; position: relative; }
     .nav-item.active { color: #38bdf8; font-weight: 800; }
     .nav-item.active::after { content: ""; position: absolute; bottom: -2px; left: 22%; right: 22%; height: 2.5px; background: #38bdf8; border-radius: 999px; }
+
+    /* VIP Luxury Polish Upgrade */
+    body { background: radial-gradient(circle at top center, #0d1b33 0%, #060b14 65%); }
+    .topbar { background: rgba(9, 16, 30, 0.88); backdrop-filter: blur(14px); box-shadow: 0 4px 20px rgba(0,0,0,0.45); }
+    .brand-logo { box-shadow: 0 0 16px rgba(14,165,233,0.55), inset 0 1px 1px rgba(255,255,255,0.35); }
+    .icon-btn { transition: all 0.2s ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+    .icon-btn:active { transform: scale(0.92); border-color: #38bdf8; }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(16,31,56,0.95), rgba(8,15,29,0.98));
+      border: 1px solid rgba(56,189,248,0.42);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .hero-title span { text-shadow: 0 0 18px rgba(56,189,248,0.45); }
+    @keyframes pulseGlow { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.45;transform:scale(1.25);} }
+    .live-dot { animation: pulseGlow 1.8s infinite ease-in-out; box-shadow: 0 0 8px #10b981; }
+    .gold-badge { box-shadow: 0 4px 14px rgba(245,158,11,0.3); }
+    .card {
+      background: linear-gradient(160deg, rgba(14,24,43,0.94), rgba(9,16,30,0.96));
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .card.gold-border {
+      border-color: rgba(251,191,36,0.45);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5), 0 0 18px rgba(245,158,11,0.08);
+    }
+    .stat-box {
+      background: linear-gradient(180deg, rgba(15,27,48,0.9), rgba(7,13,25,0.95));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    .uid-input { transition: border-color 0.2s, box-shadow 0.2s; }
+    .uid-input:focus { border-color: #fbbf24; box-shadow: 0 0 12px rgba(251,191,36,0.22); }
+    .check-btn { box-shadow: 0 4px 14px rgba(245,158,11,0.35); transition: transform 0.15s; }
+    .check-btn:active { transform: scale(0.95); }
+    .bottom-nav { backdrop-filter: blur(14px); box-shadow: 0 -6px 22px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
