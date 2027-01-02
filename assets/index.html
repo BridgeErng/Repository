@@ -401,7 +401,26 @@ function toggleAssetPrivacy() {
 function openTxModal(type) {
   document.getElementById("tx-modal-title").textContent = type + " Funds";
   document.getElementById("tx-type-label").textContent = type;
+  const addrBox = document.getElementById("deposit-addresses-box");
+  if (addrBox) {
+    addrBox.style.display = (type === "Deposit") ? "flex" : "none";
+  }
+  const noteInput = document.getElementById("tx-note-input");
+  if (noteInput) {
+    noteInput.placeholder = (type === "Deposit") ? "Paste Transaction Hash (TxID)" : "Enter Your Receiving Wallet Address";
+  }
   document.getElementById("tx-modal").style.display = "flex";
+}
+function copyWalletAddr(elId, toastId) {
+  const el = document.getElementById(elId);
+  const toast = document.getElementById(toastId);
+  if (el && navigator.clipboard) {
+    navigator.clipboard.writeText(el.textContent.trim());
+    if (toast) {
+      toast.textContent = "✓ Copied!";
+      setTimeout(() => { toast.textContent = "Tap to Copy"; }, 1600);
+    }
+  }
 }
 function submitTxRequest() {
   const amt = document.getElementById("tx-amount-input").value;

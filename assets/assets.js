@@ -52,4 +52,13 @@ onAuthStateChanged(auth, async (user) => {
   } catch (err) {
     console.error("Profile fetch error:", err);
   }
+
+  try {
+    const wSnap = await getDoc(doc(db, "settings", "wallets"));
+    if (wSnap.exists()) {
+      const w = wSnap.data();
+      if (w.bep20 && document.getElementById("bep20-addr")) document.getElementById("bep20-addr").textContent = w.bep20;
+      if (w.trc20 && document.getElementById("trc20-addr")) document.getElementById("trc20-addr").textContent = w.trc20;
+    }
+  } catch (e) {}
 });
