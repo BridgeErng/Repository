@@ -65,7 +65,9 @@
       <div><div class="brand-title">BRIDGEEARN</div><div class="brand-sub">GLOBAL PLATFORM</div></div>
     </div>
     <div class="top-actions">
-      <div class="icon-btn">🔔</div><div class="icon-btn">🌐</div><div class="icon-btn" onclick="location.href='../my/index.html'">☰</div>
+      <div class="icon-btn" id="btn-bell" title="Notifications">🔔</div>
+      <div class="icon-btn" id="btn-lang" title="Language">🌐</div>
+      <div class="icon-btn" id="btn-menu" title="Menu">☰</div>
     </div>
   </header>
   <main class="container">
@@ -272,6 +274,108 @@
       if (ded && amt > 0 && u) await updateDoc(doc(db, "users", uid), { balance: increment(amt) });
       toast("❌ Withdrawal Rejected!"); inspectUID(uid);
     };
+  </script>
+
+  <!-- Bell Notifications Modal -->
+  <div id="bell-modal" style="display:none; position:fixed; top:62px; right:14px; width:280px; background:#0e192d; border:1px solid #38bdf8; border-radius:16px; padding:14px; z-index:999; box-shadow:0 12px 30px rgba(0,0,0,0.75);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="font-size:13px; color:#fff;">🔔 Admin Alerts</strong>
+      <span onclick="document.getElementById('bell-modal').style.display='none'" style="cursor:pointer; color:#94a3b8; font-weight:900;">✕</span>
+    </div>
+    <div id="bell-body" style="font-size:12px; color:#cbd5e1; line-height:1.5;">
+      <div style="padding:8px; background:#080f1d; border-radius:10px; border:1px solid rgba(56,189,248,0.2);">
+        🛡️ <strong>Verify Portal Active:</strong> Tamam withdrawal requests live monitor ho rahi hain.
+      </div>
+    </div>
+  </div>
+
+  <!-- Language Selector Modal -->
+  <div id="lang-modal" style="display:none; position:fixed; top:62px; right:14px; width:220px; background:#0e192d; border:1px solid #fbbf24; border-radius:16px; padding:12px; z-index:999; box-shadow:0 12px 30px rgba(0,0,0,0.75);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="font-size:12px; color:#fbbf24;">🌐 Select Language</strong>
+      <span onclick="document.getElementById('lang-modal').style.display='none'" style="cursor:pointer; color:#94a3b8; font-weight:900;">✕</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <button type="button" onclick="setPageLang('roman')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇵🇰 Roman Urdu (Default)</button>
+      <button type="button" onclick="setPageLang('en')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇬🇧 English</button>
+      <button type="button" onclick="setPageLang('ur')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:right; cursor:pointer;">🇵🇰 اردو (Urdu)</button>
+    </div>
+  </div>
+
+  <!-- 3-Line Navigation Drawer -->
+  <div id="menu-drawer" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="position:absolute; top:0; right:0; bottom:0; width:260px; background:#0b1324; border-left:1px solid rgba(56,189,248,0.3); padding:18px; display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid rgba(148,163,184,0.2);">
+        <strong style="color:#38bdf8; font-size:15px;">☰ BRIDGEEARN MENU</strong>
+        <span onclick="document.getElementById('menu-drawer').style.display='none'" style="cursor:pointer; font-size:18px; color:#94a3b8;">✕</span>
+      </div>
+      <a href="../index.html" style="padding:10px 12px; border-radius:10px; background:#131f38; color:#f8fafc; text-decoration:none; font-size:13px; font-weight:700;">🏠 Home Dashboard</a>
+      <a href="../assets/index.html" style="padding:10px 12px; border-radius:10px; background:#131f38; color:#f8fafc; text-decoration:none; font-size:13px; font-weight:700;">💰 Assets &amp; Wallet</a>
+      <a href="../stake/index.html" style="padding:10px 12px; border-radius:10px; background:#131f38; color:#f8fafc; text-decoration:none; font-size:13px; font-weight:700;">📈 Stake Plans</a>
+      <a href="index.html" style="padding:10px 12px; border-radius:10px; background:rgba(56,189,248,0.18); border:1px solid #38bdf8; color:#38bdf8; text-decoration:none; font-size:13px; font-weight:800;">🛡️ Verify &amp; Payouts</a>
+      <a href="../members/index.html" style="padding:10px 12px; border-radius:10px; background:#131f38; color:#f8fafc; text-decoration:none; font-size:13px; font-weight:700;">👥 Members Hub</a>
+      <a href="../my/index.html" style="padding:10px 12px; border-radius:10px; background:#131f38; color:#f8fafc; text-decoration:none; font-size:13px; font-weight:700;">👤 My Profile &amp; Admin</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const bellModal = document.getElementById("bell-modal");
+      const langModal = document.getElementById("lang-modal");
+      const menuDrawer = document.getElementById("menu-drawer");
+
+      document.getElementById("btn-bell").onclick = (e) => {
+        e.stopPropagation();
+        langModal.style.display = "none";
+        const pCnt = document.getElementById("stat-pending")?.innerText || "0";
+        document.getElementById("bell-body").innerHTML = `
+          <div style="padding:9px; background:#080f1d; border-radius:10px; border:1px solid rgba(56,189,248,0.25); margin-bottom:6px;">
+            ⏳ <strong>Pending Withdrawals:</strong> ${pCnt} request(s) approval ke intezar mein hain.
+          </div>
+          <div style="padding:9px; background:#080f1d; border-radius:10px; border:1px solid rgba(52,211,153,0.25);">
+            ✅ <strong>System Status:</strong> Auto Balance Audit &amp; 8% Gas Fee active hai.
+          </div>`;
+        bellModal.style.display = bellModal.style.display === "block" ? "none" : "block";
+      };
+
+      document.getElementById("btn-lang").onclick = (e) => {
+        e.stopPropagation();
+        bellModal.style.display = "none";
+        langModal.style.display = langModal.style.display === "block" ? "none" : "block";
+      };
+
+      document.getElementById("btn-menu").onclick = (e) => {
+        e.stopPropagation();
+        bellModal.style.display = "none";
+        langModal.style.display = "none";
+        menuDrawer.style.display = "block";
+      };
+
+      document.addEventListener("click", () => {
+        bellModal.style.display = "none";
+        langModal.style.display = "none";
+      });
+
+      window.setPageLang = function(lang) {
+        const sub = document.querySelector(".hero-sub");
+        const inp = document.getElementById("uid-input");
+        const chk = document.getElementById("check-btn");
+        if (lang === "en") {
+          if (sub) sub.innerText = "Withdrawal Verification & Payout Approval Desk";
+          if (inp) inp.placeholder = "Paste Member UID here...";
+          if (chk) chk.innerText = "Verify";
+        } else if (lang === "ur") {
+          if (sub) sub.innerText = "ودڈرال تصدیق اور ادائیگی کا ایڈمن ڈیسک";
+          if (inp) inp.placeholder = "ممبر کی یو آئی ڈی یہاں پیسٹ کریں...";
+          if (chk) chk.innerText = "چیک کریں";
+        } else {
+          if (sub) sub.innerText = "Withdrawal Verification & Payout Approval Desk";
+          if (inp) inp.placeholder = "Member ki UID paste karein...";
+          if (chk) chk.innerText = "Check";
+        }
+        langModal.style.display = "none";
+      };
+    })();
   </script>
 </body>
 </html>
