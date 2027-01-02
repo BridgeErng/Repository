@@ -1,6 +1,6 @@
 import { auth, db } from "../firebase-config.js";
-import { onAuthStateChanged } from "https://gstatic.com";
-import { doc, getDoc } from "https://gstatic.com";
+import { onAuthStateChanged } from "https://https://gstatic.com";
+import { doc, getDoc } from "https://https://gstatic.com";
 
 onAuthStateChanged(auth, async (user) => {
   const uEl = document.getElementById("asset-username");
