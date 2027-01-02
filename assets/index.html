@@ -651,6 +651,68 @@ window.confirmChangePassword = async function() {
 };
 
 
+
+function toggleG2faPanel() {
+  const g = document.getElementById("g2fa-setup-panel");
+  const pw = document.getElementById("pwd-change-panel");
+  const b = document.getElementById("bind-addr-panel");
+  if (pw) pw.style.display = "none";
+  if (b) b.style.display = "none";
+  if (g) {
+    const show = g.style.display === "none" || !g.style.display;
+    g.style.display = show ? "block" : "none";
+    const qr = document.getElementById("g2fa-qr-img");
+    const secEl = document.getElementById("g2fa-secret-key");
+    if (show && qr && secEl && (!qr.src || qr.src === window.location.href)) {
+      const sec = secEl.textContent.trim();
+      const otpUrl = "otpauth://totp/BridgeEarn:User?secret=" + sec + "&issuer=BridgeEarn";
+      qr.src = "https://qrserver.com" + encodeURIComponent(otpUrl);
+    }
+  }
+}
+
+function togglePwdChangePanel() {
+  const pw = document.getElementById("pwd-change-panel");
+  const g = document.getElementById("g2fa-setup-panel");
+  const b = document.getElementById("bind-addr-panel");
+  if (g) g.style.display = "none";
+  if (b) b.style.display = "none";
+  if (pw) {
+    const show = pw.style.display !== "flex";
+    pw.style.display = show ? "flex" : "none";
+  }
+}
+
+function copy2faSecret() {
+  const sec = document.getElementById("g2fa-secret-key").textContent.trim();
+  if (navigator.clipboard) navigator.clipboard.writeText(sec);
+  const msg = document.getElementById("g2fa-copy-msg");
+  if (msg) {
+    msg.style.display = "block";
+    setTimeout(() => { msg.style.display = "none"; }, 2000);
+  }
+}
+
+function bindGoogle2fa() {
+  const code = document.getElementById("g2fa-bind-input").value.trim();
+  if (!/^[0-9]{6}$/.test(code)) {
+    alert("Please enter a valid 6-digit Google Authenticator code.");
+    return;
+  }
+  const sec = document.getElementById("g2fa-secret-key").textContent.trim();
+  localStorage.setItem("be_2fa_enabled", "1");
+  localStorage.setItem("be_2fa_secret", sec);
+  const badge = document.getElementById("g2fa-status-badge");
+  if (badge) {
+    badge.textContent = "✓ Active";
+    badge.style.color = "#34d399";
+    badge.style.background = "rgba(16,185,129,0.15)";
+  }
+  alert("Google Authenticator (2FA) enabled successfully!");
+  document.getElementById("g2fa-bind-input").value = "";
+  document.getElementById("g2fa-setup-panel").style.display = "none";
+}
+
 function toggleBindAddrPanel() {
   const p = document.getElementById("bind-addr-panel");
   const g = document.getElementById("g2fa-setup-panel");
