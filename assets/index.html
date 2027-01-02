@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BRIDGEEARN - Assets & Wallet</title>
+  <title>BRIDGEEARN - Stake & Earn</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: radial-gradient(circle at top center, #0d1b33 0%, #060b14 68%); color: #f8fafc; min-height: 100vh; padding-bottom: 92px; }
@@ -23,10 +23,15 @@
     .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #34d399; background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.38); }
     @keyframes pulseGlow { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.45;transform:scale(1.25);} }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: pulseGlow 1.8s infinite ease-in-out; box-shadow: 0 0 8px #10b981; }
-    .user-id-strip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(8,15,29,0.9); border: 1px solid rgba(251,191,36,0.35); display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .hero-sub { font-size: 12px; color: #94a3b8; margin-top: 5px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .gold-badge { padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800; background: linear-gradient(135deg,#f59e0b,#d97706); color: #090d16; box-shadow: 0 4px 14px rgba(245,158,11,0.3); }
+    .cyan-badge { padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); }
     .card { background: linear-gradient(160deg,rgba(14,24,43,0.94),rgba(9,16,30,0.96)); border: 1px solid rgba(56,189,248,0.28); border-radius: 18px; padding: 15px; box-shadow: 0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06); }
+    .card.gold-border { border-color: rgba(251,191,36,0.45); box-shadow: 0 10px 28px rgba(0,0,0,0.5), 0 0 18px rgba(245,158,11,0.08); }
     .card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .card-title { font-size: 13px; font-weight: 800; color: #f8fafc; letter-spacing: 0.4px; }
+    .pill-green { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(52,211,153,0.35); }
     .pill-gold { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(251,191,36,0.14); color: #fbbf24; border: 1px solid rgba(251,191,36,0.35); }
     .dash-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; }
     .stat-box { background: linear-gradient(180deg,rgba(15,27,48,0.92),rgba(7,13,25,0.96)); border: 1px solid rgba(56,189,248,0.2); border-radius: 13px; padding: 11px 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); }
@@ -50,50 +55,10 @@
       <div class="icon-btn" id="btn-menu">☰</div>
     </div>
   </header>
-  <main class="container">
-    <section class="hero-card">
-      <div class="hero-top">
-        <div class="hero-title">Welcome to<br><span>BRIDGEEARN</span></div>
-        <span class="live-pill"><span class="live-dot"></span> WALLET ACTIVE</span>
-      </div>
-      <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Digital Assets &amp; Personal Portfolio Overview</div>
+  <main class="wrap">
 
-      <div id="copy-my-uid-box" class="user-id-strip" title="Touch to copy UID">
-        <div style="min-width:0;">
-          <div id="asset-username" style="font-size:14px;font-weight:900;color:#fff;">👤 Loading Member...</div>
-          <div id="asset-uid" style="font-size:11px;font-family:monospace;color:#38bdf8;margin-top:2px;word-break:break-all;">UID: Loading...</div>
-        </div>
-        <span style="font-size:10px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,0.14);padding:5px 9px;border-radius:999px;border:1px solid rgba(251,191,36,0.35);flex-shrink:0;">📋 COPY UID</span>
-      </div>
-    </section>
 
-    <section class="card">
-      <div class="card-hdr">
-        <div class="card-title">💼 MY ASSETS DASHBOARD</div>
-        <span class="pill-gold">LIVE BALANCE</span>
-      </div>
-      <div class="dash-grid">
-        <div class="stat-box">
-          <div class="stat-lbl">Available Balance</div>
-          <div id="as-avail" class="stat-val" style="color:#34d399;">$0.00</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Total Deposit</div>
-          <div id="as-deposit" class="stat-val" style="color:#38bdf8;">$0.00</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Total Withdrawn</div>
-          <div id="as-withdraw" class="stat-val" style="color:#fbbf24;">$0.00</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Staked / Locked</div>
-          <div id="as-staked" class="stat-val" style="color:#c084fc;">$0.00</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" id="main-bottom-nav">
     <a href="../index.html" class="nav-item">Home</a>
     <a href="index.html" class="nav-item active">Assets</a>
     <a href="../stake/index.html" class="nav-item">Stake</a>
@@ -101,3 +66,246 @@
     <a href="../members/index.html" class="nav-item admin-only" style="display:none;">Members</a>
     <a href="../my/index.html" class="nav-item admin-only" style="display:none;">My</a>
   </nav>
+  <div id="bell-modal" style="display:none;position:fixed;top:62px;right:14px;width:275px;background:#0e192d;border:1px solid #38bdf8;border-radius:16px;padding:14px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:13px;color:#fff;">🔔 Assets & Platform Alerts</strong>
+      <span onclick="document.getElementById('bell-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;">✕</span>
+    </div>
+    <div style="font-size:12px;color:#cbd5e1;line-height:1.5;padding:9px;background:#080f1d;border-radius:10px;border:1px solid rgba(56,189,248,0.25);">
+      💎 <strong>VIP Staking Live:</strong> Rozana automatic profit aapke wallet mein credit hota hai.
+    </div>
+  </div>
+
+  <div id="lang-modal" style="display:none;position:fixed;top:62px;right:14px;width:215px;background:#0e192d;border:1px solid #fbbf24;border-radius:16px;padding:12px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:12px;color:#fbbf24;">🌐 Select Language</strong>
+      <span onclick="document.getElementById('lang-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;">✕</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;">
+      <button type="button" onclick="setPageLang('roman')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇵🇰 Roman Urdu</button>
+      <button type="button" onclick="setPageLang('en')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇬🇧 English</button>
+      <button type="button" onclick="setPageLang('ur')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇵🇰 اردو (Urdu)</button>
+      <button type="button" onclick="setPageLang('ar')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇸🇦 العربية (Arabic)</button>
+      <button type="button" onclick="setPageLang('hi')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇮🇳 हिन्दी (Hindi)</button>
+      <button type="button" onclick="setPageLang('tr')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇹🇷 Türkçe (Turkish)</button>
+      <button type="button" onclick="setPageLang('zh')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇨🇳 中文 (Chinese)</button>
+      <button type="button" onclick="setPageLang('es')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇪🇸 Español (Spanish)</button>
+    </div>
+  </div>
+
+  <div id="menu-drawer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="position:absolute;top:0;right:0;bottom:0;width:265px;background:#0b1324;border-left:1px solid rgba(56,189,248,0.35);padding:18px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.2);">
+        <strong style="color:#38bdf8;font-size:15px;">☰ BRIDGEEARN MENU</strong>
+        <span onclick="document.getElementById('menu-drawer').style.display='none'" style="cursor:pointer;font-size:18px;color:#94a3b8;padding:2px 6px;">✕</span>
+      </div>
+      <div style="margin-top:4px;font-size:10px;font-weight:800;letter-spacing:0.8px;color:#94a3b8;">DIRECT SUPPORT &amp; CONTACT</div>
+      <a href="https://wa.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>💬 WhatsApp Support</span><span>→</span></a>
+      <a href="mailto:support@bridgeearn.com" style="padding:12px;border-radius:12px;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);color:#fb7185;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>📧 Gmail Support</span><span>→</span></a>
+      <a href="https://t.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>✈️ Telegram Channel</span><span>→</span></a>
+    </div>
+  </div>
+  <div id="bell-modal" style="display:none;position:fixed;top:62px;right:14px;width:275px;background:#0e192d;border:1px solid #38bdf8;border-radius:16px;padding:14px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:13px;color:#fff;">🔔 Assets & Platform Alerts</strong>
+      <span onclick="document.getElementById('bell-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;">✕</span>
+    </div>
+    <div style="font-size:12px;color:#cbd5e1;line-height:1.5;padding:9px;background:#080f1d;border-radius:10px;border:1px solid rgba(56,189,248,0.25);">
+      💎 <strong>VIP Staking Live:</strong> Rozana automatic profit aapke wallet mein credit hota hai.
+    </div>
+  </div>
+
+  <div id="lang-modal" style="display:none;position:fixed;top:62px;right:14px;width:215px;background:#0e192d;border:1px solid #fbbf24;border-radius:16px;padding:12px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:12px;color:#fbbf24;">🌐 Select Language</strong>
+      <span onclick="document.getElementById('lang-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;">✕</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;">
+      <button type="button" onclick="setPageLang('roman')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇵🇰 Roman Urdu</button>
+      <button type="button" onclick="setPageLang('en')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇬🇧 English</button>
+      <button type="button" onclick="setPageLang('ur')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇵🇰 اردو (Urdu)</button>
+      <button type="button" onclick="setPageLang('ar')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇸🇦 العربية (Arabic)</button>
+      <button type="button" onclick="setPageLang('hi')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇮🇳 हिन्दी (Hindi)</button>
+      <button type="button" onclick="setPageLang('tr')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇹🇷 Türkçe (Turkish)</button>
+      <button type="button" onclick="setPageLang('zh')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇨🇳 中文 (Chinese)</button>
+      <button type="button" onclick="setPageLang('es')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇪🇸 Español (Spanish)</button>
+    </div>
+  </div>
+
+  <div id="menu-drawer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="position:absolute;top:0;right:0;bottom:0;width:265px;background:#0b1324;border-left:1px solid rgba(56,189,248,0.35);padding:18px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.2);">
+        <strong style="color:#38bdf8;font-size:15px;">☰ BRIDGEEARN MENU</strong>
+        <span onclick="document.getElementById('menu-drawer').style.display='none'" style="cursor:pointer;font-size:18px;color:#94a3b8;padding:2px 6px;">✕</span>
+      </div>
+      <div style="margin-top:4px;font-size:10px;font-weight:800;letter-spacing:0.8px;color:#94a3b8;">DIRECT SUPPORT &amp; CONTACT</div>
+      <a href="https://wa.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>💬 WhatsApp Support</span><span>→</span></a>
+      <a href="mailto:support@bridgeearn.com" style="padding:12px;border-radius:12px;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);color:#fb7185;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>📧 Gmail Support</span><span>→</span></a>
+      <a href="https://t.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>✈️ Telegram Channel</span><span>→</span></a>
+    </div>
+  </div>
+  <div id="bell-modal" style="display:none;position:fixed;top:62px;right:14px;width:275px;background:#0e192d;border:1px solid #38bdf8;border-radius:16px;padding:14px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:13px;color:#fff;">🔔 Assets & Platform Alerts</strong>
+      <span onclick="document.getElementById('bell-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;">✕</span>
+    </div>
+    <div style="font-size:12px;color:#cbd5e1;line-height:1.5;padding:9px;background:#080f1d;border-radius:10px;border:1px solid rgba(56,189,248,0.25);">
+      💎 <strong>VIP Staking Live:</strong> Rozana automatic profit aapke wallet mein credit hota hai.
+    </div>
+  </div>
+
+  <div id="lang-modal" style="display:none;position:fixed;top:62px;right:14px;width:215px;background:#0e192d;border:1px solid #fbbf24;border-radius:16px;padding:12px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:12px;color:#fbbf24;">🌐 Select Language</strong>
+      <span onclick="document.getElementById('lang-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;">✕</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;">
+      <button type="button" onclick="setPageLang('roman')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇵🇰 Roman Urdu</button>
+      <button type="button" onclick="setPageLang('en')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇬🇧 English</button>
+      <button type="button" onclick="setPageLang('ur')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇵🇰 اردو (Urdu)</button>
+      <button type="button" onclick="setPageLang('ar')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇸🇦 العربية (Arabic)</button>
+      <button type="button" onclick="setPageLang('hi')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇮🇳 हिन्दी (Hindi)</button>
+      <button type="button" onclick="setPageLang('tr')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇹🇷 Türkçe (Turkish)</button>
+      <button type="button" onclick="setPageLang('zh')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇨🇳 中文 (Chinese)</button>
+      <button type="button" onclick="setPageLang('es')" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:#080f1d;color:#fff;font-size:12px;font-weight:700;text-align:left;cursor:pointer;">🇪🇸 Español (Spanish)</button>
+    </div>
+  </div>
+
+  <div id="menu-drawer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="position:absolute;top:0;right:0;bottom:0;width:265px;background:#0b1324;border-left:1px solid rgba(56,189,248,0.35);padding:18px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.2);">
+        <strong style="color:#38bdf8;font-size:15px;">☰ BRIDGEEARN MENU</strong>
+        <span onclick="document.getElementById('menu-drawer').style.display='none'" style="cursor:pointer;font-size:18px;color:#94a3b8;padding:2px 6px;">✕</span>
+      </div>
+      <div style="margin-top:4px;font-size:10px;font-weight:800;letter-spacing:0.8px;color:#94a3b8;">DIRECT SUPPORT &amp; CONTACT</div>
+      <a href="https://wa.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>💬 WhatsApp Support</span><span>→</span></a>
+      <a href="mailto:support@bridgeearn.com" style="padding:12px;border-radius:12px;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);color:#fb7185;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>📧 Gmail Support</span><span>→</span></a>
+      <a href="https://t.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>✈️ Telegram Channel</span><span>→</span></a>
+    </div>
+  </div>
+  <script>
+    (function(){
+      if (localStorage.getItem("isAdmin") === "true") {
+        document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
+      }
+      const bell = document.getElementById("bell-modal"), lang = document.getElementById("lang-modal"), menu = document.getElementById("menu-drawer");
+      document.getElementById("btn-bell").onclick = (e) => { e.stopPropagation(); lang.style.display="none"; bell.style.display = bell.style.display==="block"?"none":"block"; };
+      document.getElementById("btn-lang").onclick = (e) => { e.stopPropagation(); bell.style.display="none"; lang.style.display = lang.style.display==="block"?"none":"block"; };
+      document.getElementById("btn-menu").onclick = (e) => { e.stopPropagation(); bell.style.display="none"; lang.style.display="none"; menu.style.display="block"; };
+      document.addEventListener("click", () => { bell.style.display="none"; lang.style.display="none"; });
+      window.setPageLang = function(l) {
+        const sub = document.querySelector(".hero-sub");
+        const m = {
+          roman: "High-Yield Digital Asset Staking & Daily Passive Rewards",
+          en: "High-Yield Digital Asset Staking & Daily Passive Rewards",
+          ur: "ڈیجیٹل اثاثوں کی اسٹیکنگ اور روزانہ منافع",
+          ar: "تخزين الأصول الرقمية ومكافآت يومية",
+          hi: "डिजिटल एसेट स्टेकिंग और दैनिक पुरस्कार",
+          tr: "Yüksek Getirili Staking ve Günlük Kazanç",
+          zh: "高收益数字资产质押与每日被动奖励",
+          es: "Staking de Activos Digitales y Recompensas Diarias"
+        };
+        if (sub) sub.innerText = m[l] || m.roman;
+        lang.style.display = "none";
+      };
+    })();
+  </script>
+
+  <script type="module">
+    import { auth, db } from "../firebase-config.js";
+    import { onAuthStateChanged } from "https://gstatic.com";
+    import { doc, onSnapshot, collection, query, where, addDoc, updateDoc, increment, serverTimestamp } from "https://gstatic.com";
+
+    const plans = [
+      { id: "starter", name: "Starter Vault", days: 7, rate: 2.0, min: 10, badge: "POPULAR", color: "#38bdf8" },
+      { id: "silver", name: "Silver Node", days: 15, rate: 3.0, min: 50, badge: "HOT", color: "#34d399" },
+      { id: "gold", name: "Gold VIP Vault", days: 30, rate: 4.5, min: 200, badge: "VIP", color: "#fbbf24" },
+      { id: "diamond", name: "Diamond Pro", days: 60, rate: 6.0, min: 500, badge: "MAX YIELD", color: "#c084fc" }
+    ];
+
+    let curUser = null, userBal = 0;
+
+    function toast(msg, err = false) {
+      let t = document.getElementById("st-toast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "st-toast";
+        t.style.cssText = "position:fixed;bottom:85px;left:50%;transform:translateX(-50%);font-weight:800;font-size:12px;padding:9px 16px;border-radius:999px;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.5);";
+        document.body.appendChild(t);
+      }
+      t.style.background = err ? "#ef4444" : "#10b981";
+      t.style.color = err ? "#fff" : "#042f2e";
+      t.innerText = msg; t.style.opacity = "1";
+      clearTimeout(window._stt);
+      window._stt = setTimeout(() => t.style.opacity = "0", 2400);
+    }
+
+    const pBox = document.getElementById("plans-container");
+    pBox.innerHTML = plans.map((p, idx) => `
+      <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.24);border-radius:14px;padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:14px;font-weight:900;color:#fff;">💎 ${p.name} <span style="font-size:9px;padding:2px 7px;border-radius:999px;background:rgba(251,191,36,0.16);color:${p.color};border:1px solid ${p.color};margin-left:4px;">${p.badge}</span></div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Duration: <strong style="color:#fff;">${p.days} Days</strong> • Min: <strong style="color:#fbbf24;">$${p.min}</strong></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:16px;font-weight:900;color:#34d399;">${p.rate}%</div>
+            <div style="font-size:9px;color:#94a3b8;font-weight:700;">DAILY ROI</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <input type="number" id="amt-${idx}" placeholder="Min $${p.min}" style="flex:1;background:#0d1627;border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:9px 10px;color:#fff;font-size:13px;outline:none;" />
+          <button type="button" class="stake-go-btn" data-idx="${idx}" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#090d16;border:none;border-radius:10px;padding:0 16px;font-weight:900;font-size:12px;cursor:pointer;">Stake Now</button>
+        </div>
+      </div>`).join("");
+
+    pBox.querySelectorAll(".stake-go-btn").forEach(btn => {
+      btn.onclick = async () => {
+        if (!curUser) return toast("Pehle account login karein!", true);
+        const p = plans[Number(btn.dataset.idx)];
+        const val = Number(document.getElementById("amt-" + btn.dataset.idx).value || 0);
+        if (val < p.min) return toast("Minimum stake $" + p.min + " hai!", true);
+        if (val > userBal) return toast("Available balance kam hai!", true);
+        try {
+          await updateDoc(doc(db, "users", curUser.uid), { balance: increment(-val), stakedBalance: increment(val) });
+          await addDoc(collection(db, "stakes"), {
+            uid: curUser.uid, planName: p.name, amount: val, dailyRate: p.rate, days: p.days,
+            dailyProfit: Number(((val * p.rate) / 100).toFixed(2)), status: "active", createdAt: serverTimestamp()
+          });
+          document.getElementById("amt-" + btn.dataset.idx).value = "";
+          toast("✅ $" + val + " Staked in " + p.name + "!");
+        } catch (e) { toast("Error: " + e.message, true); }
+      };
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      curUser = user;
+      if (!user) return;
+      onSnapshot(doc(db, "users", user.uid), (s) => {
+        if (!s.exists()) return;
+        const d = s.data();
+        userBal = Number(d.balance ?? d.availableBalance ?? 0);
+        document.getElementById("st-avail-bal").innerText = "$" + userBal.toFixed(2);
+        document.getElementById("st-total-earned").innerText = "$" + Number(d.totalEarned ?? d.stakingProfit ?? 0).toFixed(2);
+      });
+      onSnapshot(query(collection(db, "stakes"), where("uid", "==", user.uid)), (snap) => {
+        let totStaked = 0, dailySum = 0, html = "", cnt = 0;
+        snap.forEach(d => {
+          const x = d.data();
+          if ((x.status || "active") === "active") {
+            cnt++;
+            totStaked += Number(x.amount || 0);
+            dailySum += Number(x.dailyProfit || 0);
+            html += `<div style="background:#080f1d;border:1px solid rgba(52,211,153,0.28);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:800;color:#fff;">⚡ ${x.planName}</div><div style="font-size:11px;color:#94a3b8;">Staked: <strong style="color:#38bdf8;">$${Number(x.amount).toFixed(2)}</strong> • ${x.days} Days</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:900;color:#34d399;">+$${Number(x.dailyProfit).toFixed(2)}/d</div><div style="font-size:9px;color:#fbbf24;font-weight:800;">ACTIVE</div></div></div>`;
+          }
+        });
+        document.getElementById("st-total-staked").innerText = "$" + totStaked.toFixed(2);
+        document.getElementById("st-daily-profit").innerText = "+$" + dailySum.toFixed(2);
+        document.getElementById("active-stakes-badge").innerText = "ACTIVE: " + cnt;
+        document.getElementById("active-stakes-list").innerHTML = cnt ? html : '<div style="text-align:center;padding:18px;font-size:12px;color:#64748b;">Abhi tak aapka koi active stake nahi hai.</div>';
+      });
+    });
+  </script>
+<script type="module" src="assets.js"></script>
+</body>
+</html>
