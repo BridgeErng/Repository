@@ -169,10 +169,15 @@
       <strong style="font-size:12px; color:#fbbf24;">🌐 Select Language</strong>
       <span onclick="document.getElementById('lang-modal').style.display='none'" style="cursor:pointer; color:#94a3b8; font-weight:900;">✕</span>
     </div>
-    <div style="display:flex; flex-direction:column; gap:6px;">
+    <div style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;">
       <button type="button" onclick="setPageLang('roman')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇵🇰 Roman Urdu</button>
       <button type="button" onclick="setPageLang('en')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇬🇧 English</button>
-      <button type="button" onclick="setPageLang('ur')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:right; cursor:pointer;">🇵🇰 اردو (Urdu)</button>
+      <button type="button" onclick="setPageLang('ur')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇵🇰 اردو (Urdu)</button>
+      <button type="button" onclick="setPageLang('ar')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇸🇦 العربية (Arabic)</button>
+      <button type="button" onclick="setPageLang('hi')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇮🇳 हिन्दी (Hindi)</button>
+      <button type="button" onclick="setPageLang('tr')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇹🇷 Türkçe (Turkish)</button>
+      <button type="button" onclick="setPageLang('zh')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇨🇳 中文 (Chinese)</button>
+      <button type="button" onclick="setPageLang('es')" style="padding:8px 10px; border-radius:10px; border:1px solid rgba(56,189,248,0.3); background:#080f1d; color:#fff; font-size:12px; font-weight:700; text-align:left; cursor:pointer;">🇪🇸 Español (Spanish)</button>
     </div>
   </div>
 
@@ -231,19 +236,20 @@
         const sub = document.querySelector(".hero-sub");
         const inp = document.getElementById("uid-input");
         const chk = document.getElementById("check-btn");
-        if (l === "en") {
-          if (sub) sub.innerText = "Withdrawal Verification & Payout Approval Desk";
-          if (inp) inp.placeholder = "Paste Member UID here...";
-          if (chk) chk.innerText = "Verify";
-        } else if (l === "ur") {
-          if (sub) sub.innerText = "ودڈرال تصدیق اور ادائیگی کا ایڈمن ڈیسک";
-          if (inp) inp.placeholder = "ممبر کی یو آئی ڈی یہاں پیسٹ کریں...";
-          if (chk) chk.innerText = "چیک کریں";
-        } else {
-          if (sub) sub.innerText = "Withdrawal Verification & Payout Approval Desk";
-          if (inp) inp.placeholder = "Member ki UID paste karein...";
-          if (chk) chk.innerText = "Check";
-        }
+        const map = {
+          roman: ["Withdrawal Verification & Payout Approval Desk", "Member ki UID paste karein...", "Check"],
+          en: ["Withdrawal Verification & Payout Approval Desk", "Paste Member UID here...", "Verify"],
+          ur: ["ودڈرال تصدیق اور ادائیگی کا ایڈمن ڈیسک", "ممبر کی یو آئی ڈی یہاں پیسٹ کریں...", "چیک کریں"],
+          ar: ["مكتب التحقق من السحب والموافقة على الدفع", "الصق معرف العضو هنا...", "تحقق"],
+          hi: ["निकासी सत्यापन और भुगतान अनुमोदन डेस्क", "सदस्य का UID यहाँ पेस्ट करें...", "जांचें"],
+          tr: ["Çekim Doğrulama ve Ödeme Onay Masası", "Üye UID'sini buraya yapıştırın...", "Kontrol Et"],
+          zh: ["提款验证与支付审批中心", "在此粘贴会员 UID...", "查询"],
+          es: ["Mesa de Verificación de Retiros y Pagos", "Pega el UID del miembro aquí...", "Verificar"]
+        };
+        const t = map[l] || map.roman;
+        if (sub) sub.innerText = t[0];
+        if (inp) inp.placeholder = t[1];
+        if (chk) chk.innerText = t[2];
         lang.style.display = "none";
       };
     })();
