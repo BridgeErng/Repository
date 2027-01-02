@@ -638,7 +638,18 @@
     
     
 
-    <div id="settings-panel">
+    
+<div style="max-width:480px;margin:14px auto 10px;padding:0 14px;">
+  <button type="button" onclick="var p=document.getElementById('settings-panel');if(p){var show=p.style.display==='none'||!p.style.display;p.style.display=show?'block':'none';if(show)p.scrollIntoView({behavior:'smooth',block:'nearest'});}" style="width:100%;background:linear-gradient(145deg,#0f1c29,#0a131d);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:13px 16px;color:#f8fafc;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.35);">
+    <span style="display:flex;align-items:center;gap:10px;">
+      <span style="width:30px;height:30px;border-radius:9px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.3);display:inline-flex;align-items:center;justify-content:center;color:#38bdf8;">⚙</span>
+      <span>Account Settings &amp; Logout</span>
+    </span>
+    <span style="color:#38bdf8;font-size:16px;">▾</span>
+  </button>
+</div>
+
+<div id="settings-panel">
       <h2>⚙️ Settings</h2>
       
       <a href="#pass" class="setting-item"><span>Change Password</span><span>›</span></a>
