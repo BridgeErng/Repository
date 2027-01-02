@@ -58,22 +58,21 @@
 
 <main class="wrap" style="padding:18px 14px 90px;max-width:520px;margin:0 auto;">
 
-  <!-- Single Combined Card: Website Logo + Username + UID + Eye Toggle -->
-  <section style="background:radial-gradient(circle at top,rgba(56,189,248,0.20),#0b1324 65%);border:1px solid rgba(56,189,248,0.42);border-radius:22px;padding:22px 18px;box-shadow:0 14px 36px rgba(0,0,0,0.65);">
+  <!-- Single Compact Card: Logo on Top-Left (replacing Verified Member) + Eye on Right + Username + UID -->
+  <section style="background:radial-gradient(circle at top right,rgba(56,189,248,0.20),#0b1324 68%);border:1px solid rgba(56,189,248,0.42);border-radius:22px;padding:20px 18px;box-shadow:0 14px 36px rgba(0,0,0,0.65);">
     
-    <!-- Top Row: Eye Toggle on Right -->
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <span style="font-size:10px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);padding:3px 9px;border-radius:999px;letter-spacing:0.6px;">● VERIFIED MEMBER</span>
-      <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#080f1d;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:10px;padding:5px 11px;font-size:13px;cursor:pointer;" title="Show / Hide">👁️</button>
-    </div>
-
-    <!-- Website Logo & Title -->
-    <div style="text-align:center;padding:8px 0 18px;border-bottom:1px solid rgba(148,163,184,0.15);margin-bottom:16px;">
-      <div style="width:62px;height:62px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;color:#04111d;box-shadow:0 0 24px rgba(56,189,248,0.45);">
-        BE
+    <!-- Top Row: Website Logo on Left + Eye Toggle on Right -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,0.15);margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:11px;">
+        <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#04111d;box-shadow:0 0 18px rgba(56,189,248,0.4);">
+          BE
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:900;color:#ffffff;letter-spacing:0.8px;line-height:1.1;">BRIDGEEARN</div>
+          <div style="font-size:9px;font-weight:700;color:#38bdf8;letter-spacing:1.2px;margin-top:3px;">GLOBAL PLATFORM</div>
+        </div>
       </div>
-      <div style="font-size:18px;font-weight:900;color:#ffffff;letter-spacing:1px;">BRIDGEEARN</div>
-      <div style="font-size:10px;font-weight:700;color:#38bdf8;letter-spacing:1.5px;margin-top:2px;">GLOBAL PLATFORM</div>
+      <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#080f1d;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:10px;padding:6px 12px;font-size:14px;cursor:pointer;" title="Show / Hide">👁️</button>
     </div>
 
     <!-- Username Box -->
