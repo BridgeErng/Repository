@@ -42,6 +42,7 @@
     .nav-item.active { color: #38bdf8; font-weight: 800; }
     .nav-item.active::after { content: ""; position: absolute; bottom: -2px; left: 26%; right: 26%; height: 2.5px; background: #38bdf8; border-radius: 999px; }
   </style>
+<script src="https://cloudflare.com"></script>
 </head>
 <body>
   <header class="topbar">
@@ -663,10 +664,14 @@ function toggleG2faPanel() {
     g.style.display = show ? "block" : "none";
     const qr = document.getElementById("g2fa-qr-img");
     const secEl = document.getElementById("g2fa-secret-key");
-    if (show && qr && secEl && (!qr.src || qr.src === window.location.href)) {
+    if (show && qr && secEl) {
       const sec = secEl.textContent.trim();
       const otpUrl = "otpauth://totp/BridgeEarn:User?secret=" + sec + "&issuer=BridgeEarn";
-      qr.src = "https://" + "https://qrserver.com" + encodeURIComponent(otpUrl);
+      const box = qr.parentElement;
+      if (box && typeof QRCode !== "undefined") {
+        box.innerHTML = "";
+        new QRCode(box, { text: otpUrl, width: 110, height: 110 });
+      }
     }
   }
 }
