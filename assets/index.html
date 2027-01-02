@@ -561,24 +561,25 @@ window.toggleAssetPrivacy = function() {
 
 
 
-<!-- Common Functions Card -->
-<div id="common-functions-card" style="background:#000000;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:20px 18px 22px;margin:16px auto;max-width:480px;box-shadow:0 8px 24px rgba(0,0,0,0.45);">
-  <div style="color:#ffffff;font-size:17px;font-weight:700;letter-spacing:0.2px;margin-bottom:14px;">Common Functions</div>
-  <div style="height:1px;background:rgba(255,255,255,0.22);margin-bottom:18px;"></div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
-    <div onclick="openMenuSettings()" style="display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:6px 4px;border-radius:12px;transition:transform 0.15s;" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'">
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="url(#cf-gear-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;">
-        <defs>
-          <linearGradient id="cf-gear-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#6ee7b7"/>
-            <stop offset="50%" stop-color="#93c5fd"/>
-            <stop offset="100%" stop-color="#fed7aa"/>
-          </linearGradient>
-        </defs>
-        <circle cx="12" cy="12" r="3.2"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-      <span style="color:#f3f4f6;font-size:13px;font-weight:500;">Settings</span>
+<!-- Account & Security Card -->
+<div id="common-functions-card" style="background:linear-gradient(145deg,#0f1c29,#0a131d);border:1px solid rgba(56,189,248,0.16);border-radius:16px;padding:14px 16px;margin:12px 14px 14px;box-shadow:0 6px 20px rgba(0,0,0,0.35);">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.07);">
+    <span style="color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;">⚡ Quick Tools</span>
+    <span style="color:#38bdf8;font-size:11px;font-weight:600;">Account Center</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div onclick="openMenuSettings()" style="display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:10px 14px;cursor:pointer;transition:transform 0.15s;" ontouchstart="this.style.transform='scale(0.98)'" ontouchend="this.style.transform='scale(1)'">
+      <div style="width:38px;height:38px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </div>
+      <div style="flex:1;text-align:left;">
+        <div style="color:#f8fafc;font-size:14px;font-weight:700;">Account Settings</div>
+        <div style="color:#64748b;font-size:11px;margin-top:2px;">2FA Security • Password • Wallet Address</div>
+      </div>
+      <span style="color:#38bdf8;font-size:16px;font-weight:700;">›</span>
     </div>
   </div>
 </div>
