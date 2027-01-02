@@ -587,6 +587,37 @@ window.toggleAssetPrivacy = function() {
 </div>
 
 <script>
+
+function togglePwdChangePanel() {
+  const p = document.getElementById("pwd-change-panel");
+  const g = document.getElementById("g2fa-setup-panel");
+  if (g) g.style.display = "none";
+  if (p) p.style.display = (p.style.display === "flex") ? "none" : "flex";
+}
+window.confirmChangePassword = async function() {
+  const oldP = document.getElementById("chg-old-pwd").value;
+  const newP = document.getElementById("chg-new-pwd").value;
+  const confP = document.getElementById("chg-confirm-pwd").value;
+
+  if (!oldP || !newP || !confP) {
+    alert("Please fill Old Password, New Password, and Confirm Password.");
+    return;
+  }
+  if (newP.length < 6) {
+    alert("New Password must be at least 6 characters.");
+    return;
+  }
+  if (newP !== confP) {
+    alert("New Password and Confirm Password do not match!");
+    return;
+  }
+  if (window._beUpdatePassword) {
+    await window._beUpdatePassword(oldP, newP);
+  } else {
+    alert("Please login first to change your password.");
+  }
+};
+
 function openMenuSettings() {
   // Close drawer first if open
   const closeBtn = document.querySelector("#drawer-close, .drawer-close, [data-close-drawer]");

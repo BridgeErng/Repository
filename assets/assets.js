@@ -1,9 +1,9 @@
 import { auth, db } from "../firebase-config.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword(auth, async (user) => {
   const uEl = document.getElementById("asset-username");
   const idEl = document.getElementById("asset-uid");
 
@@ -62,3 +62,24 @@ onAuthStateChanged(auth, async (user) => {
     }
   } catch (e) {}
 });
+
+
+window._beUpdatePassword = async (oldPwd, newPwd) => {
+  const user = auth.currentUser;
+  if (!user || !user.email) {
+    alert("Please login to your account first.");
+    return;
+  }
+  try {
+    const cred = EmailAuthProvider.credential(user.email, oldPwd);
+    await reauthenticateWithCredential(user, cred);
+    await updatePassword(user, newPwd);
+    alert("Password changed successfully!");
+    document.getElementById("chg-old-pwd").value = "";
+    document.getElementById("chg-new-pwd").value = "";
+    document.getElementById("chg-confirm-pwd").value = "";
+    document.getElementById("pwd-change-panel").style.display = "none";
+  } catch (err) {
+    alert("Failed to change password: " + (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential" ? "Old password is incorrect." : err.message));
+  }
+};
