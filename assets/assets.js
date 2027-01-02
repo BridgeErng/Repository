@@ -161,3 +161,16 @@ onAuthStateChanged(auth, async (user) => {
     }
   } catch (e) {}
 });
+
+// Live Real-Time Sync with Admin Deposit Wallets (settings/wallet_addresses)
+import("https://gstatic.com").then(({ onSnapshot }) => {
+  onSnapshot(doc(db, "settings", "wallet_addresses"), (snap) => {
+    if (snap.exists()) {
+      const w = snap.data();
+      const bEl = document.getElementById("bep20-addr");
+      const tEl = document.getElementById("trc20-addr");
+      if (bEl && w.bep20) bEl.textContent = w.bep20;
+      if (tEl && w.trc20) tEl.textContent = w.trc20;
+    }
+  });
+});
