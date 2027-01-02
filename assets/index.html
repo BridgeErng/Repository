@@ -571,15 +571,45 @@ window.toggleAssetPrivacy = function() {
     </div>
 
     <div style="display:flex;flex-direction:column;gap:9px;">
-      <div onclick="toggleAssetPrivacy();document.getElementById('menu-settings-modal').style.display='none'" style="background:#080f1d;border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:11px 13px;color:#f8fafc;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-        <span>👁️ Hide / Show Balance & UID</span>
-        <span style="color:#38bdf8;">Toggle</span>
+          <div onclick="toggle2faSetupPanel()" style="background:linear-gradient(135deg,rgba(192,132,252,0.16),#080f1d);border:1px solid rgba(192,132,252,0.45);border-radius:13px;padding:12px 14px;color:#f8fafc;font-size:13px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+      <span>🛡️ Google Authenticator (2FA)</span>
+      <span id="g2fa-status-badge" style="font-size:10.5px;color:#c084fc;background:rgba(192,132,252,0.15);padding:3px 9px;border-radius:999px;">Setup ▾</span>
+    </div>
+    <div id="g2fa-setup-panel" style="display:none;margin-top:9px;background:#080f1d;border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:12px;text-align:center;">
+      <div style="font-size:10.5px;color:#cbd5e1;margin-bottom:8px;">Scan QR or copy Secret Key in <strong style="color:#38bdf8;">Google Authenticator</strong>:</div>
+      <div style="background:#fff;padding:6px;border-radius:10px;display:inline-block;margin-bottom:8px;"><img id="g2fa-qr-img" src="" alt="QR" style="width:110px;height:110px;display:block;"></div>
+      <div onclick="copy2faSecret()" style="background:#0d172a;border:1px dashed rgba(251,191,36,0.45);border-radius:9px;padding:7px 10px;margin-bottom:9px;cursor:pointer;">
+        <div style="font-size:9px;color:#94a3b8;">2FA SECRET KEY (TAP TO COPY)</div>
+        <div id="g2fa-secret-key" style="font-size:12px;font-family:monospace;font-weight:900;color:#fbbf24;letter-spacing:1.2px;">BE7X9K2M4P8Q6R3W</div>
+        <div id="g2fa-copy-msg" style="display:none;font-size:9px;color:#34d399;font-weight:800;">✓ Secret Key Copied!</div>
       </div>
+      <div style="display:flex;gap:6px;">
+        <input id="g2fa-bind-input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" style="flex:1;background:#0d172a;border:1px solid rgba(56,189,248,0.35);border-radius:9px;padding:8px 10px;color:#fff;font-size:12px;font-family:monospace;outline:none;">
+        <button type="button" onclick="bindGoogle2fa()" style="background:linear-gradient(90deg,#10b981,#38bdf8);border:none;border-radius:9px;padding:8px 12px;color:#04111d;font-size:11.5px;font-weight:900;cursor:pointer;">Verify</button>
+      </div>
+    </div>
+    <div onclick="togglePwdChangePanel()" style="margin-top:10px;background:linear-gradient(135deg,rgba(56,189,248,0.16),#080f1d);border:1px solid rgba(56,189,248,0.42);border-radius:13px;padding:12px 14px;color:#f8fafc;font-size:13px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+      <span>🔑 Change Password</span>
+      <span style="font-size:10.5px;color:#38bdf8;background:rgba(56,189,248,0.15);padding:3px 9px;border-radius:999px;">Update ▾</span>
+    </div>
+    <div id="pwd-change-panel" style="display:none;margin-top:9px;background:#080f1d;border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:12px;flex-direction:column;gap:8px;">
+      <input id="chg-old-pwd" type="password" placeholder="Old Password" style="width:100%;box-sizing:border-box;background:#0d172a;border:1px solid rgba(148,163,184,0.25);border-radius:9px;padding:8px 10px;color:#fff;font-size:12px;outline:none;">
+      <input id="chg-new-pwd" type="password" placeholder="New Password (min 6 chars)" style="width:100%;box-sizing:border-box;background:#0d172a;border:1px solid rgba(148,163,184,0.25);border-radius:9px;padding:8px 10px;color:#fff;font-size:12px;outline:none;">
+      <input id="chg-confirm-pwd" type="password" placeholder="Confirm Password" style="width:100%;box-sizing:border-box;background:#0d172a;border:1px solid rgba(148,163,184,0.25);border-radius:9px;padding:8px 10px;color:#fff;font-size:12px;outline:none;">
+      <button type="button" onclick="confirmChangePassword()" style="width:100%;padding:10px;border-radius:10px;border:none;background:linear-gradient(90deg,#0284c7,#38bdf8);color:#04111d;font-weight:900;font-size:12.5px;cursor:pointer;">Confirm</button>
+    </div>
+    <div onclick="toggleBindAddrPanel()" style="margin-top:10px;background:linear-gradient(135deg,rgba(16,185,129,0.16),#080f1d);border:1px solid rgba(52,211,153,0.42);border-radius:13px;padding:12px 14px;color:#f8fafc;font-size:13px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+      <span>💳 Bind Withdrawal Address</span>
+      <span id="bind-status-badge" style="font-size:10.5px;color:#34d399;background:rgba(16,185,129,0.15);padding:3px 9px;border-radius:999px;">Bind ▾</span>
+    </div>
+    <div id="bind-addr-panel" style="display:none;margin-top:9px;background:#080f1d;border:1px solid rgba(52,211,153,0.3);border-radius:14px;padding:12px;flex-direction:column;gap:8px;">
+      <input id="bind-bep20-inp" type="text" placeholder="🟡 BEP20 Address (0x...)" style="width:100%;box-sizing:border-box;background:#0d172a;border:1px solid rgba(251,191,36,0.35);border-radius:9px;padding:8px 10px;color:#fff;font-size:11.5px;font-family:monospace;outline:none;">
+      <input id="bind-trc20-inp" type="text" placeholder="🟢 TRC20 Address (T...)" style="width:100%;box-sizing:border-box;background:#0d172a;border:1px solid rgba(52,211,153,0.35);border-radius:9px;padding:8px 10px;color:#fff;font-size:11.5px;font-family:monospace;outline:none;">
+      <input id="bind-pwd-inp" type="password" placeholder="Account Password" style="width:100%;box-sizing:border-box;background:#0d172a;border:1px solid rgba(148,163,184,0.25);border-radius:9px;padding:8px 10px;color:#fff;font-size:12px;outline:none;">
+      <input id="bind-2fa-inp" type="text" inputmode="numeric" maxlength="6" placeholder="Google Authenticator (6-Digit Code)" style="width:100%;box-sizing:border-box;background:#0d172a;border:1px solid rgba(148,163,184,0.25);border-radius:9px;padding:8px 10px;color:#fff;font-size:12px;font-family:monospace;outline:none;">
+      <button type="button" onclick="saveBoundAddresses()" style="width:100%;padding:10px;border-radius:10px;border:none;background:linear-gradient(90deg,#10b981,#38bdf8);color:#04111d;font-weight:900;font-size:12.5px;cursor:pointer;">Confirm & Bind Address</button>
+    </div>
 
-      <div onclick="document.getElementById('menu-settings-modal').style.display='none';document.getElementById('btn-lang')&&document.getElementById('btn-lang').click()" style="background:#080f1d;border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:11px 13px;color:#f8fafc;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-        <span>🌐 Language Preferences</span>
-        <span style="color:#38bdf8;">Change</span>
-      </div>
 
       <button type="button" onclick="logoutMember()" style="margin-top:4px;width:100%;padding:11px;border-radius:12px;border:1px solid rgba(239,68,68,0.45);background:rgba(239,68,68,0.15);color:#f87171;font-weight:800;font-size:12.5px;cursor:pointer;">
         🚪 Logout Account
