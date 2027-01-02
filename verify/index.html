@@ -3,179 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BRIDGEEARN - Verify & KYC Dashboard</title>
+  <title>BRIDGEEARN - Verify & Withdrawal Desk</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #070d19; color: #f8fafc; min-height: 100vh; padding-bottom: 85px; }
-
-    /* Top Header */
-    .topbar {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; background: rgba(11, 19, 36, 0.95);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.18); backdrop-filter: blur(10px);
-    }
+    body { background: #070d19; color: #f8fafc; min-height: 100vh; padding-bottom: 90px; }
+    .topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(11,19,36,0.95); border-bottom: 1px solid rgba(56,189,248,0.18); }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 15px; color: #fff; box-shadow: 0 0 12px rgba(14,165,233,0.4);
-    }
-    .brand-title { font-size: 16px; font-weight: 900; letter-spacing: 0.6px; color: #fff; }
+    .brand-logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg,#0ea5e9,#2563eb); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #fff; }
+    .brand-title { font-size: 16px; font-weight: 900; color: #fff; }
     .brand-sub { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: #38bdf8; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: #131f38; border: 1px solid rgba(148,163,184,0.2);
-      color: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer;
-    }
-
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 10px; background: #131f38; border: 1px solid rgba(148,163,184,0.2); color: #e2e8f0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .container { max-width: 520px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-
-    /* Welcome Hero Card */
-    .hero-card {
-      background: linear-gradient(145deg, #0e192d, #091120);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: 18px; padding: 16px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
-    }
+    .hero-card { background: linear-gradient(145deg,#0e192d,#091120); border: 1px solid rgba(56,189,248,0.32); border-radius: 18px; padding: 16px; }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .hero-title { font-size: 20px; font-weight: 900; line-height: 1.2; color: #ffffff; }
+    .hero-title { font-size: 20px; font-weight: 900; line-height: 1.2; color: #fff; }
     .hero-title span { color: #38bdf8; }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
-      color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
-      white-space: nowrap;
-    }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #34d399; background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.35); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
     .hero-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
-
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .gold-badge {
-      padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800;
-      background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16;
-    }
-    .cyan-badge {
-      padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800;
-      color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    /* Verification Dashboard Grid */
-    .dash-card {
-      background: #0d1627; border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 18px; padding: 15px;
-    }
-    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .dash-heading { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: #f8fafc; }
-    .status-tag {
-      font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-      background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .stat-box {
-      background: #080f1d; border: 1px solid rgba(56, 189, 248, 0.2);
-      border-radius: 12px; padding: 10px 12px;
-    }
-    .stat-label { font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+    .gold-badge { padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800; background: linear-gradient(135deg,#f59e0b,#d97706); color: #090d16; }
+    .cyan-badge { padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); }
+    .card { background: #0d1627; border: 1px solid rgba(56,189,248,0.25); border-radius: 18px; padding: 14px; }
+    .card.gold-border { border-color: rgba(251,191,36,0.35); }
+    .card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .pill-green { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(52,211,153,0.35); }
+    .pill-gold { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(251,191,36,0.14); color: #fbbf24; border: 1px solid rgba(251,191,36,0.35); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .stat-box { background: #080f1d; border: 1px solid rgba(56,189,248,0.18); border-radius: 12px; padding: 9px 8px; text-align: center; }
+    .stat-lbl { font-size: 9px; color: #94a3b8; font-weight: 700; }
     .stat-val { font-size: 14px; font-weight: 900; color: #38bdf8; margin-top: 3px; }
-    .stat-val.gold { color: #fbbf24; }
-    .stat-val.green { color: #34d399; }
-
-    /* Progress Bar */
-    .progress-wrap { margin-top: 13px; background: #080f1d; border-radius: 12px; padding: 10px 12px; border: 1px solid rgba(148,163,184,0.16); }
-    .progress-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    .progress-bar { width: 100%; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
-    .progress-fill { width: 35%; height: 100%; background: linear-gradient(90deg, #0ea5e9, #34d399); border-radius: 999px; }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      background: rgba(11, 19, 36, 0.97); border-top: 1px solid rgba(56, 189, 248, 0.2);
-      padding: 10px 4px 12px; text-align: center;
-    }
+    .req-list { display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; margin-top: 8px; }
+    .req-item { background: #080f1d; border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 11px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .req-user { font-size: 13px; font-weight: 800; color: #fff; }
+    .req-uid { font-size: 11px; color: #38bdf8; font-family: monospace; margin-top: 3px; word-break: break-all; }
+    .search-row { display: flex; gap: 8px; margin-top: 8px; }
+    .uid-input { flex: 1; background: #080f1d; border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 11px 12px; color: #fff; font-size: 13px; outline: none; }
+    .check-btn { background: linear-gradient(135deg,#f59e0b,#d97706); color: #090d16; border: none; border-radius: 12px; padding: 0 18px; font-weight: 900; font-size: 13px; cursor: pointer; }
+    .detail-panel { margin-top: 14px; background: #080f1d; border: 1px solid rgba(56,189,248,0.25); border-radius: 14px; padding: 13px; display: none; }
+    .d-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(30,41,59,0.8); font-size: 12px; gap: 8px; }
+    .d-lbl { color: #94a3b8; }
+    .d-val { color: #fff; font-weight: 800; text-align: right; word-break: break-all; }
+    .math-box { margin-top: 10px; background: rgba(14,165,233,0.08); border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 10px 12px; }
+    .m-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; }
+    .wallet-box { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: #0f172a; border: 1px dashed rgba(251,191,36,0.45); display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .btn-app { padding: 12px; border-radius: 12px; border: none; font-weight: 900; font-size: 13px; background: linear-gradient(135deg,#10b981,#059669); color: #042f2e; cursor: pointer; }
+    .btn-rej { padding: 12px; border-radius: 12px; border: none; font-weight: 900; font-size: 13px; background: linear-gradient(135deg,#ef4444,#dc2626); color: #fff; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; display: grid; grid-template-columns: repeat(6,1fr); background: rgba(11,19,36,0.97); border-top: 1px solid rgba(56,189,248,0.2); padding: 10px 4px 12px; text-align: center; }
     .nav-item { text-decoration: none; font-size: 12px; font-weight: 700; color: #94a3b8; padding: 4px 0; position: relative; }
     .nav-item.active { color: #38bdf8; font-weight: 800; }
-    .nav-item.active::after {
-      content: ""; position: absolute; bottom: -2px; left: 22%; right: 22%; height: 2.5px;
-      background: #38bdf8; border-radius: 999px;
-    }
+    .nav-item.active::after { content: ""; position: absolute; bottom: -2px; left: 22%; right: 22%; height: 2.5px; background: #38bdf8; border-radius: 999px; }
   </style>
 </head>
 <body>
-
-  <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">BE</div>
-      <div>
-        <div class="brand-title">BRIDGEEARN</div>
-        <div class="brand-sub">GLOBAL PLATFORM</div>
-      </div>
+      <div><div class="brand-title">BRIDGEEARN</div><div class="brand-sub">GLOBAL PLATFORM</div></div>
     </div>
     <div class="top-actions">
-      <div class="icon-btn">🔔</div>
-      <div class="icon-btn">🌐</div>
-      <div class="icon-btn" onclick="location.href='../my/index.html'">☰</div>
+      <div class="icon-btn">🔔</div><div class="icon-btn">🌐</div><div class="icon-btn" onclick="location.href='../my/index.html'">☰</div>
     </div>
   </header>
-
   <main class="container">
-    <!-- Welcome Card -->
     <section class="hero-card">
       <div class="hero-top">
         <div class="hero-title">Welcome to<br><span>BRIDGEEARN</span></div>
-        <span class="live-pill"><span class="live-dot"></span> KYC PORTAL</span>
+        <span class="live-pill"><span class="live-dot"></span> VERIFY PORTAL</span>
       </div>
-      <div class="hero-sub">Identity Verification &amp; Account Security Center</div>
+      <div class="hero-sub">Withdrawal Verification &amp; Payout Approval Desk</div>
       <div class="badge-row">
-        <span class="gold-badge">👑 VIP VERIFICATION HUB</span>
-        <span class="cyan-badge">🛡️ 256-BIT ENCRYPTED</span>
+        <span class="gold-badge">👑 ADMIN VERIFY DESK</span>
+        <span class="cyan-badge">🛡️ AUTO BALANCE AUDIT</span>
       </div>
     </section>
 
-    <!-- Verification Dashboard -->
-    <section class="dash-card">
-      <div class="dash-header">
-        <div class="dash-heading">📊 VERIFICATION DASHBOARD</div>
-        <span id="kyc-status-badge" class="status-tag">⏳ NOT VERIFIED</span>
+    <section class="card">
+      <div class="card-hdr">
+        <div class="card-title">📊 WITHDRAWAL DASHBOARD</div>
+        <span class="pill-green">LIVE SYNC</span>
       </div>
-
       <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Account Tier</div>
-          <div id="kyc-tier" class="stat-val">TIER-1 BASIC</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Withdraw Limit</div>
-          <div id="kyc-limit" class="stat-val gold">$500 / Day</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Security Score</div>
-          <div id="kyc-score" class="stat-val green">40% Active</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Trust Shield</div>
-          <div class="stat-val">🛡️ SSL + KYC</div>
-        </div>
+        <div class="stat-box"><div class="stat-lbl">PENDING</div><div id="stat-pending" class="stat-val" style="color:#fbbf24;">0</div></div>
+        <div class="stat-box"><div class="stat-lbl">APPROVED</div><div id="stat-approved" class="stat-val" style="color:#34d399;">0</div></div>
+        <div class="stat-box"><div class="stat-lbl">GAS FEE</div><div class="stat-val">8% AUTO</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr">
+        <div class="card-title">⏳ WITHDRAWAL REQUESTS (UID)</div>
+        <span id="pending-badge" class="pill-green">TOTAL: 0</span>
+      </div>
+      <div style="font-size:11px; color:#94a3b8;">Kisi bhi member ki UID par <strong>touch</strong> karein — UID copy hogi aur neeche poori detail khul jayegi.</div>
+      <div id="pending-list" class="req-list">
+        <div style="text-align:center; padding:18px; font-size:12px; color:#64748b;">Abhi tak koi pending withdrawal request nahi hai.</div>
+      </div>
+    </section>
+
+    <section class="card gold-border">
+      <div class="card-hdr">
+        <div class="card-title">🔍 WITHDRAWAL AUDIT &amp; ACTION</div>
+        <span class="pill-gold">VERIFY &amp; PAY</span>
+      </div>
+      <div class="search-row">
+        <input id="uid-input" class="uid-input" type="text" placeholder="Member ki UID paste karein..." />
+        <button id="check-btn" class="check-btn" type="button">Check</button>
       </div>
 
-      <div class="progress-wrap">
-        <div class="progress-top">
-          <span>Verification Progress</span>
-          <span id="kyc-progress-pct" style="color:#38bdf8;">35% Complete</span>
+      <div id="detail-panel" class="detail-panel">
+        <div class="d-row"><span class="d-lbl">Username</span><span id="d-user" class="d-val">-</span></div>
+        <div class="d-row"><span class="d-lbl">Gmail / Email</span><span id="d-mail" class="d-val">-</span></div>
+        <div class="d-row"><span class="d-lbl">Member UID</span><span id="d-uid" class="d-val" style="color:#38bdf8; font-family:monospace;">-</span></div>
+        <div class="d-row"><span class="d-lbl">Request Status</span><span id="d-status" class="d-val" style="color:#fbbf24;">-</span></div>
+
+        <div id="copy-wallet-box" class="wallet-box">
+          <div style="min-width:0;">
+            <div style="font-size:9px; color:#94a3b8; font-weight:700;">RECEIVING WALLET (TOUCH TO COPY)</div>
+            <div id="d-wallet" style="font-size:11px; font-family:monospace; color:#fbbf24; word-break:break-all; margin-top:2px;">No wallet</div>
+          </div>
+          <span style="font-size:11px; color:#34d399; font-weight:800; flex-shrink:0;">📋 COPY</span>
         </div>
-        <div class="progress-bar">
-          <div id="kyc-progress-fill" class="progress-fill"></div>
+
+        <div class="math-box">
+          <div class="m-row"><span style="color:#94a3b8;">Maujooda Funds:</span><strong id="d-bal" style="color:#fff;">$0.00</strong></div>
+          <div class="m-row"><span style="color:#94a3b8;">Withdrawal Request:</span><strong id="d-req" style="color:#fbbf24;">$0.00</strong></div>
+          <div class="m-row"><span style="color:#94a3b8;">Gas Fee (8%) / Net Pay:</span><strong id="d-net" style="color:#38bdf8;">$0.00</strong></div>
+          <div class="m-row" style="border-top:1px solid rgba(56,189,248,0.2); margin-top:4px; padding-top:6px;">
+            <span style="color:#cbd5e1; font-weight:700;">Peeche Bachne Wale Funds:</span>
+            <strong id="d-rem" style="color:#34d399; font-size:14px;">$0.00</strong>
+          </div>
+        </div>
+
+        <div id="action-btns" class="action-btns">
+          <button id="btn-approve" class="btn-app" type="button">✅ Approve</button>
+          <button id="btn-reject" class="btn-rej" type="button">❌ Reject</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <a href="../index.html" class="nav-item">Home</a>
     <a href="../assets/index.html" class="nav-item">Assets</a>
@@ -184,6 +154,124 @@
     <a href="../members/index.html" class="nav-item">Members</a>
     <a href="../my/index.html" class="nav-item">My</a>
   </nav>
+  <script type="module">
+    import { db } from "../firebase-config.js";
+    import { collection, doc, getDoc, getDocs, onSnapshot, updateDoc, increment, serverTimestamp } from "https://gstatic.com";
 
+    let usersMap = {}, pending = [], approvedCount = 0, currentRec = null;
+
+    function toast(msg, err = false) {
+      let t = document.getElementById("v-toast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "v-toast";
+        t.style.cssText = "position:fixed;bottom:85px;left:50%;transform:translateX(-50%);font-weight:800;font-size:12px;padding:9px 16px;border-radius:999px;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.5);";
+        document.body.appendChild(t);
+      }
+      t.style.background = err ? "#ef4444" : "#10b981";
+      t.style.color = err ? "#fff" : "#042f2e";
+      t.innerText = msg;
+      t.style.opacity = "1";
+      clearTimeout(window._vt);
+      window._vt = setTimeout(() => t.style.opacity = "0", 2200);
+    }
+
+    function copyVal(txt, lbl) {
+      if (!txt || txt === "-" || txt === "No wallet") return;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      toast(lbl + " Copied: " + txt);
+    }
+
+    onSnapshot(collection(db, "users"), (snap) => {
+      usersMap = {};
+      snap.forEach(d => usersMap[d.id] = { id: d.id, ...d.data() });
+    });
+
+    function renderList() {
+      const box = document.getElementById("pending-list");
+      document.getElementById("pending-badge").innerText = "TOTAL: " + pending.length;
+      document.getElementById("stat-pending").innerText = pending.length;
+      document.getElementById("stat-approved").innerText = approvedCount;
+      if (!pending.length) {
+        box.innerHTML = '<div style="text-align:center;padding:18px;font-size:12px;color:#64748b;">Abhi tak koi pending withdrawal request nahi hai.</div>';
+        return;
+      }
+      box.innerHTML = pending.map((it, i) => {
+        const u = usersMap[it.uid] || {};
+        const name = it.username || u.username || u.name || "Member";
+        return `<div class="req-item" data-i="${i}"><div><div class="req-user">👤 ${name}</div><div class="req-uid">UID: ${it.uid}</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-size:14px;font-weight:900;color:#fbbf24;">$${Number(it.amount||0).toFixed(2)}</div><div style="font-size:10px;color:#34d399;font-weight:700;">📋 Touch UID</div></div></div>`;
+      }).join("");
+      box.querySelectorAll(".req-item").forEach(el => {
+        el.onclick = () => {
+          const it = pending[Number(el.dataset.i)];
+          if (!it) return;
+          copyVal(it.uid, "UID");
+          document.getElementById("uid-input").value = it.uid;
+          inspectUID(it.uid, it);
+        };
+      });
+    }
+
+    onSnapshot(collection(db, "withdrawals"), (snap) => {
+      const arr = []; let app = 0;
+      snap.forEach(d => {
+        const data = d.data(), st = (data.status || "pending").toLowerCase(), uid = data.uid || data.userId || "";
+        if (st === "pending") arr.push({ docId: d.id, uid, ...data });
+        else if (st === "approved" || st === "completed") app++;
+      });
+      pending = arr; approvedCount = app; renderList();
+    });
+
+    async function inspectUID(raw, pre = null) {
+      const uid = (raw || "").trim();
+      if (!uid) return toast("Pehle UID darj karein!", true);
+      document.getElementById("detail-panel").style.display = "block";
+      let u = usersMap[uid] || null;
+      if (!u) { try { const s = await getDoc(doc(db, "users", uid)); if (s.exists()) u = { id: s.id, ...s.data() }; } catch(e){} }
+      let req = pre || pending.find(x => x.uid === uid) || null;
+      if (!req) { try { const ws = await getDocs(collection(db, "withdrawals")); ws.forEach(d => { const x = d.data(); if ((x.uid || x.userId) === uid) req = { docId: d.id, uid, ...x }; }); } catch(e){} }
+
+      const bal = Number((u && (u.balance ?? u.availableBalance ?? u.walletBalance)) || 0);
+      const amt = Number((req && req.amount) || 0);
+      const fee = amt * 0.08, net = Math.max(0, amt - fee);
+      const ded = Boolean(req && (req.balanceDeducted || req.deducted));
+      const rem = ded ? bal : Math.max(0, bal - amt);
+
+      document.getElementById("d-user").innerText = (u && (u.username || u.name)) || (req && req.username) || (u || req ? "Member" : "Not Found");
+      document.getElementById("d-mail").innerText = (u && u.email) || (req && req.email) || "-";
+      document.getElementById("d-uid").innerText = uid;
+      document.getElementById("d-status").innerText = req ? (req.status || "pending").toUpperCase() : "NO REQUEST";
+      document.getElementById("d-wallet").innerText = (req && (req.wallet || req.walletAddress || req.address)) || (u && (u.wallet || u.walletAddress)) || "No wallet";
+      document.getElementById("d-bal").innerText = "$" + bal.toFixed(2);
+      document.getElementById("d-req").innerText = "$" + amt.toFixed(2);
+      document.getElementById("d-net").innerText = "$" + fee.toFixed(2) + " / $" + net.toFixed(2);
+      document.getElementById("d-rem").innerText = "$" + rem.toFixed(2);
+
+      currentRec = req ? { uid, u, req, amt, ded } : null;
+      document.getElementById("action-btns").style.display = (req && (req.status || "pending").toLowerCase() === "pending") ? "grid" : "none";
+    }
+
+    document.getElementById("check-btn").onclick = () => inspectUID(document.getElementById("uid-input").value);
+    document.getElementById("copy-wallet-box").onclick = () => copyVal(document.getElementById("d-wallet").innerText, "Wallet");
+
+    document.getElementById("btn-approve").onclick = async () => {
+      if (!currentRec) return;
+      const { uid, u, req, amt, ded } = currentRec;
+      if (!confirm("$" + amt.toFixed(2) + " withdrawal APPROVE karein?")) return;
+      await updateDoc(doc(db, "withdrawals", req.docId), { status: "approved", approvedAt: serverTimestamp() });
+      if (!ded && amt > 0 && u) await updateDoc(doc(db, "users", uid), { balance: increment(-amt) });
+      toast("✅ Withdrawal Approved!"); inspectUID(uid);
+    };
+
+    document.getElementById("btn-reject").onclick = async () => {
+      if (!currentRec) return;
+      const { uid, u, req, amt, ded } = currentRec;
+      const reason = prompt("Reject karne ki wajah likhein:", "Verification failed");
+      if (reason === null) return;
+      await updateDoc(doc(db, "withdrawals", req.docId), { status: "rejected", rejectReason: reason, rejectedAt: serverTimestamp() });
+      if (ded && amt > 0 && u) await updateDoc(doc(db, "users", uid), { balance: increment(amt) });
+      toast("❌ Withdrawal Rejected!"); inspectUID(uid);
+    };
+  </script>
 </body>
 </html>
