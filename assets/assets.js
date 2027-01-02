@@ -28,6 +28,14 @@ onAuthStateChanged(auth, async (user) => {
     const snap = await getDoc(doc(db, "users", user.uid));
     if (snap.exists()) {
       const data = snap.data();
+            const funds = data.balance ?? data.funds ?? data.walletBalance ?? data.totalBalance ?? 0;
+      const fEl = document.getElementById("asset-total-funds");
+      if (fEl) {
+        const formatted = "$" + Number(funds).toFixed(2);
+        fEl.dataset.real = formatted;
+        fEl.textContent = formatted;
+      }
+
       const realName = data.username || data.name || data.fullName;
       if (realName && uEl) {
         uEl.dataset.real = realName;
