@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script id="auth-privacy-guard">(function(){if(!localStorage.getItem("isLoggedIn")&&!localStorage.getItem("isAdmin")&&!localStorage.getItem("be_current_user")){window.location.replace("../login/index.html");}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BRIDGEEARN - Stake & Earn</title>
@@ -740,7 +741,7 @@ function openReferralModal() {
     localStorage.setItem("be_ref_code", code);
   }
 
-  const baseUrl = window.location.origin + window.location.pathname.replace(/assets\/?$/, "");
+  const baseUrl = window.location.origin + window.location.pathname.replace(/assets\/index\.html$/, "").replace(/assets\/?$/, "") + "login/index.html";
   const fullLink = baseUrl + "?inviteCode=" + code;
 
   document.getElementById("ref-invite-code").textContent = code;

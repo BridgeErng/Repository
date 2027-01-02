@@ -211,5 +211,18 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 </script>
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("inviteCode");
+  if (code) {
+    localStorage.setItem("be_pending_invite", code);
+    const invInput = document.querySelector('input[placeholder*="Invite" i], input[placeholder*="Referral" i], input[id*="invite" i], input[name*="invite" i]');
+    if (invInput) invInput.value = code;
+  }
+});
+</script>
+
 </body>
 </html>
