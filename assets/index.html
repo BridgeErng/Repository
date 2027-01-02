@@ -268,6 +268,10 @@ function toggleAssetPrivacy() {
       <a href="https://wa.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>💬 WhatsApp Support</span><span>→</span></a>
       <a href="mailto:support@bridgeearn.com" style="padding:12px;border-radius:12px;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);color:#fb7185;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>📧 Gmail Support</span><span>→</span></a>
       <a href="https://t.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>✈️ Telegram Channel</span><span>→</span></a>
+    <a href="javascript:void(0)" onclick="openMenuSettings()" style="display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(15,23,42,0.9));border:1px solid rgba(56,189,248,0.38);color:#38bdf8;padding:13px 15px;border-radius:13px;text-decoration:none;font-size:13.5px;font-weight:800;margin-top:10px;">
+      <span style="display:flex;align-items:center;gap:10px;"><span>⚙️</span> Settings</span>
+      <span>→</span>
+    </a>
     </div>
   </div>
   <div id="bell-modal" style="display:none;position:fixed;top:62px;right:14px;width:275px;background:#0e192d;border:1px solid #38bdf8;border-radius:16px;padding:14px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
@@ -487,6 +491,48 @@ window.toggleAssetPrivacy = function() {
     fEl.textContent = (typeof isHidden !== "undefined" && isHidden) ? "••••••" : real;
   }
 };
+</script>
+
+
+<!-- Menu Settings Modal -->
+<div id="menu-settings-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:10000;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#0e192d;border:1px solid #38bdf8;border-radius:18px;padding:18px;width:100%;max-width:360px;box-shadow:0 16px 40px rgba(0,0,0,0.9);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong style="font-size:15px;color:#fff;">⚙️ Account Settings</strong>
+      <span onclick="document.getElementById('menu-settings-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;padding:2px 6px;">✕</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div onclick="toggleAssetPrivacy();document.getElementById('menu-settings-modal').style.display='none'" style="background:#080f1d;border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:11px 13px;color:#f8fafc;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+        <span>👁️ Hide / Show Balance & UID</span>
+        <span style="color:#38bdf8;">Toggle</span>
+      </div>
+
+      <div onclick="document.getElementById('menu-settings-modal').style.display='none';document.getElementById('btn-lang')&&document.getElementById('btn-lang').click()" style="background:#080f1d;border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:11px 13px;color:#f8fafc;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+        <span>🌐 Language Preferences</span>
+        <span style="color:#38bdf8;">Change</span>
+      </div>
+
+      <button type="button" onclick="logoutMember()" style="margin-top:4px;width:100%;padding:11px;border-radius:12px;border:1px solid rgba(239,68,68,0.45);background:rgba(239,68,68,0.15);color:#f87171;font-weight:800;font-size:12.5px;cursor:pointer;">
+        🚪 Logout Account
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openMenuSettings() {
+  // Close drawer first if open
+  const closeBtn = document.querySelector("#drawer-close, .drawer-close, [data-close-drawer]");
+  if (closeBtn) closeBtn.click();
+  document.getElementById("menu-settings-modal").style.display = "flex";
+}
+function logoutMember() {
+  if (confirm("Are you sure you want to logout?")) {
+    localStorage.removeItem("be_user_avatar");
+    window.location.href = "../home/index.html";
+  }
+}
 </script>
 
 </body>
