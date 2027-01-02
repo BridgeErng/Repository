@@ -94,3 +94,70 @@ window._beSaveBoundWallets = async (bep20, trc20) => {
     await setDoc(doc(db, "users", user.uid), { boundBep20: bep20, boundTrc20: trc20 }, { merge: true });
   } catch (e) { console.error(e); }
 };
+
+window._beSaveBoundWallets = async (bep20, trc20, unlockAt, pwd, code2fa) => {
+  const u = auth.currentUser;
+  if (!u || !u.email) { alert("Please login first."); return false; }
+  if (!(await window._beVerifyTotp(code2fa))) { alert("Invalid Google Authenticator (2FA) code!"); return false; }
+  try {
+    await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, pwd));
+    await setDoc(doc(db, "users", u.uid), { boundBep20: bep20, boundTrc20: trc20, wdUnlockAt: unlockAt, addressVerified: false, addressBoundAt: Date.now() }, { merge: true });
+    return true;
+  } catch (err) {
+    alert("Password verification failed: " + (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential" ? "Incorrect Account Password!" : err.message));
+    return false;
+  }
+};
+
+window._beSubmitDeposit = async (amount) => {
+  const u = auth.currentUser;
+  if (!u) { alert("Please login first."); return false; }
+  try {
+    await addDoc(collection(db, "deposits"), { uid: u.uid, email: u.email || "", amount: Number(amount), currency: "USDT", status: "pending", createdAt: serverTimestamp() });
+    return true;
+  } catch (e) { alert("Deposit error: " + e.message); return false; }
+};
+
+window._beSubmitWithdrawal = async (network, address, amount, pwd, code2fa) => {
+  const u = auth.currentUser;
+  if (!u || !u.email) { alert("Please login first."); return false; }
+  if (!(await window._beVerifyTotp(code2fa))) { alert("Invalid Google Authenticator (2FA) code!"); return false; }
+  try {
+    await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, pwd));
+    const fee = +(amount * 0.08).toFixed(2);
+    await addDoc(collection(db, "withdrawals"), { uid: u.uid, email: u.email || "", network, address, amount: Number(amount), fee, netReceive: +(amount - fee).toFixed(2), payoutWindowHours: 48, status: "pending", createdAt: serverTimestamp() });
+    return true;
+  } catch (err) {
+    alert("Verification failed: " + (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential" ? "Incorrect Account Password!" : err.message));
+    return false;
+  }
+};
+
+onAuthStateChanged(auth, async (user) => {
+  const uEl = document.getElementById("asset-username");
+  const idEl = document.getElementById("asset-uid");
+  if (!user) {
+    if (uEl) { uEl.dataset.real = "Guest User"; uEl.textContent = "Guest User"; }
+    if (idEl) { idEl.dataset.uid = "Not Logged In"; idEl.textContent = "Not Logged In"; }
+    return;
+  }
+  if (idEl) { idEl.dataset.uid = user.uid; idEl.textContent = user.uid; }
+  const fb = user.displayName || (user.email ? user.email.split("@")[0] : "Member");
+  if (uEl) { uEl.dataset.real = fb; uEl.textContent = fb; }
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (snap.exists()) {
+      const d = snap.data();
+      const funds = d.balance ?? d.funds ?? d.walletBalance ?? d.totalBalance ?? 0;
+      const fEl = document.getElementById("asset-total-funds");
+      if (fEl) { const fmt = "$" + Number(funds).toFixed(2); fEl.dataset.real = fmt; fEl.textContent = fmt; }
+      if (d.boundBep20) localStorage.setItem("be_bound_bep20", d.boundBep20);
+      if (d.boundTrc20) localStorage.setItem("be_bound_trc20", d.boundTrc20);
+      if (d.wdUnlockAt) localStorage.setItem("be_wd_unlock_at", String(d.wdUnlockAt));
+      localStorage.setItem("be_addr_verified", d.addressVerified === true ? "true" : "false");
+      if (d.twoFactorSecret) { localStorage.setItem("be_2fa_secret", d.twoFactorSecret); localStorage.setItem("be_2fa_bound", "true"); }
+      const nm = d.username || d.name || d.fullName;
+      if (nm && uEl) { uEl.dataset.real = nm; uEl.textContent = nm; }
+    }
+  } catch (e) {}
+});
