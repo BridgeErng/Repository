@@ -169,8 +169,8 @@ import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js").then(
       const w = snap.data();
       const bEl = document.getElementById("bep20-addr");
       const tEl = document.getElementById("trc20-addr");
-      if (bEl && w.bep20) bEl.textContent = w.bep20;
-      if (tEl && w.trc20) tEl.textContent = w.trc20;
+      if (bEl && w.bep20) { bEl.dataset.realAddr = w.bep20; if (bEl.dataset.masked !== 'true') bEl.textContent = w.bep20; }
+      if (tEl && w.trc20) { tEl.dataset.realAddr = w.trc20; if (tEl.dataset.masked !== 'true') tEl.textContent = w.trc20; }
     }
   });
 });

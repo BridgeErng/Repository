@@ -408,45 +408,28 @@ function toggleAssetPrivacy() {
       <span onclick="document.getElementById('tx-modal').style.display='none'" style="cursor:pointer;color:#94a3b8;font-weight:900;padding:2px 6px;">✕</span>
     </div>
 
-    <!-- BEP20 & TRC20 Addresses Section (Shown on Deposit) -->
+    <!-- BEP20 & TRC20 Addresses Section (Shown on Deposit with Eye Toggle) -->
     <div id="deposit-addresses-box" style="display:none;margin-bottom:12px;flex-direction:column;gap:9px;">
-      <div onclick="copyWalletAddr('bep20-addr', 'bep20-toast')" style="background:#080f1d;border:1px solid rgba(251,191,36,0.38);border-radius:12px;padding:10px 12px;cursor:pointer;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <div style="background:#080f1d;border:1px solid rgba(251,191,36,0.38);border-radius:12px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
           <span style="font-size:10px;font-weight:800;color:#fbbf24;letter-spacing:0.5px;">🟡 BEP20 DEPOSIT ADDRESS (USDT)</span>
-          <span id="bep20-toast" style="font-size:9.5px;color:#34d399;font-weight:800;">Tap to Copy</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="bep20-toast" onclick="copyWalletAddr('bep20-addr', 'bep20-toast')" style="font-size:9.5px;color:#34d399;font-weight:800;cursor:pointer;">Tap to Copy</span>
+            <button id="eye-bep20-btn" type="button" onclick="toggleDepAddrEye('bep20-addr', 'eye-bep20-btn')" style="background:#0f172a;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:6px;padding:2px 6px;font-size:11px;cursor:pointer;" title="Show / Hide">👁️</button>
+          </div>
         </div>
-        <div id="bep20-addr" style="font-size:11px;font-family:monospace;color:#f8fafc;word-break:break-all;line-height:1.35;">0x71C94829A0B3E41F928C55D1092A4F88B3E9120A</div>
+        <div id="bep20-addr" onclick="copyWalletAddr('bep20-addr', 'bep20-toast')" style="font-size:11px;font-family:monospace;color:#f8fafc;word-break:break-all;line-height:1.35;cursor:pointer;">0x71C94829A0B3E41F928C55D1092A4F88B3E9120A</div>
       </div>
 
-      <div onclick="copyWalletAddr('trc20-addr', 'trc20-toast')" style="background:#080f1d;border:1px solid rgba(52,211,153,0.38);border-radius:12px;padding:10px 12px;cursor:pointer;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <div style="background:#080f1d;border:1px solid rgba(52,211,153,0.38);border-radius:12px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
           <span style="font-size:10px;font-weight:800;color:#34d399;letter-spacing:0.5px;">🟢 TRC20 DEPOSIT ADDRESS (USDT)</span>
-          <span id="trc20-toast" style="font-size:9.5px;color:#34d399;font-weight:800;">Tap to Copy</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="trc20-toast" onclick="copyWalletAddr('trc20-addr', 'trc20-toast')" style="font-size:9.5px;color:#34d399;font-weight:800;cursor:pointer;">Tap to Copy</span>
+            <button id="eye-trc20-btn" type="button" onclick="toggleDepAddrEye('trc20-addr', 'eye-trc20-btn')" style="background:#0f172a;border:1px solid rgba(52,211,153,0.45);color:#34d399;border-radius:6px;padding:2px 6px;font-size:11px;cursor:pointer;" title="Show / Hide">👁️</button>
+          </div>
         </div>
-        <div id="trc20-addr" style="font-size:11px;font-family:monospace;color:#f8fafc;word-break:break-all;line-height:1.35;">TX9kL8pQ2mN7vR4wZ1cJ6hB5tY3xG8dF2s</div>
-      </div>
-    </div>
-
-    <!-- Single Dynamic Receiving Address Box (Changes based on BEP20 / TRC20 selection) -->
-    <div id="withdraw-addresses-box" style="display:none;margin-bottom:10px;flex-direction:column;">
-            <div id="wd-box-card" style="background:#080f1d;border:1px solid rgba(251,191,36,0.4);border-radius:11px;padding:10px 12px;margin-bottom:8px;">
-        <div id="wd-box-title" style="font-size:10px;font-weight:800;color:#fbbf24;margin-bottom:5px;">🟡 BEP20 RECEIVING ADDRESS (USDT)</div>
-        <input id="wd-wallet-input" type="text" readonly placeholder="Paste your BEP20 (0x...) wallet address" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:12px;font-family:monospace;outline:none;">
-      </div>
-
-      <!-- Account Password Input -->
-      <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.32);border-radius:11px;padding:9px 12px;margin-bottom:8px;">
-        <div style="font-size:9.5px;font-weight:800;color:#38bdf8;margin-bottom:4px;">🔒 ACCOUNT PASSWORD</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <input id="wd-password-input" type="password" placeholder="Enter your account password" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:12px;outline:none;">
-          <span onclick="const p=document.getElementById('wd-password-input');p.type=p.type==='password'?'text':'password';" style="cursor:pointer;font-size:13px;color:#94a3b8;">👁️</span>
-        </div>
-      </div>
-
-      <!-- Google Authenticator 6-Digit Code Input -->
-      <div style="background:#080f1d;border:1px solid rgba(192,132,252,0.38);border-radius:11px;padding:9px 12px;">
-        <div style="font-size:9.5px;font-weight:800;color:#c084fc;margin-bottom:4px;">🛡️ GOOGLE AUTHENTICATOR CODE (2FA)</div>
-        <input id="wd-2fa-input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit authenticator code" style="width:100%;box-sizing:border-box;background:transparent;border:none;color:#fff;font-size:13px;font-family:monospace;letter-spacing:3px;outline:none;">
+        <div id="trc20-addr" onclick="copyWalletAddr('trc20-addr', 'trc20-toast')" style="font-size:11px;font-family:monospace;color:#f8fafc;word-break:break-all;line-height:1.35;cursor:pointer;">TX9kL8pQ2mN7vR4wZ1cJ6hB5tY3xG8dF2s</div>
       </div>
     </div>
 
@@ -504,11 +487,30 @@ function openTxModal(type) {
   selectWdNetwork("BEP20");
   document.getElementById("tx-modal").style.display = "flex";
 }
+
+function toggleDepAddrEye(addrId, btnId) {
+  const el = document.getElementById(addrId);
+  const btn = document.getElementById(btnId);
+  if (!el) return;
+  const isMasked = el.dataset.masked === "true";
+  if (!isMasked) {
+    el.dataset.realAddr = el.textContent.trim();
+    el.dataset.masked = "true";
+    el.textContent = "••••••••••••••••••••••••••••••••";
+    if (btn) btn.textContent = "🙈";
+  } else {
+    el.dataset.masked = "false";
+    el.textContent = el.dataset.realAddr || el.textContent;
+    if (btn) btn.textContent = "👁️";
+  }
+}
+
 function copyWalletAddr(elId, toastId) {
   const el = document.getElementById(elId);
   const toast = document.getElementById(toastId);
   if (el && navigator.clipboard) {
-    navigator.clipboard.writeText(el.textContent.trim());
+    const realVal = (el.dataset.masked === 'true' && el.dataset.realAddr) ? el.dataset.realAddr : el.textContent.trim();
+    navigator.clipboard.writeText(realVal);
     if (toast) {
       toast.textContent = "✓ Copied!";
       setTimeout(() => { toast.textContent = "Tap to Copy"; }, 1600);
