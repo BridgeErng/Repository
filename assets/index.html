@@ -167,6 +167,56 @@
     </div>
   </section>
 
+
+  <!-- My Team VIP Card -->
+  <section id="my-team-card" style="background:linear-gradient(145deg,#0f1c29,#0a131d);border:1px solid rgba(56,189,248,0.18);border-radius:18px;padding:18px 16px 20px;margin-top:12px;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <span style="color:#e2e8f0;font-size:13px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">👥 My Team</span>
+      <span style="color:#34d399;font-size:11px;font-weight:700;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.25);padding:2px 9px;border-radius:999px;">VIP Network</span>
+    </div>
+
+    <!-- Top 2 Stat Boxes: Community Rewards & Valid Members -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(56,189,248,0.14);border-radius:14px;padding:14px 10px;text-align:center;">
+        <div id="team-comm-rewards" style="color:#38bdf8;font-size:22px;font-weight:900;line-height:1.1;">0</div>
+        <div style="color:#94a3b8;font-size:11.5px;font-weight:600;margin-top:6px;line-height:1.3;">Community<br>rewards</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(52,211,153,0.14);border-radius:14px;padding:14px 10px;text-align:center;">
+        <div id="team-valid-members" style="color:#34d399;font-size:22px;font-weight:900;line-height:1.1;">0</div>
+        <div style="color:#94a3b8;font-size:11.5px;font-weight:600;margin-top:6px;line-height:1.3;">Valid<br>Members</div>
+      </div>
+    </div>
+
+    <!-- Bottom 2 Action Boxes: Community Enthusiasts & Community Contributions -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div onclick="openTeamModal('enthusiasts')" style="background:linear-gradient(145deg,rgba(56,189,248,0.08),rgba(14,165,233,0.02));border:1px solid rgba(56,189,248,0.22);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:transform 0.15s;" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform='scale(1)'">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div style="color:#f1f5f9;font-size:12px;font-weight:700;line-height:1.3;">Community<br>enthusiasts</div>
+      </div>
+
+      <div onclick="openTeamModal('contributions')" style="background:linear-gradient(145deg,rgba(251,191,36,0.08),rgba(245,158,11,0.02));border:1px solid rgba(251,191,36,0.24);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:transform 0.15s;" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform='scale(1)'">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+        </div>
+        <div style="color:#f1f5f9;font-size:12px;font-weight:700;line-height:1.3;">Community<br>contributions</div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -740,6 +790,64 @@ function copyRefField(elId, msgText) {
     toast.style.display = "block";
     setTimeout(() => { toast.style.display = "none"; }, 2200);
   }
+}
+</script>
+
+
+<!-- Team Details Modal -->
+<div id="team-details-modal" style="display:none;position:fixed;inset:0;background:rgba(4,9,17,0.86);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:linear-gradient(160deg,#0f1d2e,#09111b);border:1px solid rgba(56,189,248,0.22);border-radius:22px;width:100%;max-width:400px;padding:20px 18px;box-shadow:0 18px 48px rgba(0,0,0,0.65);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <span id="team-modal-title" style="color:#f8fafc;font-size:15px;font-weight:800;">Community Enthusiasts</span>
+      <button type="button" onclick="document.getElementById('team-details-modal').style.display='none'" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+    <div id="team-modal-body" style="color:#cbd5e1;font-size:13px;"></div>
+  </div>
+</div>
+
+<script>
+function openTeamModal(tab) {
+  const modal = document.getElementById("team-details-modal");
+  const title = document.getElementById("team-modal-title");
+  const body = document.getElementById("team-modal-body");
+  if (!modal) return;
+
+  if (tab === "enthusiasts") {
+    title.textContent = "👥 Community Enthusiasts";
+    body.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;text-align:center;">
+        <div style="background:#08101a;border:1px solid rgba(56,189,248,0.2);border-radius:10px;padding:10px 6px;">
+          <div style="color:#38bdf8;font-size:16px;font-weight:800;">0</div>
+          <div style="color:#94a3b8;font-size:10.5px;">Level 1</div>
+        </div>
+        <div style="background:#08101a;border:1px solid rgba(52,211,153,0.2);border-radius:10px;padding:10px 6px;">
+          <div style="color:#34d399;font-size:16px;font-weight:800;">0</div>
+          <div style="color:#94a3b8;font-size:10.5px;">Level 2</div>
+        </div>
+        <div style="background:#08101a;border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:10px 6px;">
+          <div style="color:#fbbf24;font-size:16px;font-weight:800;">0</div>
+          <div style="color:#94a3b8;font-size:10.5px;">Level 3</div>
+        </div>
+      </div>
+      <div style="background:#08101a;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:24px 12px;text-align:center;color:#64748b;font-size:12.5px;">
+        No active team members yet.<br>Share your referral link to build your VIP network!
+      </div>
+    `;
+  } else {
+    title.textContent = "🏆 Community Contributions";
+    body.innerHTML = `
+      <div style="background:#08101a;border:1px solid rgba(251,191,36,0.22);border-radius:12px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:#94a3b8;font-size:12px;">Total Team Contribution</span>
+        <span style="color:#fbbf24;font-size:18px;font-weight:900;">0.00 USDT</span>
+      </div>
+      <div style="background:#08101a;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:12px;font-size:12px;line-height:1.7;color:#94a3b8;">
+        <div>• <strong style="color:#38bdf8;">Level 1 Direct Bonus:</strong> 12% Commission</div>
+        <div>• <strong style="color:#34d399;">Level 2 Team Bonus:</strong> 6% Commission</div>
+        <div>• <strong style="color:#fbbf24;">Level 3 Network Bonus:</strong> 3% Commission</div>
+      </div>
+    `;
+  }
+  modal.style.display = "flex";
 }
 </script>
 
