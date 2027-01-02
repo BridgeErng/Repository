@@ -488,7 +488,7 @@ function selectWdNetwork(net) {
   }
 }
 function openTxModal(type) {
-  document.getElementById("tx-modal-title").textContent = type + " Funds";
+  document.getElementById("tx-modal-title").textContent = (type === "Withdrawal" ? "Chain Transfer" : "Deposit Funds");
   document.getElementById("tx-type-label").textContent = type;
   const depBox = document.getElementById("deposit-addresses-box");
   const wdBox = document.getElementById("withdraw-addresses-box");
