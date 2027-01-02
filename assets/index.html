@@ -58,46 +58,47 @@
 
 <main class="wrap" style="padding:14px 12px 90px;max-width:520px;margin:0 auto;">
 
-  <!-- Sleek Card: Website Logo Top + User Photo, Compact Username/UID & Eye Opposite -->
-  <section style="background:radial-gradient(circle at top right,rgba(56,189,248,0.18),#0b1324 70%);border:1px solid rgba(56,189,248,0.40);border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(0,0,0,0.6);">
+  <!-- Single Sleek Member Card -->
+  <section style="background:radial-gradient(circle at top right,rgba(56,189,248,0.18),#0b1324 70%);border:1px solid rgba(56,189,248,0.40);border-radius:18px;padding:13px;box-shadow:0 10px 28px rgba(0,0,0,0.6);">
     
-    <!-- Top Row: Website Logo -->
-    <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.14);margin-bottom:10px;">
-      <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#04111d;box-shadow:0 0 14px rgba(56,189,248,0.35);">
-        BE
+    <!-- Top Row: Short Unique Title (No Duplicate Logo) -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:1px solid rgba(148,163,184,0.14);margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:7px;">
+        <span style="background:linear-gradient(135deg,#0284c7,#38bdf8);color:#04111d;font-size:10px;font-weight:900;padding:3px 7px;border-radius:6px;letter-spacing:0.5px;">BE PASS</span>
+        <span style="font-size:11px;font-weight:800;color:#e2e8f0;letter-spacing:0.6px;">ASSETS WALLET ID</span>
       </div>
-      <div>
-        <div style="font-size:13px;font-weight:900;color:#ffffff;letter-spacing:0.7px;line-height:1.1;">BRIDGEEARN</div>
-        <div style="font-size:8.5px;font-weight:700;color:#38bdf8;letter-spacing:1.1px;margin-top:2px;">GLOBAL PLATFORM</div>
-      </div>
+      <span style="font-size:9.5px;font-weight:700;color:#34d399;">● ACTIVE</span>
     </div>
 
-    <!-- Bottom Strip: User Photo (Left) + Small Username/UID (Center) + Eye Button (Right) -->
-    <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:10px;">
+    <!-- Bottom Strip: User Photo + Small Username/UID + Eye Button Close Together -->
+    <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:9px 11px;display:flex;align-items:center;gap:10px;">
       
-      <!-- User Photo Slot (Tap to choose photo) -->
-      <label for="user-photo-input" style="position:relative;width:42px;height:42px;border-radius:50%;border:2px solid #38bdf8;background:#0f172a;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0;" title="Upload Photo">
+      <!-- User Photo Slot -->
+      <label for="user-photo-input" style="position:relative;width:40px;height:40px;border-radius:50%;border:2px solid #38bdf8;background:#0f172a;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0;" title="Upload Photo">
         <img id="asset-user-photo" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;">
-        <span id="asset-user-placeholder" style="font-size:18px;color:#94a3b8;">👤</span>
-        <span style="position:absolute;bottom:0;right:0;background:#38bdf8;color:#04111d;font-size:9px;font-weight:900;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;">+</span>
+        <span id="asset-user-placeholder" style="font-size:17px;color:#94a3b8;">👤</span>
+        <span style="position:absolute;bottom:0;right:0;background:#38bdf8;color:#04111d;font-size:9px;font-weight:900;width:13px;height:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;">+</span>
       </label>
       <input id="user-photo-input" type="file" accept="image/*" style="display:none;" onchange="previewUserPhoto(event)">
 
-      <!-- Compact Username & UID -->
-      <div style="min-width:0;flex:1;">
-        <div style="display:flex;align-items:center;gap:5px;">
-          <span style="font-size:9px;color:#94a3b8;font-weight:700;">USER:</span>
-          <span id="asset-username" class="privacy-val" data-real="Loading..." style="font-size:11.5px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading...</span>
+      <!-- Compact Username & Auto-Copy UID + Eye Button Close Together -->
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span style="font-size:9px;color:#94a3b8;font-weight:700;">USER:</span>
+            <span id="asset-username" class="privacy-val" data-real="Loading..." style="font-size:11.5px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:135px;">Loading...</span>
+          </div>
+          <div onclick="autoCopyUid()" style="display:flex;align-items:center;gap:4px;margin-top:3px;cursor:pointer;" title="Tap to copy UID">
+            <span style="font-size:9px;color:#94a3b8;font-weight:700;">UID:</span>
+            <span id="asset-uid" data-uid="Loading..." style="font-size:10px;font-family:monospace;font-weight:700;color:#38bdf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:135px;">Loading...</span>
+            <span id="copy-toast" style="display:none;font-size:9px;color:#34d399;font-weight:800;">✓ Copied</span>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:5px;margin-top:3px;">
-          <span style="font-size:9px;color:#94a3b8;font-weight:700;">UID:</span>
-          <span id="asset-uid" data-uid="Loading..." style="font-size:10px;font-family:monospace;font-weight:700;color:#38bdf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading...</span>
-          <button type="button" onclick="copyMemberUid()" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:4px;cursor:pointer;flex-shrink:0;">Copy</button>
-        </div>
+
+        <!-- Eye Button Right Next to Username & UID -->
+        <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#0f172a;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:8px;padding:5px 8px;font-size:12px;cursor:pointer;flex-shrink:0;" title="Show / Hide">👁️</button>
       </div>
 
-      <!-- Eye Button Directly Opposite -->
-      <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#0f172a;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:9px;padding:6px 9px;font-size:13px;cursor:pointer;flex-shrink:0;" title="Show / Hide">👁️</button>
     </div>
 
   </section>
