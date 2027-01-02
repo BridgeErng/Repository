@@ -269,10 +269,7 @@ function toggleAssetPrivacy() {
       <a href="https://wa.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>💬 WhatsApp Support</span><span>→</span></a>
       <a href="mailto:support@bridgeearn.com" style="padding:12px;border-radius:12px;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);color:#fb7185;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>📧 Gmail Support</span><span>→</span></a>
       <a href="https://t.me" target="_blank" style="padding:12px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;"><span>✈️ Telegram Channel</span><span>→</span></a>
-    <a href="javascript:void(0)" onclick="openMenuSettings()" style="display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(15,23,42,0.9));border:1px solid rgba(56,189,248,0.38);color:#38bdf8;padding:13px 15px;border-radius:13px;text-decoration:none;font-size:13.5px;font-weight:800;margin-top:10px;">
-      <span style="display:flex;align-items:center;gap:10px;"><span>⚙️</span> Settings</span>
-      <span>→</span>
-    </a>
+    
     </div>
   </div>
   <div id="bell-modal" style="display:none;position:fixed;top:62px;right:14px;width:275px;background:#0e192d;border:1px solid #38bdf8;border-radius:16px;padding:14px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,0.8);">
@@ -562,6 +559,29 @@ window.toggleAssetPrivacy = function() {
 };
 </script>
 
+
+
+<!-- Common Functions Card -->
+<div id="common-functions-card" style="background:#000000;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:20px 18px 22px;margin:16px auto;max-width:480px;box-shadow:0 8px 24px rgba(0,0,0,0.45);">
+  <div style="color:#ffffff;font-size:17px;font-weight:700;letter-spacing:0.2px;margin-bottom:14px;">Common Functions</div>
+  <div style="height:1px;background:rgba(255,255,255,0.22);margin-bottom:18px;"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+    <div onclick="openMenuSettings()" style="display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:6px 4px;border-radius:12px;transition:transform 0.15s;" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="url(#cf-gear-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;">
+        <defs>
+          <linearGradient id="cf-gear-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6ee7b7"/>
+            <stop offset="50%" stop-color="#93c5fd"/>
+            <stop offset="100%" stop-color="#fed7aa"/>
+          </linearGradient>
+        </defs>
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span style="color:#f3f4f6;font-size:13px;font-weight:500;">Settings</span>
+    </div>
+  </div>
+</div>
 
 <!-- Menu Settings Modal -->
 <div id="menu-settings-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:10000;align-items:center;justify-content:center;padding:16px;">
