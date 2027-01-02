@@ -58,12 +58,12 @@
 
 <main class="wrap" style="padding:14px 12px 90px;max-width:520px;margin:0 auto;">
 
-  <!-- Sleek Compact Card: Logo Top + Small Username/UID on Left & Eye Right Across -->
+  <!-- Sleek Card: Website Logo Top + User Photo, Compact Username/UID & Eye Opposite -->
   <section style="background:radial-gradient(circle at top right,rgba(56,189,248,0.18),#0b1324 70%);border:1px solid rgba(56,189,248,0.40);border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(0,0,0,0.6);">
     
     <!-- Top Row: Website Logo -->
     <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.14);margin-bottom:10px;">
-      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#04111d;box-shadow:0 0 14px rgba(56,189,248,0.35);">
+      <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#04111d;box-shadow:0 0 14px rgba(56,189,248,0.35);">
         BE
       </div>
       <div>
@@ -72,27 +72,67 @@
       </div>
     </div>
 
-    <!-- Bottom Strip: Small Username + UID on Left, Eye Button Directly Opposite on Right -->
-    <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+    <!-- Bottom Strip: User Photo (Left) + Small Username/UID (Center) + Eye Button (Right) -->
+    <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:10px;">
+      
+      <!-- User Photo Slot (Tap to choose photo) -->
+      <label for="user-photo-input" style="position:relative;width:42px;height:42px;border-radius:50%;border:2px solid #38bdf8;background:#0f172a;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0;" title="Upload Photo">
+        <img id="asset-user-photo" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;">
+        <span id="asset-user-placeholder" style="font-size:18px;color:#94a3b8;">👤</span>
+        <span style="position:absolute;bottom:0;right:0;background:#38bdf8;color:#04111d;font-size:9px;font-weight:900;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;">+</span>
+      </label>
+      <input id="user-photo-input" type="file" accept="image/*" style="display:none;" onchange="previewUserPhoto(event)">
+
+      <!-- Compact Username & UID -->
       <div style="min-width:0;flex:1;">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span style="font-size:9px;color:#94a3b8;font-weight:700;letter-spacing:0.4px;">USER:</span>
-          <span id="asset-username" class="privacy-val" data-real="Loading..." style="font-size:12px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading...</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span style="font-size:9px;color:#94a3b8;font-weight:700;">USER:</span>
+          <span id="asset-username" class="privacy-val" data-real="Loading..." style="font-size:11.5px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading...</span>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
-          <span style="font-size:9px;color:#94a3b8;font-weight:700;letter-spacing:0.4px;">UID:</span>
-          <span id="asset-uid" data-uid="Loading..." style="font-size:10.5px;font-family:monospace;font-weight:700;color:#38bdf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading...</span>
-          <button type="button" onclick="copyMemberUid()" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-size:9px;font-weight:700;padding:1px 6px;border-radius:5px;cursor:pointer;">Copy</button>
+        <div style="display:flex;align-items:center;gap:5px;margin-top:3px;">
+          <span style="font-size:9px;color:#94a3b8;font-weight:700;">UID:</span>
+          <span id="asset-uid" data-uid="Loading..." style="font-size:10px;font-family:monospace;font-weight:700;color:#38bdf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading...</span>
+          <button type="button" onclick="copyMemberUid()" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:4px;cursor:pointer;flex-shrink:0;">Copy</button>
         </div>
       </div>
 
       <!-- Eye Button Directly Opposite -->
-      <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#0f172a;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer;flex-shrink:0;" title="Show / Hide">👁️</button>
+      <button id="toggle-eye-btn" type="button" onclick="toggleAssetPrivacy()" style="background:#0f172a;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:9px;padding:6px 9px;font-size:13px;cursor:pointer;flex-shrink:0;" title="Show / Hide">👁️</button>
     </div>
 
   </section>
 
 </main>
+
+<script>
+function previewUserPhoto(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = document.getElementById("asset-user-photo");
+    const ph = document.getElementById("asset-user-placeholder");
+    if (img) {
+      img.src = ev.target.result;
+      img.style.display = "block";
+    }
+    if (ph) ph.style.display = "none";
+    try { localStorage.setItem("be_user_avatar", ev.target.result); } catch(err) {}
+  };
+  reader.readAsDataURL(file);
+}
+window.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("be_user_avatar");
+    if (saved) {
+      const img = document.getElementById("asset-user-photo");
+      const ph = document.getElementById("asset-user-placeholder");
+      if (img) { img.src = saved; img.style.display = "block"; }
+      if (ph) ph.style.display = "none";
+    }
+  } catch(e) {}
+});
+</script>
 
 <script>
 let isHidden = false;
