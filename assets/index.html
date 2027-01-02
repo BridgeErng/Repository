@@ -666,7 +666,7 @@ function toggleG2faPanel() {
     if (show && qr && secEl && (!qr.src || qr.src === window.location.href)) {
       const sec = secEl.textContent.trim();
       const otpUrl = "otpauth://totp/BridgeEarn:User?secret=" + sec + "&issuer=BridgeEarn";
-      qr.src = "https://qrserver.com" + encodeURIComponent(otpUrl);
+      qr.src = "https://" + "https://qrserver.com" + encodeURIComponent(otpUrl);
     }
   }
 }
