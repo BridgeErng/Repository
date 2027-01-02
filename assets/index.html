@@ -155,12 +155,16 @@ function toggleAssetPrivacy() {
   }
 }
 
-function copyMemberUid() {
+function autoCopyUid() {
   const uidEl = document.getElementById("asset-uid");
+  const toast = document.getElementById("copy-toast");
   const val = uidEl ? (uidEl.dataset.uid || uidEl.textContent) : "";
-  if (val && val !== "Loading..." && navigator.clipboard) {
+  if (val && val !== "Loading..." && val !== "Not Logged In" && navigator.clipboard) {
     navigator.clipboard.writeText(val);
-    alert("UID Copied: " + val);
+    if (toast) {
+      toast.style.display = "inline";
+      setTimeout(() => { toast.style.display = "none"; }, 1500);
+    }
   }
 }
 </script>
@@ -344,135 +348,9 @@ function toggleAssetPrivacy() {
     })();
   </script>
 
-  <script type="module">
-    import { auth, db } from "../firebase-config.js";
-    import { onAuthStateChanged } from "https://gstatic.com";
-    import { doc, onSnapshot, collection, query, where, addDoc, updateDoc, increment, serverTimestamp } from "https://gstatic.com";
-
-    const plans = [
-      { id: "starter", name: "Starter Vault", days: 7, rate: 2.0, min: 10, badge: "POPULAR", color: "#38bdf8" },
-      { id: "silver", name: "Silver Node", days: 15, rate: 3.0, min: 50, badge: "HOT", color: "#34d399" },
-      { id: "gold", name: "Gold VIP Vault", days: 30, rate: 4.5, min: 200, badge: "VIP", color: "#fbbf24" },
-      { id: "diamond", name: "Diamond Pro", days: 60, rate: 6.0, min: 500, badge: "MAX YIELD", color: "#c084fc" }
-    ];
-
-    let curUser = null, userBal = 0;
-
-    function toast(msg, err = false) {
-      let t = document.getElementById("st-toast");
-      if (!t) {
-        t = document.createElement("div");
-        t.id = "st-toast";
-        t.style.cssText = "position:fixed;bottom:85px;left:50%;transform:translateX(-50%);font-weight:800;font-size:12px;padding:9px 16px;border-radius:999px;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.5);";
-        document.body.appendChild(t);
-      }
-      t.style.background = err ? "#ef4444" : "#10b981";
-      t.style.color = err ? "#fff" : "#042f2e";
-      t.innerText = msg; t.style.opacity = "1";
-      clearTimeout(window._stt);
-      window._stt = setTimeout(() => t.style.opacity = "0", 2400);
-    }
-
-    const pBox = document.getElementById("plans-container");
-    pBox.innerHTML = plans.map((p, idx) => `
-      <div style="background:#080f1d;border:1px solid rgba(56,189,248,0.24);border-radius:14px;padding:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-size:14px;font-weight:900;color:#fff;">💎 ${p.name} <span style="font-size:9px;padding:2px 7px;border-radius:999px;background:rgba(251,191,36,0.16);color:${p.color};border:1px solid ${p.color};margin-left:4px;">${p.badge}</span></div>
-            <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Duration: <strong style="color:#fff;">${p.days} Days</strong> • Min: <strong style="color:#fbbf24;">$${p.min}</strong></div>
-          </div>
-          <div style="text-align:right;">
-            <div style="font-size:16px;font-weight:900;color:#34d399;">${p.rate}%</div>
-            <div style="font-size:9px;color:#94a3b8;font-weight:700;">DAILY ROI</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <input type="number" id="amt-${idx}" placeholder="Min $${p.min}" style="flex:1;background:#0d1627;border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:9px 10px;color:#fff;font-size:13px;outline:none;" />
-          <button type="button" class="stake-go-btn" data-idx="${idx}" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#090d16;border:none;border-radius:10px;padding:0 16px;font-weight:900;font-size:12px;cursor:pointer;">Stake Now</button>
-        </div>
-      </div>`).join("");
-
-    pBox.querySelectorAll(".stake-go-btn").forEach(btn => {
-      btn.onclick = async () => {
-        if (!curUser) return toast("Pehle account login karein!", true);
-        const p = plans[Number(btn.dataset.idx)];
-        const val = Number(document.getElementById("amt-" + btn.dataset.idx).value || 0);
-        if (val < p.min) return toast("Minimum stake $" + p.min + " hai!", true);
-        if (val > userBal) return toast("Available balance kam hai!", true);
-        try {
-          await updateDoc(doc(db, "users", curUser.uid), { balance: increment(-val), stakedBalance: increment(val) });
-          await addDoc(collection(db, "stakes"), {
-            uid: curUser.uid, planName: p.name, amount: val, dailyRate: p.rate, days: p.days,
-            dailyProfit: Number(((val * p.rate) / 100).toFixed(2)), status: "active", createdAt: serverTimestamp()
-          });
-          document.getElementById("amt-" + btn.dataset.idx).value = "";
-          toast("✅ $" + val + " Staked in " + p.name + "!");
-        } catch (e) { toast("Error: " + e.message, true); }
-      };
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      curUser = user;
-      if (!user) return;
-      onSnapshot(doc(db, "users", user.uid), (s) => {
-        if (!s.exists()) return;
-        const d = s.data();
-        userBal = Number(d.balance ?? d.availableBalance ?? 0);
-        document.getElementById("st-avail-bal").innerText = "$" + userBal.toFixed(2);
-        document.getElementById("st-total-earned").innerText = "$" + Number(d.totalEarned ?? d.stakingProfit ?? 0).toFixed(2);
-      });
-      onSnapshot(query(collection(db, "stakes"), where("uid", "==", user.uid)), (snap) => {
-        let totStaked = 0, dailySum = 0, html = "", cnt = 0;
-        snap.forEach(d => {
-          const x = d.data();
-          if ((x.status || "active") === "active") {
-            cnt++;
-            totStaked += Number(x.amount || 0);
-            dailySum += Number(x.dailyProfit || 0);
-            html += `<div style="background:#080f1d;border:1px solid rgba(52,211,153,0.28);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:800;color:#fff;">⚡ ${x.planName}</div><div style="font-size:11px;color:#94a3b8;">Staked: <strong style="color:#38bdf8;">$${Number(x.amount).toFixed(2)}</strong> • ${x.days} Days</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:900;color:#34d399;">+$${Number(x.dailyProfit).toFixed(2)}/d</div><div style="font-size:9px;color:#fbbf24;font-weight:800;">ACTIVE</div></div></div>`;
-          }
-        });
-        document.getElementById("st-total-staked").innerText = "$" + totStaked.toFixed(2);
-        document.getElementById("st-daily-profit").innerText = "+$" + dailySum.toFixed(2);
-        document.getElementById("active-stakes-badge").innerText = "ACTIVE: " + cnt;
-        document.getElementById("active-stakes-list").innerHTML = cnt ? html : '<div style="text-align:center;padding:18px;font-size:12px;color:#64748b;">Abhi tak aapka koi active stake nahi hai.</div>';
-      });
-    });
-  </script>
+  
 <script type="module" src="assets.js"></script>
 
-<script type="module">
-  import { auth, db } from "../firebase-config.js";
-  import { onAuthStateChanged } from "https://gstatic.com";
-  import { doc, getDoc } from "https://gstatic.com";
 
-  onAuthStateChanged(auth, async (user) => {
-    const uidEl = document.getElementById("asset-uid");
-    const nameEl = document.getElementById("asset-username");
-    if (!user) {
-      if (uidEl) { uidEl.dataset.uid = "Not Logged In"; uidEl.textContent = "Not Logged In"; }
-      if (nameEl) { nameEl.dataset.real = "Guest User"; nameEl.textContent = "Guest User"; }
-      return;
-    }
-    if (uidEl) {
-      uidEl.dataset.uid = user.uid;
-      uidEl.textContent = user.uid;
-    }
-    try {
-      const snap = await getDoc(doc(db, "users", user.uid));
-      const data = snap.exists() ? snap.data() : {};
-      const uname = data.username || data.name || user.displayName || user.email.split("@")[0];
-      if (nameEl) {
-        nameEl.dataset.real = uname;
-        nameEl.textContent = uname;
-      }
-    } catch (e) {
-      if (nameEl) {
-        nameEl.dataset.real = user.email || "Member";
-        nameEl.textContent = user.email || "Member";
-      }
-    }
-  });
-</script>
 </body>
 </html>
