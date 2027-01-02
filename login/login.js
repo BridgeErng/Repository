@@ -18,7 +18,7 @@ if (loginForm) {
     if ((emailInput.toLowerCase() === ADMIN_USER || emailInput.toLowerCase() === ADMIN_EMAIL) && password === ADMIN_PASS) {
       localStorage.setItem("isAdmin", "true");
       localStorage.setItem("adminUser", emailInput);
-      window.location.href = "../home/index.html";
+      localStorage.setItem("isLoggedIn", "true"); window.location.href = "../home/index.html";
       return;
     }
 
@@ -26,7 +26,7 @@ if (loginForm) {
     try {
       await signInWithEmailAndPassword(auth, emailInput, password);
       localStorage.removeItem("isAdmin");
-      window.location.href = "../home/index.html";
+      localStorage.setItem("isLoggedIn", "true"); window.location.href = "../home/index.html";
     } catch (error) {
       alert("Galat Username/Email ya Password! Dobara check karein.");
     }
